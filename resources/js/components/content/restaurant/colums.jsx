@@ -66,6 +66,9 @@ export default function RestaurantColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/restaurants/${record.id}/images`);
+                    }}
                 />
             ),
         },

@@ -69,6 +69,9 @@ export const ReviewColumns = ({ onDelete }) => {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/tourist-destinations/${record.id}/images`);
+                    }}
                 />
             ),
         },

@@ -66,6 +66,9 @@ export default function TransportationColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/transportations/${record.id}/images`);
+                    }}
                 />
             ),
         },

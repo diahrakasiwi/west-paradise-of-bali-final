@@ -150,6 +150,14 @@ class AccomodationController extends Controller
             'accomodation' => $accomodation
         ]);
     }
+    public function images($id) //tambahan
+    {
+        $accomodation = \App\Models\Accomodation::findOrFail($id); 
+        return Inertia::render('Dashboard/Accommodations/Images', [
+            'accommodation' => $accomodation,
+        ]);
+    }
+
 
     /**
      * Update the specified resource in storage.

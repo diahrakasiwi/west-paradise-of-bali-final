@@ -6,15 +6,11 @@ import translations from "../../../lang/lang";
 const { Paragraph } = Typography;
 
 export default function ReviewSection({ id, model, reviews, access, locale }) {
-    const filteredReviews = reviews.filter(
-        (review) =>
-            review.reviewable_id === id &&
-            review.reviewable_type === model
-    );
+    console.log(reviews);
 
     const ratingStats = [5, 4, 3, 2, 1].map((star) => {
-        const total = filteredReviews.length;
-        const count = filteredReviews.filter((r) => r.rating === star).length;
+        const total = reviews.length;
+        const count = reviews.filter((r) => r.rating === star).length;
         return {
             star,
             percent: total > 0 ? Math.round((count / total) * 100) : 0,
@@ -22,10 +18,9 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
     });
 
     const averageRating =
-        filteredReviews.length > 0
+        reviews.length > 0
             ? (
-                  filteredReviews.reduce((sum, r) => sum + r.rating, 0) /
-                  filteredReviews.length
+                  reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
               ).toFixed(1)
             : 0;
 
@@ -34,6 +29,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
     return (
         <div style={{ padding: 24, borderRadius: 10 }}>
             <Typography.Title level={4} style={{ fontWeight: 700 }}>
+                {" "}
                 {t.label.ratingAndReview}
             </Typography.Title>
 
@@ -100,7 +96,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                         />
                         <div style={{ fontSize: 14, marginTop: 4 }}>
                             {reviews.length} Review
-                            {filteredReviews.length !== 1 ? "s" : ""}
+                            {reviews.length !== 1 ? "s" : ""}
                         </div>
                     </div>
                 </div>
@@ -109,7 +105,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
             <Divider />
 
             {/* Ulasan */}
-            {filteredReviews.length === 0 ? (
+            {reviews.length === 0 ? (
                 <Empty
                     description={
                         <div>
@@ -120,7 +116,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                     }
                 />
             ) : (
-                filteredReviews.slice(0, 3).map((review, index) => (
+                reviews.slice(0, 3).map((review, index) => (
                     <div key={index} style={{ marginBottom: 24 }}>
                         <div style={{ fontWeight: 600, marginBottom: 7 }}>
                             {review.name}

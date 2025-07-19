@@ -143,7 +143,22 @@ class TouristDestinationController extends Controller
      */
     public function show($id)
     {
-        //
+        $destination = TouristDestination::with(['category', 'reviews'])->findOrFail($id);
+
+        // Tambah 1 view setiap kali dikunjungi
+        $destination->increment('views');
+
+        // Hitung rata-rata rating dari review
+        $averageRating = $destination->reviews()->avg('rating');
+
+        return Inertia::render('destination/Detail/Page', [
+            'data' => $destination,
+            'reviews' => $destination->reviews,
+            'views' => $destination->views,
+            'averageRating' => $destination->reviews->avg('rating'),
+            'locale' => app()->getLocale(),
+            'authority' => $destination->authority,
+        ]);
     }
 
     /**
@@ -163,6 +178,15 @@ class TouristDestinationController extends Controller
             'category' => $category,
         ]);
     }
+    public function images($id)
+    {
+        $touristDestination = TouristDestination::with('images')->findOrFail($id);
+        
+        return Inertia::render('Dashboard/TouristDestinations/Images', [
+            'touristDestinations' => $touristDestination,
+        ]);
+    }
+
 
     /**
      * Update the specified resource in storage.

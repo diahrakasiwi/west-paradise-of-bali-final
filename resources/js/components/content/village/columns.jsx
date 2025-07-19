@@ -66,6 +66,9 @@ export default function VillageColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/villages/${record.id}/images`);
+                    }}
                 />
             ),
         },

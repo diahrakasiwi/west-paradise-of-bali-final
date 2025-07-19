@@ -68,6 +68,9 @@ export default function CreativeEconomyColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/creative-economy/${record.id}/images`);
+                    }}
                 />
             ),
         },

@@ -68,6 +68,9 @@ export default function AccomodationColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/accommodations/${record.id}/images`);
+                    }}
                 />
             ),
         },

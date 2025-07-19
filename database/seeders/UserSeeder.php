@@ -21,8 +21,8 @@ class UserSeeder extends Seeder
         User::create([
             'id' => Str::uuid(),
             'no_identity' => '123456789',
-            'name' => 'manik',
-            'email' => 'manik@gmail.com',
+            'name' => 'diah',
+            'email' => 'diah@gmail.com',
             'password' => Hash::make('123456789'),
             'is_active' => true
         ]);

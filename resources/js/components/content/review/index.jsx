@@ -52,6 +52,12 @@ export default function ReviewContent() {
                     message: "Berhasil",
                     description: "Ulasan berhasil ditambahkan.",
                 });
+
+                // ⬇ reload hanya bagian `reviews` dan `averageRating` dari server
+                Inertia.visit(window.location.pathname + window.location.search, {
+                    only: ["reviews"],
+                    preserveScroll: true,
+                });
             },
             onError: (errors) => {
                 notification.error({

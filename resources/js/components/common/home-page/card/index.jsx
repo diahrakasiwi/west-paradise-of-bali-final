@@ -163,7 +163,17 @@ export default function CardHomePage() {
                 </div>
                 <Row gutter={[16, 24]} justify="start">
                     {restaurants.map((restaurant) => (
-                        <Col key={restaurant.id} xs={24} sm={12} md={8} lg={6}>
+                        <Col 
+                        key={restaurant.id} 
+                        xs={24} 
+                        sm={12} 
+                        md={8} 
+                        lg={6} 
+                        style={{ //ditambah
+                            display: "flex",
+                            justifyContent: "center",
+                            }}
+                        > 
                             <CustomCard
                                 id={restaurant.id}
                                 name={restaurant.name}
@@ -240,6 +250,10 @@ export default function CardHomePage() {
                             sm={12}
                             md={8}
                             lg={6}
+                            style={{ //ditambah
+                                display:"flex",
+                                justifyContent: "center",
+                            }}
                         >
                             <CustomCard
                                 id={accomodation.id}

@@ -152,47 +152,6 @@ export default function FormAccomodation({
                     </Row>
 
                     <Row gutter={16}>
-                        {/* <Col span={6}>
-                            <Form.Item
-                                label="Jenis Kategori"
-                                name="type_category"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Pilih jenis kategori",
-                                    },
-                                ]}
-                            >
-                                <Select placeholder="Pilih Jenis Kategori">
-                                    <Select.Option value="Umum">
-                                        Umum
-                                    </Select.Option>
-                                </Select>
-                            </Form.Item>
-                        </Col>
-                        <Col span={6}>
-                            <Form.Item
-                                label="Kategori"
-                                name="category_id"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Pilih kategori",
-                                    },
-                                ]}
-                            >
-                                <Select placeholder="Pilih Kategori">
-                                    {category.map((item) => (
-                                        <Select.Option
-                                            key={item.id}
-                                            value={item.id}
-                                        >
-                                            {item.name_category}
-                                        </Select.Option>
-                                    ))}
-                                </Select>
-                            </Form.Item>
-                        </Col> */}
                         <Col span={24}>
                             <Form.Item
                                 label="Alamat"

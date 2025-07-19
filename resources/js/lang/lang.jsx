@@ -16,7 +16,7 @@ const translations = {
             ratingAndReview: "Peringkat dan Ulasan",
             noReview: "Belum ada ulasan",
             firstReview: "Jadi pengulas pertama!",
-            allReview: "Lihat semua ulasan",
+            allReview: "Lihat dan Tambah Ulasan",
             authority: "Kewenangan",
         },
         type: {

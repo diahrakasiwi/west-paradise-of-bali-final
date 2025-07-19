@@ -35,7 +35,7 @@ const { Title, Paragraph, Text } = Typography;
 const { useBreakpoint } = Grid;
 
 export default function DetailDestinationContent() {
-    const { data, type, nearby, reviews, locale, authority } = usePage().props;
+    const { data, type, nearby, reviews, locale, authority, views, averageRating } = usePage().props; //menambahkan views dan averageRating
     const t = translations[locale || "id"];
     const scrollRef = useRef(null);
 
@@ -210,18 +210,17 @@ export default function DetailDestinationContent() {
                     }}
                 >
                     <EyeFilled style={{ fontSize: 18, marginRight: 4 }} />
-                    <span>200</span>
+                    <span>{views}</span>
                     <span style={{ margin: "0 8px" }}>|</span>
-                    <span
+                    {/* <span
                         style={{
                             display: "flex",
                             alignItems: "center",
                             gap: 4,
                         }}
-                    >
-                        <StarFilled style={{ color: "#ffc107" }} />{" "}
-                        <span>(5)</span>
-                    </span>
+                    > */}
+                        <StarFilled style={{ color: "#E4A70A" }} />
+                        <span>({averageRating ? averageRating.toFixed(1) : "-"})</span>
                 </div>
                 <Divider />
 

@@ -11,6 +11,7 @@ export default function ActionTable({
     onDelete,
     model,
     process = null,
+    onImageDetail, //tambahan props
 }) {
     const handleDelete = () => {
         ModalConfirm({
@@ -62,7 +63,7 @@ export default function ActionTable({
                             color: "#fff",
                             cursor: "pointer",
                         }}
-                        onClick={() => onEdit(id)}
+                        onClick={() => onImageDetail(id)} // Ganti dari onEdit ke onImageDetail
                     >
                         <FileImageOutlined />
                     </span>

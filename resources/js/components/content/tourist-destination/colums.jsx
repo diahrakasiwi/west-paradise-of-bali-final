@@ -73,6 +73,11 @@ export const TouristDestinationColumns = ({ onDelete }) => {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(
+                            `/dashboard/tourist-destinations/${record.id}/images`
+                        );
+                    }}
                 />
             ),
         },

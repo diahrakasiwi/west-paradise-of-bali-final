@@ -51,6 +51,9 @@ export default function NewsColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/news/${record.id}/images`);
+                    }}
                 />
             ),
         },

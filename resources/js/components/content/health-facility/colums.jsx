@@ -66,6 +66,9 @@ export default function HealthFacilityColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/health-facilities/${record.id}/images`);
+                    }}
                 />
             ),
         },

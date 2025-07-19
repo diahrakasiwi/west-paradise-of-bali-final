@@ -61,6 +61,9 @@ export default function EventColumns({ onDelete }) {
                     onDelete={() => {
                         onDelete(record.id);
                     }}
+                    onImageDetail={() => {
+                        Inertia.get(`/dashboard/events/${record.id}/images`);
+                    }}
                 />
             ),
         },
