@@ -118,7 +118,7 @@ export default function FormVillage({
                     <Row gutter={16}>
                         <Col span={24}>
                             <Form.Item
-                                label="Nama Desa Desa"
+                                label="Nama Desa Wisata"
                                 name="name"
                                 rules={[
                                     {

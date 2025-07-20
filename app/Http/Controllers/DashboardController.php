@@ -36,6 +36,10 @@ class DashboardController extends Controller
         ];
 
         $monthEnglish = $monthTranslations[$monthName] ?? date('F');
+        // Tambahan
+        $reverseMonthTranslations = array_flip($monthTranslations);
+        $monthNameIndo = $reverseMonthTranslations[$monthEnglish] ?? 'Juli';
+
         $monthNumber = date('m', strtotime($monthEnglish));
 
         // Log Debug
@@ -82,7 +86,7 @@ class DashboardController extends Controller
             'searchLogLocation' => $searchLogLocation,
             'searchLogDestinatioPerType' => $searchLogDestinationPerType,
             'year' => $year,
-            'month' => $monthName,
+            'month' => $monthNameIndo, //diubah jadi Indo
         ]);
     }
 }
