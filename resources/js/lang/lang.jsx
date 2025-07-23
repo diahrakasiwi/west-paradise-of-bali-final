@@ -230,7 +230,6 @@ const translations = {
             all: "Semua",
             filter: {
                 terbaru: "Terbaru",
-                populer: "Populer",
                 terlama: "Terlama",
             },
             notification: {
@@ -484,7 +483,6 @@ const translations = {
             all: "All",
             filter: {
                 terbaru: "Latest",
-                populer: "Popular",
                 terlama: "Oldest",
             },
 

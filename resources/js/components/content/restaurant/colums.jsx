@@ -1,7 +1,7 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function RestaurantColumns({ onDelete }) {
+const RestaurantColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -10,7 +10,7 @@ export default function RestaurantColumns({ onDelete }) {
         },
         {
             title: "Nama Restoran",
-            dataIndex: "name",
+            dataIndex: "name", 
             key: "name",
         },
         {
@@ -67,7 +67,7 @@ export default function RestaurantColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/restaurants/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
@@ -75,3 +75,4 @@ export default function RestaurantColumns({ onDelete }) {
     ];
     return columns;
 }
+export default RestaurantColumns;

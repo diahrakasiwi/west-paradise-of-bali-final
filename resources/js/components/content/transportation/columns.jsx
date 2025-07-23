@@ -1,7 +1,7 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function TransportationColumns({ onDelete }) {
+const TransportationColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -67,11 +67,12 @@ export default function TransportationColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/transportations/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
         },
     ];
     return columns;
-}
+};
+export default TransportationColumns;

@@ -167,6 +167,7 @@ Route::post('/review', [HomeController::class, 'createReview']);
 Route::get('/detail-event', [HomeController::class, 'detailEvent']);
 Route::get('/search-location', [HomeController::class, 'searchPage']);
 Route::get('/search', [HomeController::class, 'searchLocation'])->name('search');
+Route::get('/destination/{type}/{id}', [ReviewController::class, 'getReviewsByDestination']);
 
 Route::get('/admin', function () {
     return Inertia::render('Login');

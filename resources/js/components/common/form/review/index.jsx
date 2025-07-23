@@ -59,11 +59,11 @@ export default function FormReview({ onSubmit, type, reviewableId }) {
                 <Form.Item
                     label={
                         <span>
-                            Rating<span style={{ color: "red", marginLeft: 4 }}>*</span>
+                            Peringkat<span style={{ color: "red", marginLeft: 4 }}>*</span>
                         </span>
                     }
                     name="rating"
-                    rules={[{ required: true, message: "Rating wajib diisi" }]}
+                    rules={[{ required: true, message: "Peringkat wajib diisi" }]}
                 >
                     <Rate style={{ color: "#E4A70A", fontSize: 28 }} />
                 </Form.Item>

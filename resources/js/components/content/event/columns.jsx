@@ -1,7 +1,7 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function EventColumns({ onDelete }) {
+const EventColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -62,7 +62,7 @@ export default function EventColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/events/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
@@ -70,3 +70,4 @@ export default function EventColumns({ onDelete }) {
     ];
     return columns;
 }
+export default EventColumns;

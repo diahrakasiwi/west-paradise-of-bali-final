@@ -32,7 +32,7 @@ export default function CustomFooter({ locale }) {
                     <Col xs={24} md={10} className="footer-column">
                         <div style={{ marginBottom: 36 }}>
                             <h3 className="brand-title">
-                                West of Paradise
+                                West Paradise
                                 <span className="brand-subtitle">of Bali</span>
                             </h3>
                         </div>

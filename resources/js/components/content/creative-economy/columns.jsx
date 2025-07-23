@@ -1,7 +1,7 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function CreativeEconomyColumns({ onDelete }) {
+const CreativeEconomyColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -69,7 +69,7 @@ export default function CreativeEconomyColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/creative-economy/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
@@ -77,3 +77,4 @@ export default function CreativeEconomyColumns({ onDelete }) {
     ];
     return columns;
 }
+export default CreativeEconomyColumns;

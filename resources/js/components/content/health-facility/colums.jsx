@@ -1,7 +1,7 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function HealthFacilityColumns({ onDelete }) {
+const HealthFacilityColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -67,7 +67,7 @@ export default function HealthFacilityColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/health-facilities/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
@@ -75,3 +75,4 @@ export default function HealthFacilityColumns({ onDelete }) {
     ];
     return columns;
 }
+export default HealthFacilityColumns;

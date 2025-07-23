@@ -16,82 +16,25 @@ export default function CardHomePage() {
         events,
         news,
         locale,
+        viewsCount,
+        averageRating
     } = usePage().props;
-    
+
     const currentLang = new URLSearchParams(window.location.search).get("lang") || "id";
-
-    // const currentLang = locale || "id";
-
     const t = translations[locale || "id"];
+
     return (
-        <div
-            style={{
-                padding: "80px 60px 60px 60px",
-                minHeight: "100vh",
-            }}
-        >
+        <div style={{ padding: "80px 60px 60px 60px", minHeight: "100vh" }}>
             {/* Destinasi Wisata */}
             <div style={{ marginBottom: 150 }}>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: 44,
-                        gap: 36,
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <Title
-                        level={1}
-                        style={{
-                            margin: 0,
-                            fontSize: 45,
-                            fontWeight: 500,
-                            fontFamily: "Playfair Display, serif",
-                            lineHeight: "1.1",
-                        }}
-                    >
-                        {t.type.destinasi}
-                    </Title>
-                    <Link
-                        href={`/destination?lang=${currentLang}&type=destinasi`} 
-                    >
-                        <Button
-                            type="primary"
-                            shape="round"
-                            style={{
-                                background: "#E71C47",
-                                color: "#fff",
-                                fontSize: 15,
-                                fontWeight: 500,
-                                boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
-                                padding: "0 32px",
-                                height: 49,
-                                marginTop: 10,
-                            }}
-                        >
-                            {t.cardHomePage.moreDestination}
-                            <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>
-                                →
-                            </span>
-                        </Button>
-                    </Link>
-                </div>
-
+                <SectionHeader
+                    title={t.type.destinasi}
+                    link={`/destination?lang=${currentLang}&type=destinasi`}
+                    buttonLabel={t.cardHomePage.moreDestination}
+                />
                 <Row gutter={[16, 24]} justify="start">
-                    {touristDestinations.map((destination) => (
-                        <Col
-                            key={destination.id}
-                            xs={24}
-                            sm={12}
-                            md={8}
-                            lg={6}
-                            style={{
-                                display: "flex",
-                                justifyContent: "center",
-                            }}
-                        >
+                    {Array.isArray(touristDestinations) && touristDestinations.map((destination) => (
+                        <Col key={destination.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
                             <CustomCard
                                 id={destination.id}
                                 name={destination.name}
@@ -100,6 +43,8 @@ export default function CardHomePage() {
                                 district={destination.district}
                                 model="destinasi"
                                 type="destination"
+                                views={destination.total_view}
+                                rating={destination.average_rating}
                                 locale={currentLang}
                                 style={{
                                     borderRadius: 42,
@@ -117,63 +62,14 @@ export default function CardHomePage() {
 
             {/* Restoran */}
             <div style={{ marginBottom: 150 }}>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: 44,
-                        gap: 36,
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <Title
-                        level={1}
-                        style={{
-                            margin: 0,
-                            fontSize: 45,
-                            fontWeight: 500,
-                            fontFamily: "Playfair Display, serif",
-                            lineHeight: "1.1",
-                        }}
-                    >
-                        {t.type.restoran}
-                    </Title>
-                  <Link href={`/destination?lang=${currentLang}&type=restoran`}>
-                        <Button
-                            type="primary"
-                            shape="round"
-                            style={{
-                                background: "#E71C47",
-                                color: "#fff",
-                                fontSize: 15,
-                                fontWeight: 500,
-                                boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
-                                padding: "0 32px",
-                                height: 49,
-                                marginTop: 10,
-                            }}
-                        >
-                            {t.cardHomePage.moreRestaurant}
-                            <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>
-                                →
-                            </span>
-                        </Button>
-                    </Link>
-                </div>
+                <SectionHeader
+                    title={t.type.restoran}
+                    link={`/destination?lang=${currentLang}&type=restoran`}
+                    buttonLabel={t.cardHomePage.moreRestaurant}
+                />
                 <Row gutter={[16, 24]} justify="start">
-                    {restaurants.map((restaurant) => (
-                        <Col 
-                        key={restaurant.id} 
-                        xs={24} 
-                        sm={12} 
-                        md={8} 
-                        lg={6} 
-                        style={{ //ditambah
-                            display: "flex",
-                            justifyContent: "center",
-                            }}
-                        > 
+                    {Array.isArray(restaurants) && restaurants.map((restaurant) => (
+                        <Col key={restaurant.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
                             <CustomCard
                                 id={restaurant.id}
                                 name={restaurant.name}
@@ -181,6 +77,8 @@ export default function CardHomePage() {
                                 district={restaurant.district}
                                 type="destination"
                                 model="restoran"
+                                views={restaurant.total_view ?? 0}
+                                rating={restaurant.average_rating ?? 0}
                                 locale={currentLang}
                                 style={{
                                     borderRadius: 42,
@@ -198,63 +96,14 @@ export default function CardHomePage() {
 
             {/* Akomodasi */}
             <div style={{ marginBottom: 150 }}>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: 44,
-                        gap: 36,
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <Title
-                        level={1}
-                        style={{
-                            margin: 0,
-                            fontSize: 45,
-                            fontWeight: 500,
-                            fontFamily: "Playfair Display, serif",
-                            lineHeight: "1.1",
-                        }}
-                    >
-                        {t.type.akomodasi}
-                    </Title>
-                    <Link href="/destination?type=akomodasi">
-                        <Button
-                            type="primary"
-                            shape="round"
-                            style={{
-                                background: "#E71C47",
-                                color: "#fff",
-                                fontSize: 15,
-                                fontWeight: 500,
-                                boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
-                                padding: "0 32px",
-                                height: 49,
-                                marginTop: 10,
-                            }}
-                        >
-                            {t.cardHomePage.moreAccommodation}
-                            <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>
-                                →
-                            </span>
-                        </Button>
-                    </Link>
-                </div>
+                <SectionHeader
+                    title={t.type.akomodasi}
+                    link={`/destination?lang=${currentLang}&type=akomodasi`}
+                    buttonLabel={t.cardHomePage.moreAccommodation}
+                />
                 <Row gutter={[16, 24]} justify="start">
-                    {accomodations.map((accomodation) => (
-                        <Col
-                            key={accomodation.id}
-                            xs={24}
-                            sm={12}
-                            md={8}
-                            lg={6}
-                            style={{ //ditambah
-                                display:"flex",
-                                justifyContent: "center",
-                            }}
-                        >
+                    {Array.isArray(accomodations) && accomodations.map((accomodation) => (
+                        <Col key={accomodation.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
                             <CustomCard
                                 id={accomodation.id}
                                 name={accomodation.name}
@@ -262,6 +111,8 @@ export default function CardHomePage() {
                                 district={accomodation.district}
                                 type="destination"
                                 model="akomodasi"
+                                views={accomodation.total_view ?? 0}
+                                rating={accomodation.average_rating ?? 0}
                                 locale={currentLang}
                                 style={{
                                     borderRadius: 42,
@@ -279,115 +130,30 @@ export default function CardHomePage() {
 
             {/* Kalender Event */}
             <div style={{ marginBottom: 150 }}>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: 44,
-                        gap: 36,
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <Title
-                        level={1}
-                        style={{
-                            margin: 0,
-                            fontSize: 45,
-                            fontWeight: 500,
-                            fontFamily: "Playfair Display, serif",
-                            lineHeight: "1.1",
-                        }}
-                    >
-                        {t.cardHomePage.event} {dayjs().year()}
-                    </Title>
-                    <Button
-                        type="primary"
-                        shape="round"
-                        style={{
-                            background: "#E71C47",
-                            color: "#fff",
-                            fontSize: 15,
-                            fontWeight: 500,
-                            boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
-                            padding: "0 32px",
-                            height: 49,
-                            marginTop: 10,
-                        }}
-                    >
-                        {t.cardHomePage.moreEvent}
-                        <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>→</span>
-                    </Button>
-                </div>
-                <EventCard events={events} locale={locale} />
+                <SectionHeader
+                    title={`${t.cardHomePage.event} ${dayjs().year()}`}
+                    link="/event"
+                    buttonLabel={t.cardHomePage.moreEvent}
+                />
+                <EventCard events={Array.isArray(events) ? events : []} locale={locale} />
             </div>
 
-            {/* news */}
-            <div style={{ marginBottom:50 }}>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginTop: 48,
-                        marginBottom: 44,
-                        gap: 36,
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <Title
-                        level={1}
-                        style={{
-                            margin: 0,
-                            fontSize: 45,
-                            fontWeight: 500,
-                            fontFamily: "Playfair Display, serif",
-                            lineHeight: "1.1",
-                        }}
-                    >
-                        {t.cardHomePage.news}
-                    </Title>
-                    <Link href="/news">
-                        <Button
-                            type="primary"
-                            shape="round"
-                            style={{
-                                background: "#E71C47",
-                                color: "#fff",
-                                fontSize: 15,
-                                fontWeight: 500,
-                                boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
-                                padding: "0 32px",
-                                height: 49,
-                                marginTop: 10,
-                            }}
-                        >
-                            {t.cardHomePage.moreNews}
-                            <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>→</span>
-                        </Button>
-                    </Link>
-                </div>
+            {/* News */}
+            <div style={{ marginBottom: 50 }}>
+                <SectionHeader
+                    title={t.cardHomePage.news}
+                    link="/news"
+                    buttonLabel={t.cardHomePage.moreNews}
+                />
                 <Row gutter={[24, 24]} justify="start">
-                    {news.map((item) => (
-                        <Col
-                            key={item.id} //ubah
-                            xs={24}
-                            sm={12}
-                            md={8}
-                            lg={6}
-                            style={{
-                                display: "flex",
-                                justifyContent: "center",
-                            }}
-                        >
+                    {Array.isArray(news) && news.map((item) => (
+                        <Col key={item.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
                             <NewsCard
-                                key={item.id}
                                 title={item.title}
                                 name={item.name}
                                 createdAt={item.created_at}
                                 imageUrl={item.thumbnail}
                                 slug={item.slug}
-
                                 type="news"
                                 style={{
                                     borderRadius: 42,
@@ -402,6 +168,54 @@ export default function CardHomePage() {
                     ))}
                 </Row>
             </div>
+        </div>
+    );
+}
+
+// Komponen reusable: SectionHeader
+function SectionHeader({ title, link, buttonLabel }) {
+    return (
+        <div
+            style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 44,
+                gap: 36,
+                flexWrap: "wrap",
+            }}
+        >
+            <Title
+                level={1}
+                style={{
+                    margin: 0,
+                    fontSize: 45,
+                    fontWeight: 500,
+                    fontFamily: "Playfair Display, serif",
+                    lineHeight: "1.1",
+                }}
+            >
+                {title}
+            </Title>
+            <Link href={link}>
+                <Button
+                    type="primary"
+                    shape="round"
+                    style={{
+                        background: "#E71C47",
+                        color: "#fff",
+                        fontSize: 15,
+                        fontWeight: 500,
+                        boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
+                        padding: "0 32px",
+                        height: 49,
+                        marginTop: 10,
+                    }}
+                >
+                    {buttonLabel}
+                    <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>→</span>
+                </Button>
+            </Link>
         </div>
     );
 }

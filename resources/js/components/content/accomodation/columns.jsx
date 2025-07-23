@@ -1,7 +1,7 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function AccomodationColumns({ onDelete }) {
+const AccomodationColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -69,7 +69,7 @@ export default function AccomodationColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/accommodations/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
@@ -77,3 +77,4 @@ export default function AccomodationColumns({ onDelete }) {
     ];
     return columns;
 }
+export default AccomodationColumns;

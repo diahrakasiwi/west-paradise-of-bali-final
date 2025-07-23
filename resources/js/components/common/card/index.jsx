@@ -56,10 +56,7 @@ export default function CustomCard({
         },
       }}
       cover={
-        <Link
-          href={link}
-          style={{ textDecoration: "none", color: "inherit" }}
-        >
+        <Link href={link} style={{ textDecoration: "none", color: "inherit" }}>
           <div
             style={{
               position: "relative",

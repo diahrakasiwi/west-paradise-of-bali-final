@@ -27,24 +27,32 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
     const t = translations[locale || "id"];
 
     return (
-        <div style={{ padding: 24, borderRadius: 10 }}>
-            <Typography.Title level={4} style={{ fontWeight: 700 }}>
+        <div style={{ 
+                padding: 24,
+                borderRadius: 10, 
+                background: "#ffff", 
+                border: "1px solid #f0f0f0", 
+                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.02)"
+            }}
+        >
+            <Typography.Title level={4} style={{ fontWeight: 600, marginLeft: 50 }}>
                 {" "}
                 {t.label.ratingAndReview}
             </Typography.Title>
 
             <div
                 style={{
-                    display: "flex",
-                    gap: 32,
+                    display: "grid",
+                    gridTemplateColumns: "1fr auto",
                     alignItems: "center",
-                    flexWrap: "wrap",
+                    gap: 24,
                     marginBottom: 24,
                     marginTop: 8,
                 }}
             >
+
                 {/* Kiri - Distribusi bintang */}
-                <div style={{ minWidth: 200 }}>
+                <div style={{ minWidth: 150 }}>
                     {ratingStats.map((item) => (
                         <div
                             key={item.star}
@@ -73,7 +81,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                                 percent={item.percent}
                                 showInfo={false}
                                 strokeColor="#176B5D"
-                                style={{ flex: 1, marginLeft: 8 }}
+                                style={{ flex: 1, marginLeft: 1 }}
                             />
                         </div>
                     ))}
@@ -83,8 +91,9 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                 <div
                     style={{
                         textAlign: "center",
-                        fontSize: 48,
-                        fontWeight: 700,
+                        fontSize: 35,
+                        fontWeight: 600,
+                        minWidth: 100,
                     }}
                 >
                     {averageRating}
@@ -93,6 +102,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                             disabled
                             allowHalf
                             defaultValue={parseFloat(averageRating)}
+                            style={{ color: "#EEA641", fontSize: 14}}
                         />
                         <div style={{ fontSize: 14, marginTop: 4 }}>
                             {reviews.length} Review
@@ -131,7 +141,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                             <Rate
                                 disabled
                                 defaultValue={review.rating}
-                                style={{ fontSize: 16 }}
+                                style={{ fontSize: 16, color: "#EEA641" }}
                             />{" "}
                             <span style={{ marginLeft: 8 }}>
                                 {review.relative_time}
