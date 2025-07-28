@@ -9,7 +9,7 @@ const CreativeEconomyColumns = ({ onDelete, onImageDetail }) => {
             render: (text, record, index) => index + 1,
         },
         {
-            title: "Nama Restoran",
+            title: "Nama Ekraf",
             dataIndex: "name",
             key: "name",
         },

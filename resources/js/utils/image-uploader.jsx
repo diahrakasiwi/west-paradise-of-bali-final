@@ -25,9 +25,9 @@ export default function SupaImageUploader({
             return onError?.(new Error("File bukan gambar"));
         }
 
-        // Validasi ukuran maksimal 2MB
-        if (file.size > 2 * 1024 * 1024) {
-            message.error("Ukuran file maksimal 2MB");
+        // Validasi ukuran maksimal 10MB
+        if (file.size > 10 * 1024 * 1024) {
+            message.error("Ukuran file maksimal 10MB");
             return onError?.(new Error("File terlalu besar"));
         }
 

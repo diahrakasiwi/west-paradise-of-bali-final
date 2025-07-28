@@ -26,19 +26,7 @@ export default function CardEvent({
     locale,
     category
     }) {
-    console.log("CardEvent props:", {
-        name,
-        description,
-        address,
-        start_date,
-        end_date,
-        thumbnail,
-        type_category,
-        id,
-        is_uncertain,
-        locale,
-        category
-    });
+
     const screens = useBreakpoint();
     const [showFullDesc, setShowFullDesc] = useState(false);
     const parsedDesc = parse(description);
@@ -110,7 +98,8 @@ export default function CardEvent({
                             borderRadius: 10,
                             padding: "2px 8px",
                             fontSize: 12,
-                            marginLeft: 45,
+                            marginLeft: 10,
+                            marginBottom: 5,
                         }}
                     >
                     Kategori {category?.name_category || "Tidak diketahui"}

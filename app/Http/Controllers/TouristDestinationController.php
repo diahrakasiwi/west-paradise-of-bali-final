@@ -127,7 +127,8 @@ class TouristDestinationController extends Controller
 
             return Inertia::location('/dashboard/tourist-destinations');
         } catch (\Exception $e) {
-            Log::error('Gagal memperbarui transportasi: ' . $e->getMessage());
+            Log::error('Gagal menambahkan destinasi wisata: ' . $e->getMessage());
+            Log::error($e->getTraceAsString());
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat menyimpan data. Silakan periksa log.');

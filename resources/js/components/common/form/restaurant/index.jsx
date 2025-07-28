@@ -245,7 +245,7 @@ export default function FormRestaurant({
                         }}
                     >
                         <Text>
-                            <b>Petunjuk Thumbnail:</b> Disarankan rasio gambar: 4:3 (landscape) | Maksimal ukuran file: 2 MB | Format jpg, jpeg, png, atau webp.
+                            <b>Petunjuk Thumbnail:</b> Disarankan rasio gambar: 4:3 (landscape) | Maksimal ukuran file: 10 MB | Format jpg, jpeg, png, atau webp.
                         </Text>
                     </div>
                         <>
@@ -340,7 +340,7 @@ export default function FormRestaurant({
                         }}
                     >
                         <Text>
-                            <b>Petunjuk Foto:</b> Unggah minimal 1 foto | Maksimal ukuran file: 2 MB | Format jpg, jpeg, png, atau webp.
+                            <b>Petunjuk Foto:</b> Unggah minimal 1 foto | Maksimal ukuran file: 10 MB | Format jpg, jpeg, png, atau webp.
                         </Text>
                     </div>
                         <>
@@ -530,21 +530,6 @@ export default function FormRestaurant({
                             { required: true, message: "Fasilitas wajib diisi" },
                         ]}
                     >
-                    {/* Informasi Petunjuk */}
-                    <div
-                        style={{
-                            backgroundColor: "#FFFDF0",
-                            padding: 10,
-                            borderLeft: "6px solid orange",
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                            marginBottom: 24,
-                            fontWeight: 320,
-                        }}
-                    >
-                        <Text>
-                            <b>Petunjuk Foto:</b> Unggah minimal 1 foto | Maksimal ukuran file: 2 MB | Format jpg, jpeg, png, atau webp.
-                        </Text>
-                    </div>
                         <Input placeholder="Masukkan Fasilitas..." />
                     </Form.Item>
 

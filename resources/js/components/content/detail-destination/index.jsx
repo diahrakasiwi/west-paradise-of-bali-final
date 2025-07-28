@@ -222,15 +222,8 @@ export default function DetailDestinationContent() {
                     <EyeFilled style={{ fontSize: 18, marginRight: 4 }} />
                     <span>{views}</span>
                     <span style={{ margin: "0 8px" }}>|</span>
-                    {/* <span
-                        style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 4,
-                        }}
-                    > */}
                         <StarFilled style={{ color: "#E4A70A" }} />
-                        <span>({averageRating ? averageRating.toFixed(1) : "-"})</span>
+                        <span>({averageRating ? averageRating.toFixed(1) : "0.0"})</span>
                 </div>
                 <Divider />
 
@@ -415,6 +408,13 @@ export default function DetailDestinationContent() {
                                     category={item.category?.name_category}
                                     district={item.district}
                                     model={item.type}
+                                    views={item.views?.length || 0}
+                                    rating={
+                                        item.reviews?.length
+                                        ? item.reviews.reduce((a, b) => a + b.rating, 0) /
+                                        item.reviews.length
+                                        : 0
+                                    }
                                     type="destination"
                                     locale={locale}
                                 />

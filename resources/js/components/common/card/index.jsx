@@ -2,23 +2,22 @@ import { Card } from "antd";
 import { EnvironmentFilled, EyeOutlined, StarFilled } from "@ant-design/icons";
 import { Link } from "@inertiajs/inertia-react";
 import dayjs from "dayjs";
-import LinesEllipsis from 'react-lines-ellipsis';
+import LinesEllipsis from "react-lines-ellipsis";
 import translations from "../../../lang/lang";
 
 export default function CustomCard({
-  id,
-  district,
-  category = null,
-  name,
-  imageUrl,
-  type,
-  slug,
-  model,
-  views,
-  rating,
-  createdAt,
-  locale,
-  width = 300,
+  id = "",
+  district = "",
+  category = "",
+  name = "",
+  imageUrl = "",
+  type = "",
+  slug = "",
+  model = "",
+  views = 0,
+  rating = 0,
+  createdAt = null,
+  locale = "id",
   height = 300,
 }) {
   const t = translations[locale || "id"];
@@ -28,35 +27,43 @@ export default function CustomCard({
       : `/detail-news/${slug}?lang=${locale}`;
 
   const parseCreatedAt = (createdAt) =>
-    dayjs(createdAt).locale(locale).format("D MMMM YYYY");
+    createdAt ? dayjs(createdAt).locale(locale).format("D MMMM YYYY") : "";
 
   return (
-    <Card
-      hoverable
+    <Link
+      href={link}
       style={{
-        width,
-        height,
-        borderRadius: 40,
-        boxShadow: "0 12px 32px rgba(50,50,50,0.11)",
-        overflow: "hidden",
-        margin: "0 auto",
-        border: "none",
-        position: "relative",
-        padding: 0,
-        display: "flex",
-        flexDirection: "column",
+        textDecoration: "none",
+        color: "inherit",
+        display: "block",
+        width: "100%",
+        maxWidth: 300,
       }}
-      styles={{
-        body: {
-          padding: 20,
-          borderRadius: "0 0 40px 40px",
+    >
+      <Card
+        hoverable
+        style={{
+          width: "100%",
+          height,
+          borderRadius: 40,
+          boxShadow: "0 12px 32px rgba(50,50,50,0.11)",
+          overflow: "hidden",
+          border: "none",
+          position: "relative",
+          padding: 0,
           display: "flex",
           flexDirection: "column",
-          gap: 12,
-        },
-      }}
-      cover={
-        <Link href={link} style={{ textDecoration: "none", color: "inherit" }}>
+        }}
+        styles={{
+          body: {
+            padding: 20,
+            borderRadius: "0 0 40px 40px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+          },
+        }}
+        cover={
           <div
             style={{
               position: "relative",
@@ -66,14 +73,13 @@ export default function CustomCard({
               background: "#fff",
             }}
           >
-            {/* District Badge */}
             {district && (
               <div
                 style={{
                   position: "absolute",
                   top: 0,
                   left: 0,
-                  background: "#77987F",
+                  background: "#3F5845",
                   color: "#fff",
                   fontSize: 16,
                   fontFamily: "Poppins, sans-serif",
@@ -91,10 +97,9 @@ export default function CustomCard({
               </div>
             )}
 
-            {/* Gambar */}
             <img
-              src={imageUrl}
-              alt={name}
+              src={imageUrl || "https://via.placeholder.com/300x180?text=No+Image"}
+              alt={name || "Image"}
               style={{
                 width: "100%",
                 height: 180,
@@ -105,7 +110,6 @@ export default function CustomCard({
               }}
             />
 
-            {/* Rating */}
             {type === "destination" && (
               <div
                 style={{
@@ -127,61 +131,57 @@ export default function CustomCard({
               >
                 <StarFilled style={{ color: "#EEA641", fontSize: 16 }} />
                 <span style={{ fontWeight: 400 }}>
-                  {rating ? rating.toFixed(1) : "0.0"}
+                  {typeof rating === "number" ? rating.toFixed(1) : "0.0"}
                 </span>
               </div>
             )}
           </div>
-        </Link>
-      }
-    >
-      {/* Nama (pakai react-lines-ellipsis) */}
-      <LinesEllipsis
-        text={name}
-        maxLine={2}
-        ellipsis="..."
-        trimRight
-        basedOn="letters"
-        component="div"
-        style={{
-          fontWeight: 600,
-          fontSize: 16,
-          color: "#1E1E1E",
-          fontFamily: "Poppins, sans-serif",
-          lineHeight: "22px",
-        }}
-      />
-
-      {/* Kategori & View */}
-      <div
-        style={{
-          fontSize: 14,
-          color: "#9A9A9A",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          fontWeight: 450,
-          lineHeight: "20px",
-        }}
+        }
       >
-        <span
+        <LinesEllipsis
+          text={typeof name === "string" ? name : ""}
+          maxLine={2}
+          ellipsis="..."
+          trimRight
+          basedOn="letters"
+          component="div"
           style={{
-            display: "-webkit-box",
-            WebkitLineClamp: 1,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
+            fontWeight: 600,
+            fontSize: 16,
+            color: "#1E1E1E",
+            fontFamily: "Poppins, sans-serif",
+            lineHeight: "22px",
+          }}
+        />
+
+        <div
+          style={{
+            fontSize: 14,
+            color: "#9A9A9A",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontWeight: 450,
+            lineHeight: "20px",
           }}
         >
-          {category
-            ? `${t.destination.category} ${category}`
-            : createdAt
-            ? parseCreatedAt(createdAt)
-            : ""}
-        </span>
-        <span style={{ display: "flex", alignItems: "center", gap: 7 }}>
-          <EyeOutlined style={{ fontSize: 18 }} /> {views}
-        </span>
-      </div>
-    </Card>
+          <span
+            style={{
+              display: "-webkit-box",
+              WebkitLineClamp: 1,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+            }}
+          >
+            {category
+              ? `${t.destination.category} ${category}`
+              : parseCreatedAt(createdAt)}
+          </span>
+          <span style={{ display: "flex", alignItems: "center", gap: 7 }}>
+            <EyeOutlined style={{ fontSize: 18 }} /> {views ?? 0}
+          </span>
+        </div>
+      </Card>
+    </Link>
   );
 }

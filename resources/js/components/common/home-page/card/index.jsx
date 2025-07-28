@@ -25,6 +25,7 @@ export default function CardHomePage() {
 
     return (
         <div style={{ padding: "80px 60px 60px 60px", minHeight: "100vh" }}>
+
             {/* Destinasi Wisata */}
             <div style={{ marginBottom: 150 }}>
                 <SectionHeader
@@ -43,8 +44,8 @@ export default function CardHomePage() {
                                 district={destination.district}
                                 model="destinasi"
                                 type="destination"
-                                views={destination.total_view}
-                                rating={destination.average_rating}
+                                views={destination.total_view ?? 0}
+                                rating={destination.average_rating ?? 0}
                                 locale={currentLang}
                                 style={{
                                     borderRadius: 42,

@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
-
 class CreativeEconomyController extends Controller
 {
     /**
@@ -137,7 +136,22 @@ class CreativeEconomyController extends Controller
      */
     public function show($id)
     {
-        //
+        $creativeEconomy = CreativeEconomy::with(['category', 'reviews'])->findOrFail($id);
+
+        // Tambah 1 view setiap kali dikunjungi
+        $creativeEconomy->increment('views');
+
+        // Hitung rata-rata rating dari review
+        $averageRating = $creativeEconomy->reviews()->avg('rating');
+
+        return Inertia::render('destination/Detail/Page', [
+            'data' => $creativeEconomy,
+            'reviews' => $creativeEconomy->reviews,
+            'views' => $creativeEconomy->views,
+            'averageRating' => $creativeEconomy->reviews->avg('rating'),
+            'locale' => app()->getLocale(),
+            'authority' => $creativeEconomy->authority,
+        ]);
     }
 
     /**
@@ -258,7 +272,7 @@ class CreativeEconomyController extends Controller
 
             return redirect()
                 ->to('/dashboard/creative-economy')
-                ->with('success', 'Data restoran berhasil diperbarui.');
+                ->with('success', 'Data ekonomi kreatif berhasil diperbarui.');
         } catch (\Exception $e) {
             Log::error('Update error:', ['message' => $e->getMessage()]);
             return redirect()->back()
@@ -286,7 +300,7 @@ class CreativeEconomyController extends Controller
 
             return redirect()
                 ->to('/dashboard/creative-economy')
-                ->with('success', 'Restoran berhasil dihapus.');
+                ->with('success', 'Ekonomi Kreatif berhasil dihapus.');
         } catch (\Exception $e) {
             return redirect()->back()
                 ->with('error', 'Terjadi kesalahan saat menghapus data. Silakan periksa log.');

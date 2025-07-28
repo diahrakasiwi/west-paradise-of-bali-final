@@ -13,7 +13,7 @@ const { useBreakpoint } = Grid;
 const { Title } = Typography;
 
 export default function DetailNewsContent() {
-    const { data, locale } = usePage().props;
+    const {data, locale, views} = usePage().props;
     const screens = useBreakpoint();
     const isMobile = !screens.md;
 
@@ -83,7 +83,8 @@ export default function DetailNewsContent() {
                 <Space
                     style={{ color: "#777", fontSize: 14, marginBottom: 24 }}
                 >
-                    <EyeOutlined /> 200
+                    <EyeOutlined style={{ fontSize: 18, marginRight: 4 }}/>
+                    <span>{views ?? 0}</span>
                     <CalendarOutlined />{" "}
                     {dayjs(data.created_at)
                         .locale(locale)

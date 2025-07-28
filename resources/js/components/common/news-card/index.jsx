@@ -6,7 +6,7 @@ import "dayjs/locale/id";
 
 dayjs.locale("id");
 
-export default function NewsCard({ slug, title, createdAt, imageUrl, cardStyle={} }) {
+export default function NewsCard({ slug, title, createdAt, imageUrl, views, cardStyle={} }) {
     return (
         <Link href={`/detail-news/${slug}`} style={{ textDecoration: "none" }}>
             <Card
@@ -68,7 +68,7 @@ export default function NewsCard({ slug, title, createdAt, imageUrl, cardStyle={
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         <EyeOutlined />
-                        200
+                        {views ?? 0}
                     </div>
                 </div>
             </Card>

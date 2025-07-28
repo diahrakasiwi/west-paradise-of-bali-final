@@ -202,25 +202,35 @@ export default function DestinationContent() {
 
                                         return (
                                             <Col
-                                                key={item.id}
-                                               
+                                                key={item.id} xs={24} sm={12} md={8} lg={6}
                                             >
+                                                <div
+                                                    style={{ 
+                                                        height: 320,
+                                                        display: "flex",
+                                                        justifyContent: "center",
+                                                     }}
+                                                >
+
                                                 <CustomCard
                                                     id={item.id}
                                                     name={item.name}
                                                     imageUrl={item.thumbnail}
-                                                    category={
-                                                        item.category
-                                                            ?.name_category
-                                                    }
+                                                    category={item.category?.name_category}
                                                     district={item.district}
                                                     model={type}
                                                     width={210}
                                                     type="destination"
-                                                    views={viewsCount}
-                                                    rating={averageRating}
+                                                    views={item.views?.length || 0}
+                                                    rating={
+                                                        item.reviews?.length
+                                                            ? item.reviews.reduce((a, b) => a + b.rating, 0) /
+                                                            item.reviews.length
+                                                            : 0
+                                                    }
                                                     locale={locale}
                                                 />
+                                                </div>
                                             </Col>
                                         );
                                     })}

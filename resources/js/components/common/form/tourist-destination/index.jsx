@@ -134,7 +134,7 @@ export default function FormTouristDestination({
                                     {
                                         required: true,
                                         message:
-                                            "Nama Destinasi Wisata wajib diisi",
+                                            "Masukkan nama destinasi wisata",
                                     },
                                 ]}
                             >
@@ -148,7 +148,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Kecamatan wajib diisi",
+                                        message: "Masukkan Kecamatan",
                                     },
                                 ]}
                             >
@@ -162,7 +162,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Desa/Kelurahan wajib diisi",
+                                        message: "Masukkan Desa/Kelurahan",
                                     },
                                 ]}
                             >
@@ -179,7 +179,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Jenis Kategori wajib diisi",
+                                        message: "Pilih jenis kategori",
                                     },
                                 ]}
                             >
@@ -200,7 +200,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Kategori wajib diisi",
+                                        message: "Pilih kategori",
                                     },
                                 ]}
                             >
@@ -223,7 +223,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Alamat wajib diisi",
+                                        message: "Masukkan alamat",
                                     },
                                 ]}
                             >
@@ -232,8 +232,7 @@ export default function FormTouristDestination({
                         </Col>
                     </Row>
 
-                    <Form.Item 
-                        label="Pilih Lokasi di Peta">
+                    <Form.Item label="Pilih Lokasi di Peta">
                         <MapContainer
                             center={defaultLatlng}
                             zoom={12}
@@ -273,7 +272,7 @@ export default function FormTouristDestination({
                         label="Deskripsi"
                         name="description"
                         rules={[
-                            { required: true, message: "Deskripsi wajib diisi" },
+                            { required: true, message: "Masukkan deskripsi" },
                         ]}
                     >
                         <ReactQuill
@@ -283,29 +282,14 @@ export default function FormTouristDestination({
                             }
                         />
                     </Form.Item>
-                    
+
                     <Form.Item
                         label="Thumbnail"
                         name="thumbnail"
                         rules={[
-                            { required: true, message: "Thumbnail wajib diisi" },
+                            { required: true, message: "Upload thumbnail" },
                         ]}
                     >
-                    {/* Informasi Petunjuk */}
-                    <div
-                        style={{
-                            backgroundColor: "#FFFDF0",
-                            padding: 10,
-                            borderLeft: "6px solid orange",
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                            marginBottom: 24,
-                            fontWeight: 320,
-                        }}
-                    >
-                        <Text>
-                            <b>Petunjuk Thumbnail:</b> Disarankan rasio gambar: 4:3 (landscape) | Maksimal ukuran file: 2 MB | Format jpg, jpeg, png, atau webp.
-                        </Text>
-                    </div>
                         <>
                             {process === "update" && thumbnailPreview ? (
                                 <div style={{ marginBottom: 10 }}>
@@ -335,7 +319,7 @@ export default function FormTouristDestination({
 
                                             if (error) {
                                                 message.error(
-                                                    "Gagal menghapus thumbnail: " +
+                                                    "Gagal menghapus gambar: " +
                                                         error.message
                                                 );
                                             } else {
@@ -380,26 +364,12 @@ export default function FormTouristDestination({
                             )}
                         </>
                     </Form.Item>
-                    
+
                     <Form.Item
                         label="Foto"
                         name="photos"
-                        rules={[{ required: true, message: "Unggah minimal 1 foto" }]}
+                        rules={[{ required: true, message: "Upload foto" }]}
                     >
-                    <div
-                        style={{
-                            backgroundColor: "#FFFDF0",
-                            padding: 10,
-                            borderLeft: "6px solid orange",
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                            marginBottom: 24,
-                            fontWeight: 320,
-                        }}
-                    >
-                        <Text>
-                            <b>Petunjuk Foto:</b> Unggah minimal 1 foto | Maksimal ukuran file: 2 MB | Format jpg, jpeg, png, atau webp.
-                        </Text>
-                    </div>
                         <>
                             {process === "update" &&
                             photosPreview.length > 0 ? (
@@ -512,7 +482,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Kontak wajib diisi",
+                                        message: "Masukkan kontak",
                                     },
                                 ]}
                             >
@@ -526,7 +496,7 @@ export default function FormTouristDestination({
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Kewenangan wajib diisi",
+                                        message: "Masukkan kewenangan",
                                     },
                                 ]}
                             >
@@ -584,38 +554,23 @@ export default function FormTouristDestination({
                         label="Fasilitas"
                         name="facilities"
                         rules={[
-                            { required: true, message: "Fasilitas wajib diisi" },
+                            { required: true, message: "Masukkan fasilitas" },
                         ]}
                     >
-                    {/* Informasi Petunjuk */}
-                    <div
-                        style={{
-                            backgroundColor: "#FFFDF0",
-                            padding: 10,
-                            borderLeft: "6px solid orange",
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                            marginBottom: 24,
-                            fontWeight: 320,
-                        }}
-                    >
-                        <Text>
-                            <b>Petunjuk Fasilitas:</b> Harap pisahkan dengan tanda koma (,).
-                        </Text>
-                    </div>
                         <Input placeholder="Masukkan Fasilitas..." />
                     </Form.Item>
 
                     <Form.Item
-                        label="Google Business / Website"
+                        label="Google Business"
                         name="google_business"
                         rules={[
                             {
                                 required: true,
-                                message: "Wajib diisi",
+                                message: "Masukkan URL Google Business",
                             },
                         ]}
                     >
-                        <Input placeholder="Masukkan URL Google Business atau Website" />
+                        <Input placeholder="Masukkan Google Business..." />
                     </Form.Item>
 
                     <Form.Item name="is_published" valuePropName="checked">

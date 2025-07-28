@@ -41,8 +41,7 @@ export default function NewsContent() {
             sorted.sort((a, b) =>
                 dayjs(a.created_at).isAfter(dayjs(b.created_at)) ? 1 : -1
             );
-        } 
-
+        }
 
         setActiveFilter(type);
         setFilteredNews(sorted);
@@ -67,7 +66,9 @@ export default function NewsContent() {
         }
     };
 
+    // ✅ Fix: hanya satu useEffect, tidak disarangkan
     useEffect(() => {
+        console.log("🔥 NEWS:", news); // Pastikan views_count muncul
         setFilteredNews(news);
     }, [news]);
 
@@ -144,41 +145,40 @@ export default function NewsContent() {
                                         flexWrap: "wrap",
                                     }}
                                 >
-                                    {["terbaru", "terlama"].map( //menghapus terpopuler
-                                        (value) => (
-                                            <Button
-                                                key={value}
-                                                type={
+                                    {["terbaru", "terlama"].map((value) => (
+                                        <Button
+                                            key={value}
+                                            type={
+                                                activeFilter === value
+                                                    ? "primary"
+                                                    : "default"
+                                            }
+                                            onClick={() =>
+                                                handleFilterBy(value)
+                                            }
+                                            shape="round"
+                                            style={{
+                                                backgroundColor:
                                                     activeFilter === value
-                                                        ? "primary"
-                                                        : "default"
-                                                }
-                                                onClick={() =>
-                                                    handleFilterBy(value)
-                                                }
-                                                shape="round"
-                                                style={{
-                                                    backgroundColor:
-                                                        activeFilter === value
-                                                            ? "#E81E4B"
-                                                            : "transparent",
-                                                    color:
-                                                        activeFilter === value
-                                                            ? "#fff"
-                                                            : "#E81E4B",
-                                                    borderColor: "#E81E4B",
-                                                    fontWeight: 500,
-                                                    boxShadow:
-                                                        activeFilter === value
-                                                            ? "0 4px 12px rgba(232, 30, 75, 0.4)"
-                                                            : "none",
-                                                }}
-                                            >
-                                                {t.news.filter[value]}
-                                            </Button>
-                                        )
-                                    )}
+                                                        ? "#E81E4B"
+                                                        : "transparent",
+                                                color:
+                                                    activeFilter === value
+                                                        ? "#fff"
+                                                        : "#E81E4B",
+                                                borderColor: "#E81E4B",
+                                                fontWeight: 500,
+                                                boxShadow:
+                                                    activeFilter === value
+                                                        ? "0 4px 12px rgba(232, 30, 75, 0.4)"
+                                                        : "none",
+                                            }}
+                                        >
+                                            {t.news.filter[value]}
+                                        </Button>
+                                    ))}
                                 </Flex>
+
                                 <Row gutter={[24, 24]}>
                                     {paginatedNews.map((item) => (
                                         <Col
@@ -187,23 +187,28 @@ export default function NewsContent() {
                                             sm={12}
                                             md={8}
                                             lg={6}
-                                            style={{ display: "flex", justifyContent: "center",}}
+                                            style={{
+                                                display: "flex",
+                                                justifyContent: "center",
+                                            }}
                                         >
                                             <NewsCard
                                                 slug={item.slug}
                                                 title={item.title}
                                                 imageUrl={item.thumbnail}
                                                 createdAt={item.created_at}
+                                                views={item.views_count}
                                                 locale={locale}
-                                                cardStyle={{ 
+                                                cardStyle={{
                                                     width: 260,
-                                                    minHeight: 320,    
-                                                    borderRadius: 12
-                                                }}     
+                                                    minHeight: 320,
+                                                    borderRadius: 12,
+                                                }}
                                             />
                                         </Col>
                                     ))}
                                 </Row>
+
                                 <div
                                     style={{
                                         width: "100%",

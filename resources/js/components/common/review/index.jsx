@@ -154,23 +154,44 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                 ))
             )}
 
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             <Button
-                block
                 type="primary"
                 style={{
                     backgroundColor: "#E71C47",
                     borderColor: "#E71C47",
                     fontWeight: 600,
                     marginTop: 15,
+                    width: 250,
+                    fontSize: 15,
                 }}
                 onClick={() => {
-                    Inertia.visit(
-                        `/review/?id=${id}&type=${model}&access=${access}`
-                    );
+                    Inertia.visit(`/review/?id=${id}&type=${model}&access=${access}`);
                 }}
             >
                 {t.label.allReview}
             </Button>
+
+            <p style={{ textAlign: "center", marginTop: 10, marginBottom: 10 }}>
+                atau
+            </p>
+
+            <Button
+                type="primary"
+                style={{
+                    backgroundColor: "#E71C47",
+                    borderColor: "#E71C47",
+                    fontWeight: 600,
+                    width: 250,
+                    fontSize: 15,
+                }}
+                onClick={() => {
+                    Inertia.visit(`/review/?id=${id}&type=${model}&access=${access}`);
+                }}
+            >
+                Tambah Peringkat dan Ulasan
+            </Button>
+        </div>
         </div>
     );
 }

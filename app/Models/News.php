@@ -36,4 +36,8 @@ class News extends Model
         return $this->hasMany(ImagesNews::class);
     }
 
+    public function views()
+    {
+        return $this->hasMany(NewsView::class);
+    }
 }

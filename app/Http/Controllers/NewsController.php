@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use App\Models\NewsView;
 
 class NewsController extends Controller
 {
@@ -19,16 +20,12 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $news = News::all()->map(function ($item) {
-            // Jika thumbnail sudah URL Supabase, langsung gunakan apa adanya
-            $item->thumbnail = $item->thumbnail;
-            return $item;
-        });
+        $news = News::withCount('views')->get();
+
         return Inertia::render('dashboard/news/Page', [
             'news' => $news
         ]);
     }
-
 
     /**
      * Show the form for creating a new resource.
@@ -108,10 +105,38 @@ class NewsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+
+
     public function show($id)
-    {
-        //
+{
+    $news = News::with('translations')->withCount('views')->findOrFail($id); // ✅ tambahkan withCount
+
+    $ip = request()->ip();
+    $userAgent = request()->userAgent();
+
+    // Batas: hanya boleh tambah view per IP per jam
+    $recentView = $news->views()
+        ->where('ip_address', $ip)
+        ->where('created_at', '>=', now()->subHour())
+        ->first();
+
+    if (! $recentView) {
+        $news->views()->create([
+            'ip_address' => $ip,
+            'user_agent' => $userAgent,
+        ]);
+
+        // Update ulang count setelah insert
+        $news->loadCount('views'); // ✅ ini penting agar $news->views_count ikut berubah
     }
+
+    return Inertia::render('DetailNewsContent', [
+        'data' => $news,
+        'locale' => app()->getLocale(),
+        'views' => $news->views_count, // ✅ pastikan pakai views_count, bukan ->views()->count()
+    ]);
+}
+
 
     /**
      * Show the form for editing the specified resource.

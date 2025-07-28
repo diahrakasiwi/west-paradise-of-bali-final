@@ -59,7 +59,7 @@ export default function EventCard({ events, locale = "id" }) {
                     >
                         <div
                             style={{
-                                backgroundColor: "#77987F",
+                                backgroundColor: "#3F5845",
                                 color: "white",
                                 padding: "12px 16px",
                                 fontWeight: 500,

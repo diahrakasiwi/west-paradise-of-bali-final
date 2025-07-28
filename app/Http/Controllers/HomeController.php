@@ -47,7 +47,8 @@ class HomeController extends Controller
         $sliders = Slider::where('is_published', 1)->get();
         // Tourist Destinations
         $touristDestinations = TouristDestination::with(['category', 'reviews'])
-            ->withCount(['views', 'reviews'])
+            // ->withCount(['views', 'reviews'])
+            ->withCount(['views as total_view'])
             ->where('is_published', 1)
             ->latest()
             ->take(4)
@@ -61,7 +62,8 @@ class HomeController extends Controller
 
         // Restaurants
         $restaurants = Restaurant::with(['reviews'])
-            ->withCount(['views', 'reviews'])
+            // ->withCount(['views', 'reviews'])
+            ->withCount(['views as total_view'])
             ->where('is_published', 1)
             ->latest()
             ->take(4)
@@ -87,16 +89,17 @@ class HomeController extends Controller
                 return $item;
             });
 
-
         $events = Event::where('is_published', 1)
             ->with('category')
             ->orderBy('created_at', 'desc')
             ->take(4)
             ->get();
+
         $news = News::where('is_published', 1)
-            ->orderBy('created_at', 'desc')
+            ->where('is_published', 1)
             ->take(4)
             ->get();
+
         return Inertia::render('home/home-page/Page', [
             'sliders' => $sliders,
             'touristDestinations' => $touristDestinations,
@@ -308,6 +311,7 @@ class HomeController extends Controller
         $alreadyLogged = DestinationDetailView::where('type', $type)
             ->where('destination_id', $id)
             ->where('ip_address', $ip)
+            ->where('created_at', '>=', now()->subMinutes(5))
             ->exists();
 
         if (!$alreadyLogged) {
@@ -324,39 +328,60 @@ class HomeController extends Controller
                 $data = TouristDestination::with(['category', 'images'])
                     ->where('is_published', 1)
                     ->findOrFail($id);
-                $reviews = Review::where('review_type', 'destinasi')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
+                // $reviews = Review::where('review_type', 'destinasi')->get();
                 break;
 
             case 'restoran':
                 $data = Restaurant::with('images')->where('is_published', 1)->findOrFail($id);
-                $reviews = Review::where('review_type', 'restoran')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
+                // $reviews = Review::where('review_type', 'restoran')->get();
                 break;
 
             case 'akomodasi':
                 $data = Accomodation::with('images')->where('is_published', 1)->findOrFail($id);
-                $reviews = Review::where('review_type', 'akomodasi')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
+                // $reviews = Review::where('review_type', 'akomodasi')->get();
                 break;
 
             case 'desa-wisata':
                 $data = Village::with('images')->where('is_published', 1)->findOrFail($id);
-                $reviews = Review::where('review_type', 'desa-wisata')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
+                // $reviews = Review::where('review_type', 'desa-wisata')->get();
                 break;
 
             case 'ekonomi-kreatif':
                 $data = CreativeEconomy::with(['category', 'images'])
                     ->where('is_published', 1)
                     ->findOrFail($id);
-                $reviews = Review::where('review_type', 'ekonomi-kreatif')->get();
+                // $reviews = Review::where('review_type', 'ekonomi-kreatif')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
                 break;
 
             case 'transportasi':
                 $data = Transportation::with('images')->where('is_published', 1)->findOrFail($id);
-                $reviews = Review::where('review_type', 'transportasi')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
+                // $reviews = Review::where('review_type', 'transportasi')->get();
                 break;
 
             case 'fasilitas-kesehatan':
                 $data = HealthFacility::with('images')->where('is_published', 1)->findOrFail($id);
-                $reviews = Review::where('review_type', 'fasilitas-kesehatan')->get();
+                $reviews = Review::where('review_type', 'destinasi')
+                    ->where('reviewable_id', $id)
+                    ->get();
+                // $reviews = Review::where('review_type', 'fasilitas-kesehatan')->get();
                 break;
 
             default:
@@ -364,6 +389,7 @@ class HomeController extends Controller
                 $reviews = collect(); //edit
                 break;
         }
+        $averageRating = round($reviews->avg('rating') ?? 0, 1);
 
         $viewCount = DestinationDetailView::where('type', $type)
             ->where('destination_id', $id)
@@ -385,7 +411,9 @@ class HomeController extends Controller
                     return $item;
                 }
             ),
-            'viewCount' => $viewCount,
+            // 'viewCount' => $viewCount,
+            'views' => $viewCount,
+            'averageRating' => $averageRating,
         ]);
     }
 
