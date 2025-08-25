@@ -40,4 +40,10 @@ class Review extends Model
     {
         return $this->morphTo();
     }
+
+    public function sector()
+    {
+        return $this->belongsTo(Sector::class);
+    }
+
 }

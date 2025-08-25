@@ -15,4 +15,8 @@ class Sector extends Model
     {
         return $this->hasMany(TouristDestinationTranslation::class);
     }
+     public function restaurants()
+    {
+        return $this->hasMany(RestaurantTranslation::class);
+    }
 }

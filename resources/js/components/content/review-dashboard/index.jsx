@@ -1,7 +1,7 @@
 import { usePage } from "@inertiajs/inertia-react";
 import { Card, Flex, notification, Table } from "antd";
 import FormReviewSelect from "../../common/select/review";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
 import { ReviewColumns } from "./colums";
 import { Inertia } from "@inertiajs/inertia";
 import { useState, useEffect } from "react";

@@ -24,7 +24,7 @@ export default function CustomCard({
   const link =
     type === "destination"
       ? `/detail-destination/?id=${id}&type=${model}&lang=${locale}`
-      : `/detail-news/${slug}?lang=${locale}`;
+      :`/detail-news/${slug}?lang=${locale}`;
 
   const parseCreatedAt = (createdAt) =>
     createdAt ? dayjs(createdAt).locale(locale).format("D MMMM YYYY") : "";

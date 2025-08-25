@@ -159,7 +159,9 @@ export default function FormEvent({
                             label="Kategori"
                             name="category_id"
                             rules={[
-                                { required: true, message: "Kategori wajib diisi" },
+                                { 
+                                    required: true, 
+                                    message: "Kategori wajib diisi" },
                             ]}
                         >
                             <Select placeholder="Pilih Kategori">

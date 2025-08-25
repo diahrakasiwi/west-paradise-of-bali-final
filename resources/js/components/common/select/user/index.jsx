@@ -32,7 +32,7 @@ export default function FormSelectUser({ onFilter, user }) {
                             htmlType="submit"
                             style={{ width: "30%" }}
                         >
-                            Submit
+                            Filter
                         </Button>
                     </Col>
                 </Row>

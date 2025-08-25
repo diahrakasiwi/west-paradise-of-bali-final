@@ -1,51 +1,53 @@
 import { Menu, Row, Col, Flex, Drawer, Button, Grid, Dropdown } from "antd";
 import { useState, useEffect } from "react";
-import { usePage } from "@inertiajs/inertia-react";
+import { usePage, Link } from "@inertiajs/inertia-react";
 import { DownOutlined } from "@ant-design/icons";
 import { Inertia } from "@inertiajs/inertia";
 import { NavbarMenu } from "../../../data/navbar/menu";
-import { Link } from "@inertiajs/inertia-react";
 
 export default function NavBar() {
     const { url, locale } = usePage().props;
-    console.log("CURRENT LOCALE:", locale); //tambah
-    const [selectedKey, setSelectedKey] = useState("/");
+    const [selectedKey, setSelectedKey] = useState("");
     const screens = Grid.useBreakpoint();
     const [mobileOpen, setMobileOpen] = useState(false);
-    console.log("MENU DATA", NavbarMenu(locale)); //tambah
 
     useEffect(() => {
         if (url) {
             const cleanPath = url.split("?")[0];
-
             const matchedItem = NavbarMenu(locale).find((item) => {
+                const pathOnly = new URL(item.href, window.location.origin).pathname;
+
                 if (
                     cleanPath.startsWith("/detail-destination") &&
-                    item.key === "/destination"
-                )
-                    return true;
+                    pathOnly === "/destination"
+                ) return true;
 
                 if (
                     cleanPath.startsWith("/detail-news") &&
-                    item.key === "/news"
-                )
-                    return true;
+                    pathOnly === "/news"
+                ) return true;
+
+                if (
+                    cleanPath.startsWith("/detail-paket") &&
+                    pathOnly === "/paket"
+                ) return true;
 
                 if (
                     cleanPath.startsWith("/detail-event") &&
-                    item.key === "/event"
-                )
-                    return true;
+                    pathOnly === "/event"
+                ) return true;
 
-                // exact match or special case for root path
-                return item.key === cleanPath;
+                // exact match
+                return cleanPath === pathOnly;
             });
 
             if (matchedItem) {
                 setSelectedKey(matchedItem.key);
+            } else {
+                setSelectedKey(""); // default
             }
         }
-    }, [url]);
+    }, [url, locale]);
 
     const handleChangeLanguage = (lang) => {
         const currentUrl = new URL(window.location.href);
@@ -57,12 +59,9 @@ export default function NavBar() {
     };
 
     const getLangIcon = (lang) => {
-    if (lang === "id") {
+        if (lang === "id") return "/assets/icon/emojione_flag-for-indonesia.svg";
+        if (lang === "en") return "/assets/icon/circle-flags_lang-en.svg";
         return "/assets/icon/emojione_flag-for-indonesia.svg";
-    } else if (lang === "en") {
-        return "/assets/icon/circle-flags_lang-en.svg";
-    }
-    return "/assets/icon/emojione_flag-for-indonesia.svg"; // default
     };
 
     const langMenu = {
@@ -102,18 +101,17 @@ export default function NavBar() {
                 align="middle"
                 justify="center"
                 style={{
-                    position: "absolute",
+                    position: "fixed",
                     top: 0,
                     left: 0,
                     right: 0,
                     zIndex: 1000,
-                    background: "rgba(63, 88, 69, 0.5)", // 50% opacity
-                    backdropFilter: "blur(10px)", // efek blur
-                    WebkitBackdropFilter: "blur(10px)", // Safari support
+                    background: "rgba(63, 88, 69, 0.2)",
+                    backdropFilter: "blur(10px)",
+                    WebkitBackdropFilter: "blur(10px)",
                     height: "67px",
                     padding: "0 24px",
                     borderBottom: "none",
-                    position: "fixed",
                 }}
             >
                 <Flex
@@ -146,38 +144,37 @@ export default function NavBar() {
                             display: "flex",
                             alignItems: "center",
                             gap: 5,
-                            flexWrap: "nowwrap",
+                            flexWrap: "nowrap",
                             overflowX: "auto",
                             maxWidth: "100vw",
                             scrollbarWidth: "none",
                         }}
                     >
                         {screens.md ? (
-                            NavbarMenu(locale).map((item) => (
-                                <Link
-                                    key={item.key}
-                                    href={item.key}
-                                    style={{
-                                        display: "inline-block", //tambah
-                                        padding: "6px 12px",
-                                        borderRadius: 40,
-                                        fontWeight: 400,
-                                        fontSize: 13,
-                                        color:
-                                            window.location.pathname === new URL(item.key, window.location.origin).pathname
-                                            ? "white"
-                                            : "#fff",
-                                        backgroundColor:
-                                            window.location.pathname === new URL(item.key, window.location.origin).pathname
-                                            ? "#E71C47"
-                                            : "transparent",
-                                        textDecoration: "none",
-                                        whiteSpace: "nowrap",
-                                    }}
-                                >
-                                    {item.label}
-                                </Link>
-                            ))
+                            NavbarMenu(locale).map((item) => {
+                                const isActive = selectedKey === item.key;
+                                return (
+                                    <Link
+                                        key={item.key}
+                                        href={item.href}
+                                        style={{
+                                            display: "inline-block",
+                                            padding: "6px 12px",
+                                            borderRadius: 40,
+                                            fontWeight: 400,
+                                            fontSize: 13,
+                                            color: isActive ? "white" : "#fff",
+                                            backgroundColor: isActive
+                                                ? "#E71C47"
+                                                : "transparent",
+                                            textDecoration: "none",
+                                            whiteSpace: "nowrap",
+                                        }}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                );
+                            })
                         ) : (
                             <Button
                                 type="text"
@@ -232,21 +229,17 @@ export default function NavBar() {
                     mode="vertical"
                     selectedKeys={[selectedKey]}
                     onClick={() => setMobileOpen(false)}
-                    style={{
-                        color: "#333", // warna teks default untuk semua item (tidak terpilih)
-                        fontWeight: 500,
-                    }}
                     items={NavbarMenu(locale).map((item) => ({
                         ...item,
+                        label: (
+                            <Link href={item.href} style={{ color: "inherit" }}>
+                                {item.label}
+                            </Link>
+                        ),
                         style:
                             selectedKey === item.key
-                                ? {
-                                      color: "#E71C47", // teks saat aktif
-                                      fontWeight: "bold",
-                                  }
-                                : {
-                                      color: "#333", // teks saat tidak aktif
-                                  },
+                                ? { color: "#E71C47", fontWeight: "bold" }
+                                : { color: "#333" },
                     }))}
                 />
             </Drawer>

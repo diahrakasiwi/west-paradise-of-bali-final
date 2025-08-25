@@ -1,10 +1,4 @@
 import {
-    ProductFilled,
-    ShopFilled,
-    BulbFilled,
-    HomeFilled,
-    CarFilled,
-    MedicineBoxFilled,
     FileTextFilled,
     CalendarFilled,
 } from "@ant-design/icons";
@@ -46,6 +40,23 @@ export const SidebarMenu = () => {
                         : "/assets/icon/ikon_desa_wisata_putih.svg"
                 }
                 alt="Desa Wisata"
+                style={{ width: 20, height: 20 }}
+            />
+        ),
+    },
+    {
+        key: "/dashboard/paket",
+        label: (
+            <Link href="/dashboard/paket">Paket Wisata</Link>
+        ),
+        icon: (
+            <img
+                src={
+                    url.startsWith("/dashboard/paket")
+                        ? "/assets/icon/icon_paket_wisata_merah.svg"
+                        : "/assets/icon/icon_paket_wisata.svg"
+                }
+                alt="Paket Wisata"
                 style={{ width: 20, height: 20 }}
             />
         ),
@@ -161,7 +172,7 @@ export const SidebarMenu = () => {
     {
         key: "/dashboard/reviews",
         label: (
-            <Link href="/dashboard/reviews">Peringkat dan Ulasan</Link>
+            <Link href="/dashboard/reviews">Rating dan Ulasan</Link>
         ),
         icon: (
             <img
@@ -170,7 +181,7 @@ export const SidebarMenu = () => {
                         ? "/assets/icon/ikon_peringkat_merah.svg"
                         : "/assets/icon/ikon_peringkat_putih.svg"
                 }
-                    alt="Peringkat dan Ulasan"
+                    alt="Rating dan Ulasan"
                     style={{ width: 20, height: 20 }}
                 />
         ),

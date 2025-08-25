@@ -12,7 +12,7 @@ import {
 import DestinationSelect from "../../common/select/destination";
 import { usePage } from "@inertiajs/inertia-react";
 import CustomCard from "../../common/card";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
 import { useState } from "react";
 import Hero from "../../common/hero";
 import translations from "../../../lang/lang";
@@ -74,7 +74,6 @@ export default function DestinationContent() {
                     body: JSON.stringify({ type }),
                 });
             } catch (error) {
-                console.error("Gagal mencatat pencarian:", error);
             }
         }
     };

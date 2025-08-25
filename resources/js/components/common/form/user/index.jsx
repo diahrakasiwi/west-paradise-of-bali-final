@@ -188,19 +188,19 @@ export default function FormUser({
                 </Form.Item>
 
                 <Row justify="end" gutter={16}>
-                    <Col>
-                        <Button danger> Batal </Button>
-                    </Col>
-                    <Col>
-                        <Button
-                            type="primary"
-                            htmlType="submit"
-                            loading={loading}
-                            style={{ backgroundColor: "#26C72B" }}
-                        >
-                            Simpan
-                        </Button>
-                    </Col>
+                <Col>
+                    <Button danger onClick={onCancel}>Batal</Button>
+                </Col>
+                <Col>
+                    <Button
+                    type="primary"
+                    htmlType="submit"
+                    loading={loading}
+                    style={{ backgroundColor: "#26C72B" }}
+                    >
+                    Simpan
+                    </Button>
+                </Col>
                 </Row>
             </Form>
         </div>

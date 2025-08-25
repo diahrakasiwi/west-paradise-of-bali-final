@@ -16,11 +16,12 @@ import FormReview from "../../common/form/review";
 import { usePage } from "@inertiajs/inertia-react";
 import { Inertia } from "@inertiajs/inertia";
 import { useState } from "react";
+import translations from "../../../lang/lang";
 
 const { Paragraph } = Typography;
 
 export default function ReviewContent() {
-    const { id, type, reviews, access } = usePage().props;
+    const { id, type, reviews, access, locale } = usePage().props;
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 5;
 
@@ -49,8 +50,8 @@ export default function ReviewContent() {
         Inertia.post("/review", values, {
             onSuccess: () => {
                 notification.success({
-                    message: "Berhasil",
-                    description: "Ulasan berhasil ditambahkan.",
+                    message: t.label.success,
+                    description: t.label.successDesc,
                 });
 
                 // ⬇ reload hanya bagian `reviews` dan `averageRating` dari server
@@ -61,13 +62,15 @@ export default function ReviewContent() {
             },
             onError: (errors) => {
                 notification.error({
-                    message: "Gagal",
+                    message: t.label.failed,
                     description:
-                        errors.name || "Terjadi kesalahan saat menambahkan ulasan.",
+                        errors.name || t.label.failedDesc,
                 });
             },
         });
     };
+
+    const t = translations[locale || "id"];
 
     return (
         <div
@@ -88,7 +91,7 @@ export default function ReviewContent() {
                     style={{ color: "white" }}
                 />
                 <span style={{ color: "white", fontSize: 16, fontWeight: 600 }}>
-                    Detail Ulasan
+                    {t.label.detailReview}
                 </span>
             </Flex>
 
@@ -99,11 +102,10 @@ export default function ReviewContent() {
                             {reviews.length === 0 ? (
                                 <div style={{ textAlign: "center", padding: "32px 0" }}>
                                     <Typography.Title level={4}>
-                                        Belum ada ulasan.
+                                        {t.label.noReview}
                                     </Typography.Title>
                                     <Typography.Paragraph style={{ color: "#666" }}>
-                                        Jadilah pengguna pertama yang memberikan ulasan dan bantu
-                                        pengunjung lainnya!
+                                        {t.label.firstReview}
                                     </Typography.Paragraph>
                                 </div>
                             ) : (

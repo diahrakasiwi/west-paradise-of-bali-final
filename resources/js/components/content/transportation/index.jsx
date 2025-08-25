@@ -3,8 +3,8 @@ import { Card, Flex, notification, Table, Modal } from "antd";
 import TransportationColumns from "./columns";
 import { Inertia } from "@inertiajs/inertia";
 import FormSelectTransportation from "../../common/select/transportation";
-import AddButton from "../../common/add-button";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import { useState, useEffect } from "react";
 
 export default function TransportationContent() {
@@ -38,7 +38,6 @@ export default function TransportationContent() {
             });
         },
         onImageDetail: (record) => {
-        console.log("PREVIEW RECORD:", JSON.stringify(record, null, 2));
             setPreviewData(record);
             setPreviewVisible(true);
         },

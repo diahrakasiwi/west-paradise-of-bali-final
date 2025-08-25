@@ -1,21 +1,40 @@
 import { usePage } from "@inertiajs/inertia-react";
 import { Typography, Image, Space, Button, Grid, Flex } from "antd";
-import {
-    EyeOutlined,
-    CalendarOutlined,
-    ArrowLeftOutlined,
-} from "@ant-design/icons";
+import { EyeOutlined, CalendarOutlined, ArrowLeftOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { Inertia } from "@inertiajs/inertia";
-import BackgroundHomePage from "../background-home-page";
+import { useState, useEffect } from "react";
 
 const { useBreakpoint } = Grid;
 const { Title } = Typography;
 
 export default function DetailNewsContent() {
-    const {data, locale, views} = usePage().props;
+    const { news, views: totalViews, locale } = usePage().props;
     const screens = useBreakpoint();
     const isMobile = !screens.md;
+
+    const [views, setViews] = useState(0);
+
+    // Animasi counter view
+    useEffect(() => {
+        let start = 0;
+        const end = totalViews ?? 0;
+        const duration = 600; // durasi animasi dalam ms
+        const increment = Math.ceil(end / (duration / 16)); // kira-kira 60fps
+
+        const counter = setInterval(() => {
+            start += increment;
+            if (start >= end) {
+                start = end;
+                clearInterval(counter);
+            }
+            setViews(start);
+        }, 16);
+
+        return () => clearInterval(counter);
+    }, [totalViews]);
+
+    if (!news) return <div>Loading...</div>;
 
     return (
         <div style={{ fontFamily: "Poppins, sans-serif" }}>
@@ -27,33 +46,21 @@ export default function DetailNewsContent() {
                     alignItems: "center",
                 }}
             >
-                {/* Tombol Kembali */}
-                <Flex
-                    align="center"
-                    gap={10}
-                    style={{ marginBottom: 24, marginTop: isMobile ? 24 : 50 }}
-                >
+                <Flex align="center" gap={10} style={{ marginBottom: 24, marginTop: isMobile ? 24 : 50 }}>
                     <Button
                         type="text"
                         icon={<ArrowLeftOutlined style={{ fontSize: 18 }} />}
                         onClick={() => Inertia.visit(`/news?lang=${locale}`)}
                         style={{ color: "white" }}
                     />
-                    <span
-                        style={{
-                            color: "white",
-                            fontSize: 16,
-                            fontWeight: 500,
-                        }}
-                    >
-                        Kembali ke Pilihan Berita
+                    <span style={{ color: "white", fontSize: 16, fontWeight: 500 }}>
+                        {locale === "en" ? "Back to News List" : "Kembali ke Pilihan Berita"}
                     </span>
                 </Flex>
 
-                {/* Gambar Header */}
                 <Image
-                    src={data.thumbnail}
-                    alt={data.name}
+                    src={news.thumbnail}
+                    alt={news.title}
                     preview={false}
                     style={{
                         width: "100vw",
@@ -67,39 +74,21 @@ export default function DetailNewsContent() {
             </div>
 
             {/* Konten Utama */}
-            <div
-                style={{
-                    maxWidth: 900,
-                    margin: "0 auto",
-                    padding: "32px 24px",
-                }}
-            >
-                {/* Judul */}
+            <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 24px" }}>
                 <Title level={2} style={{ fontWeight: 700 }}>
-                    {data.title}
+                    {news.title}
                 </Title>
 
-                {/* Metadata */}
-                <Space
-                    style={{ color: "#777", fontSize: 14, marginBottom: 24 }}
-                >
-                    <EyeOutlined style={{ fontSize: 18, marginRight: 4 }}/>
-                    <span>{views ?? 0}</span>
+                <Space style={{ color: "#777", fontSize: 14, marginBottom: 24 }}>
+                    <EyeOutlined style={{ fontSize: 18, marginRight: 4 }} />
+                    <span>{views}</span> {/* <-- animasi counter */}
                     <CalendarOutlined />{" "}
-                    {dayjs(data.created_at)
-                        .locale(locale)
-                        .format("DD MMMM YYYY")}
+                    {dayjs(news.created_at).locale(locale).format("DD MMMM YYYY")}
                 </Space>
 
-                {/* Deskripsi */}
                 <div
-                    dangerouslySetInnerHTML={{ __html: data.description }}
-                    style={{
-                        fontSize: 16,
-                        color: "#444",
-                        lineHeight: "1.8",
-                        marginTop: 16,
-                    }}
+                    dangerouslySetInnerHTML={{ __html: news.description }}
+                    style={{ fontSize: 16, color: "#444", lineHeight: "1.8", marginTop: 16 }}
                 />
             </div>
         </div>

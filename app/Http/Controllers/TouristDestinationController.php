@@ -52,7 +52,6 @@ class TouristDestinationController extends Controller
      */
 
     public function store(Request $request)
-
     {
         Log::info('Request data:', $request->all());
         $validated = $request->validate([
@@ -64,7 +63,7 @@ class TouristDestinationController extends Controller
             'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|url',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',
@@ -113,7 +112,6 @@ class TouristDestinationController extends Controller
                 $destination->translateOrNew('en')->facilities = $translator->translate($validated['facilities'] ?? '', 'id', 'en');
 
                 $destination->save();
-
 
                 if (!empty($validated['photos'])) {
                     foreach ($validated['photos'] as $url) {
@@ -188,7 +186,6 @@ class TouristDestinationController extends Controller
         ]);
     }
 
-
     /**
      * Update the specified resource in storage.
      *
@@ -207,7 +204,7 @@ class TouristDestinationController extends Controller
             'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|url',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
             'authority' => 'required|string|max:255',
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
@@ -226,7 +223,8 @@ class TouristDestinationController extends Controller
             DB::transaction(function () use ($validated, $id) {
                 $destination = TouristDestination::findOrFail($id);
 
-                if ($destination->thumbnail) {
+                // Hapus thumbnail lama dari Supabase jika berubah
+                if ($destination->thumbnail && $destination->thumbnail !== $validated['thumbnail']) {
                     $parsed = parse_url($destination->thumbnail);
                     $path = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
                     if ($path) {
@@ -240,6 +238,7 @@ class TouristDestinationController extends Controller
                     'address' => $validated['address'],
                     'thumbnail' => $validated['thumbnail'],
                     'contact' => $validated['contact'],
+                    'facilities' => $validated['facilities'] ?? null,
                     'google_business' => $validated['google_business'] ?? null,
                     'latitude' => $validated['latitude'],
                     'authority' => $validated['authority'],
@@ -268,8 +267,12 @@ class TouristDestinationController extends Controller
 
                 $destination->save();
 
+                // Simpan foto baru
+                $oldImages = $destination->images;
                 $destination->images()->delete();
-                foreach ($destination->images as $img) {
+
+                // Hapus dari Supabase
+                foreach ($oldImages as $img) {
                     $parsed = parse_url($img->image_url);
                     $path = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
                     if ($path) {
@@ -277,13 +280,12 @@ class TouristDestinationController extends Controller
                     }
                 }
 
-                if (!empty($validated['photos'])) {
-                    foreach ($validated['photos'] as $url) {
-                        ImageTouristDestination::create([
-                            'tourist_destination_id' => $destination->id,
-                            'image_url' => $url,
-                        ]);
-                    }
+                // Tambah foto baru
+                foreach ($validated['photos'] as $url) {
+                    ImageTouristDestination::create([
+                        'tourist_destination_id' => $destination->id,
+                        'image_url' => $url,
+                    ]);
                 }
             });
 
@@ -291,6 +293,8 @@ class TouristDestinationController extends Controller
                 ->to('/dashboard/tourist-destinations')
                 ->with('success', 'Destinasi Wisata berhasil ditambahkan.');
         } catch (\Exception $e) {
+            Log::error('Gagal update destinasi: ' . $e->getMessage());
+            Log::error($e->getTraceAsString());
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat memperbarui data. Silakan periksa log.');

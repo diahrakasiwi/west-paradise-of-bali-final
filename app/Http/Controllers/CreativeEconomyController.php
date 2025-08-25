@@ -21,7 +21,8 @@ class CreativeEconomyController extends Controller
      */
     public function index()
     {
-        $creativeEconomy = CreativeEconomy::with('images')->get();
+        $creativeEconomy = CreativeEconomy::with('images', 'category')->get();
+        
         return Inertia::render('dashboard/creative-economy/Page', [
             'creativeEconomy' => $creativeEconomy
         ]);
@@ -37,6 +38,7 @@ class CreativeEconomyController extends Controller
         $category = Category::where('status', true)
             ->where('type_category', 'Ekonomi Kreatif')
             ->get();
+
         return Inertia::render('dashboard/creative-economy/create/Page', [
             'category' => $category
         ]);
@@ -48,6 +50,7 @@ class CreativeEconomyController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+
     public function store(Request $request)
     { {
             Log::info('Request data:', $request->all());
@@ -59,10 +62,10 @@ class CreativeEconomyController extends Controller
                 'description' => 'required|string',
                 'category_id' => 'required|exists:categories,id',
                 'type_category' => 'required|string|max:255',
-                'thumbnail' => 'required|string',
+                'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
                 'contact' => 'required|string|max:255',
                 'facilities' => 'nullable|string',
-                'google_business' => 'nullable|string',
+                'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
                 'latitude' => 'required|numeric',
                 'longitude' => 'required|numeric',
                 'is_published' => 'boolean',
@@ -70,8 +73,8 @@ class CreativeEconomyController extends Controller
                 'start_time' => 'nullable|date_format:H:i',
                 'end_time' => 'nullable|date_format:H:i',
                 'is_fullday' => 'nullable|boolean',
-                'photos' => 'array',
-                'photos.*' => 'string',
+                'photos' => 'required|array|min:1',
+                'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             ]);
 
             try {
@@ -99,12 +102,15 @@ class CreativeEconomyController extends Controller
                         'is_published' => $validated['is_published'] ?? false,
                     ]);
 
-                    $creativeEconomy->description = $validated['description'];
-                    $creativeEconomy->facilities = $validated['facilities'] ?? null;
+                    $creativeEconomy->translateOrNew('id')->name = $validated['name'];
+                    $creativeEconomy->translateOrNew('id')->description = $validated['description'];
+                    $creativeEconomy->translateOrNew('id')->facilities = $validated['facilities'] ?? null;
 
                     $translator = new GeminiTranslator();
+                    $creativeEconomy->translateOrNew('en')->name = $translator->translate($validated['name'], 'id', 'en');
                     $creativeEconomy->translateOrNew('en')->description = $translator->translate($validated['description'], 'id', 'en');
                     $creativeEconomy->translateOrNew('en')->facilities = $translator->translate($validated['facilities'] ?? '', 'id', 'en');
+                    
                     $creativeEconomy->save();
 
                     if (!empty($validated['photos'])) {
@@ -117,10 +123,10 @@ class CreativeEconomyController extends Controller
                     }
                 });
 
-                return redirect()
-                    ->to('/dashboard/creative-economy')
-                    ->with('success', 'Ekonomi Kreatif berhasil ditambahkan.');
+                return Inertia::location('/dashboard/creative-economy');
             } catch (\Exception $e) {
+                Log::error('Gagal menambahkan ekonomi kreatif: ' . $e->getMessage());
+                Log::error($e->getTraceAsString());
                 return redirect()->back()
                     ->withInput()
                     ->with('error', 'Terjadi kesalahan saat menyimpan data. Silakan periksa log.');
@@ -144,7 +150,7 @@ class CreativeEconomyController extends Controller
         // Hitung rata-rata rating dari review
         $averageRating = $creativeEconomy->reviews()->avg('rating');
 
-        return Inertia::render('destination/Detail/Page', [
+        return Inertia::render('creativeEconomy/Detail/Page', [
             'data' => $creativeEconomy,
             'reviews' => $creativeEconomy->reviews,
             'views' => $creativeEconomy->views,
@@ -171,6 +177,14 @@ class CreativeEconomyController extends Controller
             'category' => $category
         ]);
     }
+    public function images($id)
+    {
+        $creativeEconomy = CreativeEconomy::with('images')->findOrFail($id);
+        
+        return Inertia::render('Dashboard/CreativeEconomy/Images', [
+            'creativeEconomy' => $creativeEconomy,
+        ]);
+    }
 
     /**
      * Update the specified resource in storage.
@@ -181,20 +195,18 @@ class CreativeEconomyController extends Controller
      */
     public function update(Request $request, $id)
     {
-        Log::info('Update request data:', $request->all());
-
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'district' => 'required|string|max:255',
             'village' => 'required|string|max:255',
             'address' => 'required|string',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
+            'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'category_id' => 'required|exists:categories,id',
             'type_category' => 'required|string|max:255',
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|string',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',
@@ -202,17 +214,17 @@ class CreativeEconomyController extends Controller
             'start_time' => 'nullable|date_format:H:i',
             'end_time' => 'nullable|date_format:H:i',
             'is_fullday' => 'nullable|boolean',
-            'photos' => 'array',
-            'photos.*' => 'string',
-            ''
+            'photos' => 'required|array|min:1',
+            'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
         ]);
 
         try {
+            Log::debug('Validated data', $validated);
             DB::transaction(function () use ($validated, $id) {
                 $creativeEconomy = CreativeEconomy::findOrFail($id);
 
-
-                if ($creativeEconomy->thumbnail) {
+                // Hapus thumbnail lama dari Supabase jika berubah
+                if ($creativeEconomy->thumbnail && $creativeEconomy->thumbnail !== $validated['thumbnail']) {
                     $parsed = parse_url($creativeEconomy->thumbnail);
                     $path = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
                     if ($path) {
@@ -243,16 +255,24 @@ class CreativeEconomyController extends Controller
                     'is_published' => $validated['is_published'] ?? false,
                 ]);
 
-                $creativeEconomy->description = $validated['description'];
-                $creativeEconomy->facilities = $validated['facilities'] ?? null;
+                $creativeEconomy->translateOrNew('id')->name = $validated['name'];
+                $creativeEconomy->translateOrNew('id')->description = $validated['description'];
+                $creativeEconomy->translateOrNew('id')->facilities = $validated['facilities'] ?? null;
 
+                // Bahasa Inggris (menggunakan Gemini)
                 $translator = new GeminiTranslator();
+                $creativeEconomy->translateOrNew('en')->name = $translator->translate($validated['name'], 'id', 'en');
                 $creativeEconomy->translateOrNew('en')->description = $translator->translate($validated['description'], 'id', 'en');
                 $creativeEconomy->translateOrNew('en')->facilities = $translator->translate($validated['facilities'] ?? '', 'id', 'en');
+                
                 $creativeEconomy->save();
 
+                // Simpan foto baru
+                $oldImages = $creativeEconomy->images;
                 $creativeEconomy->images()->delete();
-                foreach ($creativeEconomy->images as $img) {
+
+                // Hapus dari Supabase
+                foreach ($oldImages as $img) {
                     $parsed = parse_url($img->image_url);
                     $path = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
                     if ($path) {
@@ -260,13 +280,12 @@ class CreativeEconomyController extends Controller
                     }
                 }
 
-                if (!empty($validated['photos'])) {
-                    foreach ($validated['photos'] as $url) {
-                        ImageCreativeEconomy::create([
-                            'creative_economy_id' => $creativeEconomy->id,
-                            'image_url' => $url,
-                        ]);
-                    }
+                // Tambah foto baru
+                foreach ($validated['photos'] as $url) {
+                    ImageCreativeEconomy::create([
+                        'creativeEconomy_id' => $creativeEconomy->id,
+                        'image_url' => $url,
+                    ]);
                 }
             });
 
@@ -274,7 +293,8 @@ class CreativeEconomyController extends Controller
                 ->to('/dashboard/creative-economy')
                 ->with('success', 'Data ekonomi kreatif berhasil diperbarui.');
         } catch (\Exception $e) {
-            Log::error('Update error:', ['message' => $e->getMessage()]);
+            Log::error('Gagal update ekonomi kreatif: ' . $e->getMessage());
+            Log::error($e->getTraceAsString());
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat memperbarui data.');
@@ -293,14 +313,14 @@ class CreativeEconomyController extends Controller
             DB::transaction(function () use ($id) {
                 $creativeEconomy = CreativeEconomy::findOrFail($id);
 
-                ImageCreativeEconomy::where('creative_economy_id', $creativeEconomy->id)->delete();
+                ImageCreativeEconomy::where('creativeEconomy_id', $creativeEconomy->id)->delete();
 
                 $creativeEconomy->delete();
             });
 
             return redirect()
                 ->to('/dashboard/creative-economy')
-                ->with('success', 'Ekonomi Kreatif berhasil dihapus.');
+                ->with('success', 'Kreatif Ekonomi berhasil dihapus.');
         } catch (\Exception $e) {
             return redirect()->back()
                 ->with('error', 'Terjadi kesalahan saat menghapus data. Silakan periksa log.');

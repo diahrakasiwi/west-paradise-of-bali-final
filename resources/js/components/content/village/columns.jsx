@@ -1,7 +1,9 @@
 import { Inertia } from "@inertiajs/inertia";
 import ActionTable from "../../common/action-table";
 
-export default function VillageColumns({ onDelete }) {
+const safeText = (val) => (val ? String(val) : ""); // amanin biar gak null
+
+const VillageColumns = ({ onDelete, onImageDetail }) => {
     const columns = [
         {
             title: "No",
@@ -9,24 +11,28 @@ export default function VillageColumns({ onDelete }) {
             render: (text, record, index) => index + 1,
         },
         {
-            title: "Nama Desa",
+            title: "Nama Desa Wisata",
             dataIndex: "name",
             key: "name",
+            render: (text) => safeText(text), // amanin
         },
         {
             title: "Kecamatan",
             dataIndex: "district",
             key: "district",
+            render: (text) => safeText(text),
         },
         {
             title: "Desa/Kelurahan",
             dataIndex: "village",
             key: "village",
+            render: (text) => safeText(text),
         },
         {
             title: "Alamat",
             dataIndex: "address",
             key: "address",
+            render: (text) => safeText(text),
         },
         {
             title: "Status",
@@ -56,7 +62,7 @@ export default function VillageColumns({ onDelete }) {
             render: (text, record) => (
                 <ActionTable
                     title="Desa Wisata"
-                    description={record.name}
+                    description={safeText(record?.name)}
                     actions="delete"
                     id={record.id}
                     process="images"
@@ -67,11 +73,13 @@ export default function VillageColumns({ onDelete }) {
                         onDelete(record.id);
                     }}
                     onImageDetail={() => {
-                        Inertia.get(`/dashboard/villages/${record.id}/images`);
+                        onImageDetail(record);
                     }}
                 />
             ),
         },
     ];
     return columns;
-}
+};
+
+export default VillageColumns;

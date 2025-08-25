@@ -51,10 +51,10 @@ class HealthFacilityController extends Controller
                 'village' => 'required|string|max:255',
                 'address' => 'required|string',
                 'description' => 'required|string',
-                'thumbnail' => 'required|string',
+                ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
                 'contact' => 'required|string|max:255',
                 'facilities' => 'nullable|string',
-                'google_business' => 'nullable|string',
+                'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
                 'latitude' => 'required|numeric',
                 'longitude' => 'required|numeric',
                 'is_published' => 'boolean',
@@ -62,8 +62,8 @@ class HealthFacilityController extends Controller
                 'start_time' => 'nullable|date_format:H:i',
                 'end_time' => 'nullable|date_format:H:i',
                 'is_fullday' => 'nullable|boolean',
-                'photos' => 'array',
-                'photos.*' => 'string',
+                'photos' => 'required|array|min:1',
+                'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             ]);
 
             try {
@@ -169,10 +169,10 @@ class HealthFacilityController extends Controller
             'village' => 'required|string|max:255',
             'address' => 'required|string',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
+            'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|string',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',
@@ -180,8 +180,8 @@ class HealthFacilityController extends Controller
             'start_time' => 'nullable|date_format:H:i',
             'end_time' => 'nullable|date_format:H:i',
             'is_fullday' => 'nullable|boolean',
-            'photos' => 'array',
-            'photos.*' => 'string',
+            'photos' => 'required|array|min:1',
+            'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
         ]);
 
         try {

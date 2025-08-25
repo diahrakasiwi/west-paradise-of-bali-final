@@ -34,6 +34,7 @@ export const HomePageMenu = ({ lang, locale }) => {
                 />
             ),
         },
+
         {
             key: "restaurants",
             label: (

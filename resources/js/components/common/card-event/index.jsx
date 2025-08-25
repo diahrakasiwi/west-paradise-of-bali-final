@@ -102,7 +102,7 @@ export default function CardEvent({
                             marginBottom: 5,
                         }}
                     >
-                    Kategori {category?.name_category || "Tidak diketahui"}
+                    {t.label.category} {category?.name_category || "Tidak diketahui"}
                     </Tag>
                 </div>
 
@@ -184,7 +184,9 @@ export default function CardEvent({
                             }}
                         >
                             <EnvironmentOutlined style={{ color: "#f44336" }} />
-                            <Text>{address}</Text>
+                            <Text>{address === "Belum ditentukan"
+                                ? t.label.undetermined
+                                : address}</Text>
                         </div>
                         <div
                             style={{

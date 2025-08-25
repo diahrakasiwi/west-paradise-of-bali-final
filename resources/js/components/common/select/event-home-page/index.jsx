@@ -1,14 +1,22 @@
-import { Card, Checkbox, Divider, Typography } from "antd";
+import { useState } from "react";
+import { Card, Checkbox, Typography } from "antd";
 import translations from "../../../../lang/lang";
 
 const { Title } = Typography;
 
-export default function EventSelect({ events = [], locale }) {
+export default function EventSelect({ events = [], locale, onCategoryChange }) {
+    // ambil daftar kategori unik dari events
     const categories = [...new Set(events.map((e) => e.category.name_category))];
-
-    console.log(events);
-
     const t = translations[locale || "id"];
+
+    const [selectedCategories, setSelectedCategories] = useState([]);
+
+    const handleChange = (checkedValues) => {
+        setSelectedCategories(checkedValues);
+        if (onCategoryChange) {
+            onCategoryChange(checkedValues); // kirim ke parent
+        }
+    };
 
     return (
         <Card
@@ -17,14 +25,18 @@ export default function EventSelect({ events = [], locale }) {
                 borderRadius: 12,
                 boxShadow: "0 4px 12px rgba(0, 0, 0, 0.06)",
             }}
-            bodyStyle={{ padding: 24 }}
+            bodyStyle={{ padding: 24, paddingTop: 2 }}
         >
-            {/* Kategori */}
+            {/* Judul kategori */}
             <Title level={5} style={{ marginBottom: 16 }}>
                 {t.destination.category}
             </Title>
+
+            {/* List kategori */}
             <Checkbox.Group
                 style={{ display: "flex", flexDirection: "column", gap: 12 }}
+                value={selectedCategories}
+                onChange={handleChange}
             >
                 {categories.map((cat) => (
                     <Checkbox key={cat} value={cat}>
@@ -32,22 +44,6 @@ export default function EventSelect({ events = [], locale }) {
                     </Checkbox>
                 ))}
             </Checkbox.Group>
-
-            {/* <Divider style={{ margin: "24px 0" }} /> */}
-
-            {/* Kecamatan */}
-            {/* <Title level={5} style={{ marginBottom: 16 }}>
-                {t.destination.district}
-            </Title>
-            <Checkbox.Group
-                style={{ display: "flex", flexDirection: "column", gap: 12 }}
-            >
-                {districts.map((dist) => (
-                    <Checkbox key={dist} value={dist}>
-                        {dist}
-                    </Checkbox>
-                ))}
-            </Checkbox.Group> */}
         </Card>
     );
 }

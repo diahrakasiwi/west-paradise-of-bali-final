@@ -14,4 +14,9 @@ class ReviewTranslation extends Model
     protected $fillable = [
         'review'
     ];
+
+    public function review()
+    {
+        return $this->belongsTo(Review::class);
+    }
 }

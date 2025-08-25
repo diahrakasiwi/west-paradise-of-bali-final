@@ -1,7 +1,10 @@
+import { message } from "antd";
+
 const translations = {
     id: {
         label: {
             description: "Deskripsi",
+            or: "atau",
             address: "Alamat Lengkap",
             village: "Desa/Kelurahan",
             district: "Kecamatan",
@@ -13,12 +16,51 @@ const translations = {
             nearbyPlaces: "Tempat Terdekat",
             detail: "Detail",
             otherInformation: "Informasi Lain",
-            ratingAndReview: "Peringkat dan Ulasan",
+            ratingAndReview: "Rating dan Ulasan",
             noReview: "Belum ada ulasan",
             firstReview: "Jadi pengulas pertama!",
             allReview: "Lihat Semua Ulasan",
+            addReview: "Tambah Rating dan Ulasan",
             authority: "Kewenangan",
+            backToChoice: "Kembali ke Pilihan", // en: "Back to Choices"
+            open24Hours: "24 Jam", // en: "24 Hours"
+            visitSite: "Kunjungi Situs", // en: "Visit Site"
+            notAvailable: "Tidak tersedia", // en: "Not available"
+            detailReview: "Detail Ulasan",
+            noReview: "Belum ada ulasan.",
+            firstReview: "Jadilah pengguna pertama yang memberikan ulasan dan bantu pengunjung lainnya!",
+            success: "Berhasil",
+            successDesc: "Ulasan berhasil ditambahkan.",
+            failed: "Gagal",
+            failedDesc: "Terjadi kesalahan saat menambahkan ulasan.",
+            review: "Ulasan",
+            reviewPlural: "Ulasan",
+            provideRatings: "Berikan Rating dan Ulasan",
+            name: "Nama",
+            category: "Kategori",
+            event: "Acara",
+            address: "Alamat",
+            undetermined: "Belum ditentukan",
+            paketWisata: "Paket Wisata yang Tersedia"
         },
+        placeholder: {
+            addName: "Masukkan Nama",
+            addEmail: "Masukkan Email",
+            addReview: "Masukkan Ulasan",
+        },
+
+        button: {
+            send: "Kirim",
+        },
+
+        message: {
+            rating: "Rating wajib diisi",
+            name: "Nama wajib diisi",
+            email: "Email wajib diisi",
+            failedEmail: "Email tidak valid",
+            review: "Ulasan wajib diisi",
+        },
+
         type: {
             "desa-wisata": "Desa Wisata",
             destinasi: "Destinasi Wisata",
@@ -33,23 +75,26 @@ const translations = {
             homePage: "Beranda",
             about: "Tentang Kami",
             destination: "Destinasi",
+            tourPackage: "Paket Wisata",
             event: "Acara",
             news: "Berita",
             mapTour: "Peta Lokasi",
             searchLocation: "Cari Lokasi",
         },
         heroSection: {
-            title: "Video Promosi Daya Tarik Wisata Jembrana",
+            title: "Video Promosi Destinasi Wisata Jembrana",
         },
         cardHomePage: {
             moreDestination: "Lihat Destinasi Lainnya",
             moreNews: "Lihat Berita Lainnya",
+            moreTourPackage: "Lihat Paket Wisata Lainyya",
             moreEvent: "Lihat Acara Lainnya",
             moreTouristVillage: "Lihat Desa Wisata Lainnya",
             moreRestaurant: "Lihat Restoran Lainnya",
             moreAccommodation: "Lihat Akomodasi Lainnya",
             news: "Berita Terkini",
             event: "Kalendar Acara",
+            tourPackage: "Paket Wisata",
             noEvent: "Belum ada acara",
         },
         aboutSection: {
@@ -165,7 +210,7 @@ const translations = {
                         title: "Akomodasi",
                         description:
                             "Temukan penginapan nyaman untuk liburanmu di Jembrana, dari hotel hingga homestay.",
-                        image: "/assets/images/hero-accomodation.png",
+                        image: "/assets/images/hero-accommodation.png",
                     },
                 ],
                 transportasi: [
@@ -237,6 +282,21 @@ const translations = {
                 searchNotFound: "Coba gunakan kata kunci yang lain.",
             },
         },
+        tourPackage: {
+            title: "Paket Wisata",
+            description:
+                "Ikuti perkembangan terbaru seputar dunia pariwisata Jembrana melalui berita, pengumuman resmi, dan informasi penting lainnya.",
+            packageForYou: "Paket Wisata untuk Anda",
+            all: "Semua",
+            filter: {
+                terbaru: "Terbaru",
+                terlama: "Terlama",
+            },
+            notification: {
+                notFound: "Paket Wisata tidak ditemukan",
+                searchNotFound: "Coba gunakan kata kunci yang lain.",
+            },
+        },
         mapTour: {
             hero: {
                 title: "Peta Destinasi",
@@ -256,15 +316,16 @@ const translations = {
         searchLocation: {
             title: "Cari Tempat Wisata",
             subTitle: "di Jembrana",
-            title2: "Tempat Wisata Terfavorit",
+            title2: "Rekomendasi Tempat Wisata",
             description:
-                "Nikmati pesona tempat wisata terfavorit di Jembrana yang menyuguhkan keindahan alam dan budaya, mulai dari hamparan pantai eksotis, panorama pegunungan, hingga spot-spot instagramable yang tak terlupakan",
+                "Nikmati pesona destinasi di Jembrana yang menyuguhkan keindahan alam dan budaya, mulai dari hamparan pantai eksotis, panorama pegunungan, hingga spot-spot instagramable yang tak terlupakan",
             empty: "Tidak ada hasil yang ditemukan. Coba cari dengan kata kunci yang berbeda.",
         },
     },
     en: {
         label: {
             description: "Description",
+            or: "or",
             address: "Full Address",
             village: "Village/Sub-district",
             district: "District",
@@ -280,12 +341,53 @@ const translations = {
             noReview: "There are no reviews yet",
             firstReview: "Be the first reviewer!",
             allReview: "See all reviews",
+            addReview: "Add Ratings dan Reviews",
+            backToChoice: "Back to Choices", // en: "Back to Choices"
+            open24Hours: "24 Hours", // en: "24 Hours"
+            visitSite: "Visit Site", // en: "Visit Site"
+            notAvailable: "Not available", // en: "Not available"
+            detailReview: "Review Details",
+            noReview: "No reviews yet.",
+            firstReview: "Be the first to leave a review and help others!",
+            success: "Success",
+            successDesc: "Review added successfully.",
+            failed: "Failed",
+            failedDesc: "An error occurred while adding the review.",
+            review: "Review",
+            reviewPlural: "Reviews",
+            provideRatings: "Add Ratings and Reviews",
+            name: "Name",
+            category: "Category",
+            event: "Event",
+            address: "Address",
+            undetermined: "Not determined",
+            paketWisata: "Available Tour Packages"
         },
+
+        placeholder: {
+            addName: "Add Name",
+            addEmail: "Add Email",
+            addReview: "Add Review",
+        },
+
+        button: {
+            send: "Send",
+        },
+
+        message: {
+            rating: "Rating is mandatory",
+            name: "Name is mandatory",
+            email: "Email is mandatory",
+            invalidEmail: "Invalid email",
+            review: "Review is mandatory",
+        },
+
         type: {
             "desa-wisata": "Tourist Village",
             destinasi: "Tourist Destination",
             restoran: "Restaurant",
             akomodasi: "Accommodation",
+            "paket-wisata": "Tour Package",
             "ekonomi-kreatif": "Creative Economy",
             "fasilitas-kesehatan": "Health Facility",
             transportasi: "Transportation",
@@ -295,6 +397,7 @@ const translations = {
             homePage: "Home",
             about: "About Us",
             destination: "Destination",
+            tourPackage: "Tour Package",
             event: "Event",
             news: "News",
             mapTour: "Map Location",
@@ -306,11 +409,13 @@ const translations = {
         cardHomePage: {
             moreDestination: "See More Destination",
             moreNews: "See More News",
+            moreTourPackage: "See More Tour Package",
             moreEvent: "See More Event",
             moreTouristVillage: "See More Tourist Village",
             moreRestaurant: "See More Restaurant",
             moreAccommodation: "See More Accommodation",
             news: "Latest News",
+            tourPackage: "Paket Wisata",
             event: "Event Calendar",
             noEvent: "No events yet",
         },
@@ -348,36 +453,43 @@ const translations = {
                     icon: "/assets/icon/ikon_destinasi_wisata.png",
                     title: "Tourist Destinations",
                     desc: "Information on stunning natural, cultural, and historical tourist attractions in Jembrana.",
+                    link: "/destination"
                 },
                 {
                     icon: "/assets/icon/ikon_desa_wisata.png",
                     title: "Tourist Villages",
                     desc: "Profiles of leading tourist villages with local wisdom and unique community characteristics.",
+                    link: "/destination?lang=id&type=desa-wisata"
                 },
                 {
                     icon: "/assets/icon/ikon_restoran.png",
                     title: "Restaurants",
                     desc: "Recommendations for dining places and typical West Bali cuisine that can be enjoyed by tourists.",
+                    link: "/destination?lang=id&type=restoran"
                 },
                 {
                     icon: "/assets/icon/ikon_ekraf.png",
                     title: "Creative Economy",
                     desc: "Exploration of local handicrafts, arts, and creative businesses thriving in Jembrana.",
+                    link: "/destination?lang=id&type=ekonomi-kreatif"
                 },
                 {
                     icon: "/assets/icon/ikon_akomodasi.png",
                     title: "Accommodation",
                     desc: "Accommodation options ranging from hotels, villas, to homestays to suit various needs.",
+                    link: "/destination?lang=id&type=akomodasi"
                 },
                 {
                     icon: "/assets/icon/ikon_transportasi.png",
                     title: "Transportation",
                     desc: "Guidance on local transportation modes to easily reach various tourist locations.",
+                    link: "/destination?lang=id&type=transportasi"
                 },
                 {
                     icon: "/assets/icon/ikon_faskes.png",
                     title: "Health Facilities",
                     desc: "Important information about clinics, hospitals, and health services available in Jembrana.",
+                    link: "/destination?lang=id&type=fasilitas-kesehatan"
                 },
             ],
         },
@@ -420,7 +532,7 @@ const translations = {
                         title: "Accommodation",
                         description:
                             "Find comfortable stays in Jembrana for your holiday, from hotels to homestays.",
-                        image: "/assets/images/hero-accomodation.png",
+                        image: "/assets/images/hero-accommodation.png",
                     },
                 ],
                 transportasi: [
@@ -485,11 +597,27 @@ const translations = {
                 terbaru: "Latest",
                 terlama: "Oldest",
             },
-
             notification: {
                 notFound: "News not found",
                 searchNotFound: "Try using different keywords.",
             },
+        },
+
+        tourPackage: {
+            title: "Tour Package",
+            description:
+                "Stay up to date with the latest developments in Jembrana tourism through news, official announcements, and other important information.",
+            packageForYou: "Tour Package for You",
+            all: "All",
+            filter: {
+                terbaru: "Latest",
+                terlama: "Oldest",
+            },
+            notification: {
+                notFound: "Tour Package not found",
+                searchNotFound: "Try using another keyword.",
+            },
+
         },
         mapTour: {
             hero: {
@@ -510,9 +638,9 @@ const translations = {
         searchLocation: {
             title: "Search Tourist Places",
             subTitle: "in Jembrana",
-            title2: "Most Favorite Tourist Places",
+            title2: "Recommended Tourist Attractions",
             description:
-                "Enjoy the charm of the most favorite tourist places in Jembrana that offer natural beauty and culture, from exotic beach stretches, mountain panoramas, to unforgettable Instagrammable spots.",
+                "Enjoy the charm of Jembrana's destinations, which offer natural and cultural beauty, from exotic stretches of beaches, panoramic mountain views, to unforgettable Instagrammable spots.",
             empty: "No results found. Try searching with different keywords.",
         },
     },

@@ -6,13 +6,13 @@ import {
     Input,
     Typography,
     Space,
-    Select,
     Upload,
     Row,
     Col,
     TimePicker,
     Divider,
     Popconfirm,
+    message,
 } from "antd";
 import { useState, useEffect } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
@@ -36,11 +36,13 @@ export default function FormTranportasi({
 }) {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
-    const [isFullDay, setIsFullDay] = useState(
-        initialValues?.is_fullday ?? false
-    );
-    const [thumbnailPreview, setThumbnailPreview] = useState(null);
+
+    const [thumbnailPreview, setThumbnailPreview] = useState("");
     const [photosPreview, setPhotosPreview] = useState([]);
+    [];
+    const [isFullDay, setIsFullDay] = useState(
+        initialValues?.is_24_hours ?? false
+    );
 
     const handleFinish = async (values) => {
         setLoading(true);
@@ -91,6 +93,12 @@ export default function FormTranportasi({
             );
         }
     }, [initialValues]);
+
+    const getPathFromUrl = (url) => {
+        const { pathname } = new URL(url);
+        return decodeURIComponent(pathname.split("/").slice(4).join("/"));
+    };
+
     return (
         <div>
             <Card style={{ borderRadius: 10 }}>
@@ -327,7 +335,7 @@ export default function FormTranportasi({
                     <Form.Item
                         label="Foto"
                         name="photos"
-                        rules={[{ required: true, message: "Upload foto" }]}
+                        rules={[{ required: true, message: "Upload minimal 1 foto" }]}
                     >
                     <div
                         style={{
@@ -447,6 +455,20 @@ export default function FormTranportasi({
                         </>
                     </Form.Item>
 
+                    <div
+                        style={{
+                            backgroundColor: "#FFFDF0",
+                            padding: 10,
+                            borderLeft: "6px solid orange",
+                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                            marginBottom: 24,
+                            fontWeight: 320,
+                        }}
+                    >
+                        <Text>
+                            <b>Petunjuk Pengisian Form:</b> Gunakan tanda strip (-) apabila kolom kontak, kewenangan, dan google business/website tidak diisi.
+                        </Text>
+                    </div>
                     <Row gutter={16}>
                         <Col span={12}>
                             <Form.Item

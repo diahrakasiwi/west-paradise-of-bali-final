@@ -22,7 +22,7 @@ export default function NewsCard({ slug, title, createdAt, imageUrl, views, card
                     display: "flex",
                     flexDirection: "column",
                 }}
-                bodyStyle={{ padding: "16px" }}
+                styles={{ body: { padding: 16 } }}
                 cover={
                     <img
                         src={imageUrl}
@@ -66,10 +66,9 @@ export default function NewsCard({ slug, title, createdAt, imageUrl, views, card
                         <CalendarOutlined />
                         {dayjs(createdAt).format("D MMMM YYYY")}
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <EyeOutlined />
-                        {views ?? 0}
-                    </div>
+                    <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <EyeOutlined /> {views ?? 0} 
+                    </span>
                 </div>
             </Card>
         </Link>

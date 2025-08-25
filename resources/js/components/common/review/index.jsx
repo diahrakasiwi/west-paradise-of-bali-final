@@ -6,8 +6,6 @@ import translations from "../../../lang/lang";
 const { Paragraph } = Typography;
 
 export default function ReviewSection({ id, model, reviews, access, locale }) {
-    console.log(reviews);
-
     const ratingStats = [5, 4, 3, 2, 1].map((star) => {
         const total = reviews.length;
         const count = reviews.filter((r) => r.rating === star).length;
@@ -173,7 +171,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
             </Button>
 
             <p style={{ textAlign: "center", marginTop: 10, marginBottom: 10 }}>
-                atau
+                {t.label.or}
             </p>
 
             <Button
@@ -189,7 +187,7 @@ export default function ReviewSection({ id, model, reviews, access, locale }) {
                     Inertia.visit(`/review/?id=${id}&type=${model}&access=${access}`);
                 }}
             >
-                Tambah Peringkat dan Ulasan
+                 {t.label.addReview}
             </Button>
         </div>
         </div>

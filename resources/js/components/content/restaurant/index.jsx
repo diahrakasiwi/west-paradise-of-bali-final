@@ -1,8 +1,8 @@
 import { Card, Flex, notification, Table, Modal } from "antd";
 import FormSelectRestaurant from "../../common/select/restaurant";
 import { usePage } from "@inertiajs/inertia-react";
-import AddButton from "../../common/add-button";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import RestaurantColumns from "./colums";
 import { Inertia } from "@inertiajs/inertia";
 import { useEffect, useState } from "react"; 
@@ -38,7 +38,6 @@ export default function RestaurantContent() {
             });
         },
         onImageDetail: (record) => {
-        console.log("PREVIEW RECORD:", JSON.stringify(record, null, 2));
             setPreviewData(record);
             setPreviewVisible(true);
         },

@@ -3,8 +3,8 @@ import HealthFacilityColumns from "./colums";
 import { Inertia } from "@inertiajs/inertia";
 import { Card, Flex, notification, Table, Modal } from "antd";
 import FormSelectHealthFacility from "../../common/select/health-facility";
-import AddButton from "../../common/add-button";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import { useState, useEffect } from "react";
 
 export default function HealthFacilitiesContent() {
@@ -38,7 +38,6 @@ export default function HealthFacilitiesContent() {
             });
         },
         onImageDetail: (record) => {
-        console.log("PREVIEW RECORD:", JSON.stringify(record, null, 2));
             setPreviewData(record);
             setPreviewVisible(true);
         },

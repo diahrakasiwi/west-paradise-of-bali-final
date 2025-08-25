@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Models\Accomodation;
+use App\Models\accommodation;
 use Illuminate\Support\ServiceProvider;
 use Inertia\Inertia;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -38,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
             'destination' => TouristDestinationTranslation::class,
             'event' => Event::class,
             'transportation' => Transportation::class,
-            'accomodation' => Accomodation::class,
+            'accommodation' => accommodation::class,
             // tambahkan jenis lain kalau pakai
         ]);
     }

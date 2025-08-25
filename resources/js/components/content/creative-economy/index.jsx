@@ -1,10 +1,10 @@
 import { usePage } from "@inertiajs/inertia-react";
 import CreativeEconomyColumns from "./columns";
 import { Inertia } from "@inertiajs/inertia";
-import AddButton from "../../common/add-button";
 import { Card, Flex, notification, Table, Modal } from "antd";
 import FormSelectCreativeEconomy from "../../common/select/creative-economy";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import { useState, useEffect } from "react";
 
 export default function CreativeEconomyContent() {
@@ -13,6 +13,7 @@ export default function CreativeEconomyContent() {
     const [searchValue, setSearchValue] = useState("");
     const [selectedDistrict, setSelectedDistrict] = useState("");
     const [selectedVillage, setSelectedVillage] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("");
     const [filteredData, setFilteredData] = useState(creativeEconomy);
 
     const [previewVisible, setPreviewVisible] = useState(false);
@@ -38,7 +39,6 @@ export default function CreativeEconomyContent() {
             });
         },
         onImageDetail: (record) => {
-        console.log("PREVIEW RECORD:", JSON.stringify(record, null, 2));
             setPreviewData(record);
             setPreviewVisible(true);
         },
@@ -57,22 +57,25 @@ export default function CreativeEconomyContent() {
             const matchVillage = selectedVillage
                 ? item.village === selectedVillage
                 : true;
-
-            return matchSearch && matchDistrict && matchVillage;
+            const matchCategory = selectedCategory
+                ? item.category?.name_category === selectedCategory
+                : true;
+            return matchSearch && matchDistrict && matchVillage && matchCategory;
         });
 
         setFilteredData(filtered);
-    }, [creativeEconomy, searchValue, selectedDistrict, selectedVillage]);
+    }, [creativeEconomy, searchValue, selectedDistrict, selectedVillage, selectedCategory]);
 
     return (
         <div>
             <Card style={{ marginBottom: 16, borderRadius: 8 }}>
                 <FormSelectCreativeEconomy
-                    onFilter={({ district, village }) => {
+                    creativeEconomy={creativeEconomy}
+                    onFilter={({ district, village, category }) => {
                         setSelectedDistrict(district);
                         setSelectedVillage(village);
+                        setSelectedCategory(category);
                     }}
-                    creativeEconomy={creativeEconomy}
                 />
             </Card>
             <Card style={{ borderRadius: 8 }}>

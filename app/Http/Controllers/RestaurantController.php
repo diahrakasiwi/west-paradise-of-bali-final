@@ -43,18 +43,17 @@ class RestaurantController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    { {
-            Log::info('Request data:', $request->all());
+    { { 
             $validated = $request->validate([
                 'name' => 'required|string|max:255',
                 'district' => 'required|string|max:255',
                 'village' => 'required|string|max:255',
                 'address' => 'required|string',
                 'description' => 'required|string',
-                'thumbnail' => 'required|string',
+                'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
                 'contact' => 'required|string|max:255',
                 'facilities' => 'nullable|string',
-                'google_business' => 'nullable|string',
+                'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
                 'latitude' => 'required|numeric',
                 'longitude' => 'required|numeric',
                 'is_published' => 'boolean',
@@ -62,8 +61,8 @@ class RestaurantController extends Controller
                 'start_time' => 'nullable|date_format:H:i',
                 'end_time' => 'nullable|date_format:H:i',
                 'is_fullday' => 'nullable|boolean',
-                'photos' => 'array',
-                'photos.*' => 'string',
+                'photos' => 'required|array|min:1',
+            'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             ]);
 
             try {
@@ -127,7 +126,22 @@ class RestaurantController extends Controller
      */
     public function show($id)
     {
-        //
+        $restaurant = Restaurant::with(['reviews'])->findOrFail($id);
+
+        // Tambah 1 view setiap kali dikunjungi
+        $restaurant->increment('views');
+
+        // Hitung rata-rata rating dari review
+        $averageRating = $restaurant->reviews()->avg('rating');
+
+        return Inertia::render('destination/Detail/Page', [
+            'data' => $restaurant,
+            'reviews' => $restaurant->reviews,
+            'views' => $restaurant->views,
+            'averageRating' => $restaurant->reviews->avg('rating'),
+            'locale' => app()->getLocale(),
+            'authority' => $restaurant->authority,
+        ]);
     }
 
     /**
@@ -144,6 +158,13 @@ class RestaurantController extends Controller
         ]);
     }
 
+    public function images($id)
+    {
+        $restaurant = Restaurant::with('images')->findOrFail($id);
+        return Inertia::render('Dashboard/restaurants/Images', [
+            'restaurant' => $restaurant,
+        ]);
+    }
     /**
      * Update the specified resource in storage.
      *
@@ -161,19 +182,19 @@ class RestaurantController extends Controller
             'village' => 'required|string|max:255',
             'address' => 'required|string',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|string',
+            'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'latitude' => 'required|numeric',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',
             'authority' => 'required|string|max:255',
             'start_time' => 'nullable|date_format:H:i',
             'end_time' => 'nullable|date_format:H:i',
             'is_fullday' => 'nullable|boolean',
-            'photos' => 'array',
-            'photos.*' => 'string',
+            'photos' => 'required|array|min:1',
+            'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
         ]);
 
         try {
@@ -245,7 +266,6 @@ class RestaurantController extends Controller
                 ->to('/dashboard/restaurants')
                 ->with('success', 'Data restoran berhasil diperbarui.');
         } catch (\Exception $e) {
-            Log::error('Update error:', ['message' => $e->getMessage()]);
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat memperbarui data.');

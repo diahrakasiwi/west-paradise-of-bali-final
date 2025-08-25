@@ -3,8 +3,8 @@ import FormSelectCategory from "../../common/select/category";
 import { CategoryColumns } from "./colums";
 import { usePage } from "@inertiajs/inertia-react";
 import { Inertia } from "@inertiajs/inertia";
-import AddButton from "../../common/add-button";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import { useState, useEffect } from "react";
 
 export default function CategoryContent({}) {

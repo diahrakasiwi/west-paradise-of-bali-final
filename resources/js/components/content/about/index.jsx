@@ -106,8 +106,7 @@ export default function AboutContent({ locale }) {
                                 }}
                             >
                                 <Link
-                                    href={`${f.link}${f.link.includes("?") ? "&" : "?"}lang=${locale}`}
-                                    style={{ textDecoration: "none" }}
+                                href={`${f.link || ""}${(f.link || "").includes("?") ? "&" : "?"}lang=${locale}`}
                                 >
 
                                     <Card

@@ -119,7 +119,7 @@ export default function CustomFooter({ locale }) {
                 <div className="footer-bottom">
                     <p>
                         © {new Date().getFullYear()} Disparbud Jembrana | All
-                        rights raserved
+                        rights reserved
                     </p>
                 </div>
             </div>

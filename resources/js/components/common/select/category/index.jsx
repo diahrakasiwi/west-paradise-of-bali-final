@@ -1,4 +1,4 @@
-import { Button, Form, Row, Col, Select } from "antd";
+import { Button, Form, Row, Col, Select, Typography } from "antd";
 import { useState } from "react";
 
 export default function FormSelectCategory({ category, onFilter }) {
@@ -6,10 +6,12 @@ export default function FormSelectCategory({ category, onFilter }) {
     const uniqueTypes = Array.from(
         new Set(category.map((item) => item.type_category))
     );
+    const { Title } = Typography;
 
     return (
         <div>
             <Form layout="vertical">
+                <Title level={4} style={{ marginBottom: 16, marginTop: 4}}>Kategori</Title>
                 <Row gutter={[16, 16]} align="bottom">
                     <Col span={8}>
                         <Form.Item
@@ -20,9 +22,10 @@ export default function FormSelectCategory({ category, onFilter }) {
                                 placeholder="Kategori Umum"
                                 style={{
                                     width: "100%",
-                                    height: "45px",
+                                    height: "35px",
+                                    fontSize: 12,
                                 }}
-                                size="large"
+                                size="medium"
                                 value={
                                     selectedType || "Kategori Umum"
                                 }
@@ -44,10 +47,10 @@ export default function FormSelectCategory({ category, onFilter }) {
                             size="large"
                             style={{
                                 width: "100%",
-                                height: "45px",
+                                height: "35px",
                             }}
                         >
-                            Cari
+                            Filter
                         </Button>
                     </Col>
                 </Row>

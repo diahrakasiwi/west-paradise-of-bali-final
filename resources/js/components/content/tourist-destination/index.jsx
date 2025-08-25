@@ -1,10 +1,10 @@
 import { Card, Flex, notification, Table, Modal } from "antd";
 import FormSelectTouristDestination from "../../common/select/tourist-destination";
-import AddButton from "../../common/add-button";
 import { TouristDestinationColumns } from "./colums";
 import { usePage } from "@inertiajs/inertia-react";
 import { Inertia } from "@inertiajs/inertia";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import { useEffect, useState } from "react";
 
 export default function TouristDestinationContent() {
@@ -37,7 +37,6 @@ export default function TouristDestinationContent() {
       });
     },
     onImageDetail: (record) => {
-      console.log("PREVIEW RECORD:", JSON.stringify(record, null, 2));
       setPreviewData(record);
       setPreviewVisible(true);
     },
@@ -75,7 +74,7 @@ export default function TouristDestinationContent() {
         <Flex justify="space-between" align="middle" style={{ marginBottom: 16 }}>
           <AddButton
             onClick={() => Inertia.visit("/dashboard/tourist-destinations/create")}
-            title="Tambah Destinasi"
+            title="Tambah Destinasi Wisata"
           />
           <SearchBar
             value={searchValue}

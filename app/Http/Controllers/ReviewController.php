@@ -8,9 +8,18 @@ use Inertia\Inertia;
 
 class ReviewController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $reviews = Review::with(['reviewable.sector'])
+        $sector = $request->query('sector');
+
+        $reviewsQuery = Review::with(['reviewable']);
+
+        if ($sector) {
+            // Filter sesuai kolom review_type di DB
+            $reviewsQuery->where('review_type', $sector);
+        }
+
+        $reviews = $reviewsQuery
             ->get()
             ->map(function ($review) {
                 return [
@@ -20,9 +29,9 @@ class ReviewController extends Controller
                     'rating' => $review->rating,
                     'created_at' => $review->created_at,
                     'relative_time' => $review->created_at->diffForHumans(),
-                    'destination_name' => optional($review->reviewable)->name ?? '-', // ← untuk kolom destinasi
-                    'sector_name' => optional($review->reviewable?->sector)->name ?? '-', // ← untuk kolom sektor
-                    'review_type' => $review->reviewable_type,
+                    'destination_name' => optional($review->reviewable)->name ?? '-',
+                    'review_type' => $review->review_type, // ⬅ pakai label dari kolom review_type
+                    'reviewable_name' => $review->reviewable?->name ?? '-',
                 ];
             });
 
@@ -30,6 +39,8 @@ class ReviewController extends Controller
             'review' => $reviews,
         ]);
     }
+
+
 
     public function create()
     {
@@ -39,19 +50,22 @@ class ReviewController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'review' => 'required|string',
-            'rating' => 'required|integer|min:1|max:5',
-            'type' => 'required|string',
+            'name'           => 'required|string|max:255',
+            'review'         => 'required|string',
+            'rating'         => 'required|integer|min:1|max:5',
+            'type'           => 'required|string',
             'destination_id' => 'required|integer',
         ]);
 
         Review::create([
-            'name' => $request->name,
-            'review' => $request->review,
-            'rating' => $request->rating,
-            'type' => $request->type,
-            'destination_id' => $request->destination_id,
+            'name'             => $request->name,
+            'rating'           => $request->rating,
+            'review_type'      => $request->type,
+            'reviewable_id'    => $request->destination_id,
+            'reviewable_type'  => 'App\\Models\\Restaurant', // <-- ini mungkin harus dinamis sesuai type
+            'review'           => [
+                app()->getLocale() => $request->review,
+            ],
         ]);
 
         return redirect()->back()->with('success', 'Review berhasil dikirim!');
@@ -89,25 +103,37 @@ class ReviewController extends Controller
 
     public function getReviewsByDestination($id, $type)
     {
-        $reviews = Review::where('destination_id', $id)
-            ->where('type', $type) // bisa juga review_type tergantung nama kolommu
+        $modelType = match ($type) {
+            'restoran'  => 'App\\Models\\Restaurant',
+            'destinasi' => 'App\\Models\\TouristDestination',
+            default     => null
+        };
+
+        if (!$modelType) {
+            abort(404);
+        }
+
+        $reviews = Review::where('reviewable_id', $id)
+            ->where('reviewable_type', $modelType)
             ->orderBy('created_at', 'desc')
+            ->with('reviewable')
             ->get()
             ->map(function ($review) {
                 return [
-                    'id' => $review->id,
-                    'name' => $review->name ?? '-',
-                    'review' => $review->review,
-                    'rating' => $review->rating,
-                    'created_at' => $review->created_at,
-                    'relative_time' => $review->created_at->diffForHumans(),
+                    'id'              => $review->id,
+                    'name'            => $review->name ?? '-',
+                    'review'          => $review->review,
+                    'rating'          => $review->rating,
+                    'created_at'      => $review->created_at,
+                    'relative_time'   => $review->created_at->diffForHumans(),
+                    'reviewable_name' => $review->reviewable?->name ?? '-',
                 ];
             });
 
         return Inertia::render('destination/Detail/Page', [
-            'id' => $id,
-            'model' => $type,
-            'access' => 'public',
+            'id'      => $id,
+            'model'   => $type,
+            'access'  => 'public',
             'reviews' => $reviews,
         ]);
     }

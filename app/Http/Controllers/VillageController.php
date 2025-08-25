@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\DeepSeekTranslator;
 use App\Helpers\GeminiTranslator;
 use App\Helpers\SupabaseHelper;
 use App\Models\ImageVillage;
@@ -13,48 +14,33 @@ use Inertia\Inertia;
 
 class VillageController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
         $villages = Village::with('images')->get();
         return Inertia::render('dashboard/villages/Page', [
-            'villages' => $villages
+            'villages' => $villages,
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         return Inertia::render('dashboard/villages/create/Page');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         Log::info('Request data:', $request->all());
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'district' => 'required|string|max:255',
             'village' => 'required|string|max:255',
             'address' => 'required|string',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
+            'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|string',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i'],
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',
@@ -62,13 +48,13 @@ class VillageController extends Controller
             'start_time' => 'nullable|date_format:H:i',
             'end_time' => 'nullable|date_format:H:i',
             'is_fullday' => 'nullable|boolean',
-            'photos' => 'array',
-            'photos.*' => 'string',
+            'photos' => 'required|array|min:1',
+            'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
         ]);
 
         try {
             DB::transaction(function () use ($validated) {
-                $villages = new Village([
+                $village = new Village([
                     'district' => $validated['district'],
                     'village' => $validated['village'],
                     'address' => $validated['address'],
@@ -78,32 +64,30 @@ class VillageController extends Controller
                     'latitude' => $validated['latitude'],
                     'authority' => $validated['authority'],
                     'longitude' => $validated['longitude'],
-                    'start_time' => isset($validated['start_time'])
-                        ? date('H:i', strtotime($validated['start_time']))
-                        : null,
-                    'end_time' => isset($validated['end_time'])
-                        ? date('H:i', strtotime($validated['end_time']))
-                        : null,
+                    'start_time' => $validated['start_time'] ?? null,
+                    'end_time' => $validated['end_time'] ?? null,
                     'is_fullday' => $validated['is_fullday'] ?? false,
                     'is_published' => $validated['is_published'] ?? false,
                 ]);
 
-                $villages->translateOrNew('id')->name = $validated['name'];
-                $villages->translateOrNew('id')->description = $validated['description'];
-                $villages->translateOrNew('id')->facilities = $validated['facilities'] ?? null;
+                // Bahasa Indonesia
+                $village->translateOrNew('id')->name = $validated['name'];
+                $village->translateOrNew('id')->description = $validated['description'];
+                $village->translateOrNew('id')->facilities = $validated['facilities'] ?? null;
 
+                // Bahasa Inggris (gunakan Gemini)
                 $translator = new GeminiTranslator();
-                $villages->translateOrNew('en')->name = $translator->translate($validated['name'], 'id', 'en');
-                $villages->translateOrNew('en')->description = $translator->translate($validated['description'], 'id', 'en');
-                $villages->translateOrNew('en')->facilities = $translator->translate($validated['facilities'] ?? '', 'id', 'en');
+                $village->translateOrNew('en')->name = $translator->translate($validated['name'], 'id', 'en');
+                $village->translateOrNew('en')->description = $translator->translate($validated['description'], 'id', 'en');
+                $village->translateOrNew('en')->facilities = $translator->translate($validated['facilities'] ?? '', 'id', 'en');
 
-                $villages->save();
+                $village->save();
 
                 if (!empty($validated['photos'])) {
                     foreach ($validated['photos'] as $url) {
                         ImageVillage::create([
-                            'village_id' => $villages->id,
-                            'image_url' => $url,
+                            'village_id' => $village->id,
+                            'image_url' => $url
                         ]);
                     }
                 }
@@ -111,31 +95,27 @@ class VillageController extends Controller
 
             return redirect()
                 ->to('/dashboard/villages')
-                ->with('success', 'Destinasi Desa berhasil ditambahkan.');
+                ->with('success', 'Desa Wisata berhasil ditambahkan.');
         } catch (\Exception $e) {
+            Log::error('Gagal menyimpan desa wisata: ' . $e->getMessage());
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat menyimpan data. Silakan periksa log.');
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+    public function show($id, $locale = 'id')
     {
-        //
+        $village = Village::with(['paket'])->findOrFail($id);
+
+        return Inertia::render('detail-desa', [
+            'data' => $village,
+            'type' => 'desa-wisata',
+            'paket' => $village->paket,
+            'locale' => $locale,
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit($id)
     {
         $village = Village::with('images')->findOrFail($id);
@@ -144,26 +124,20 @@ class VillageController extends Controller
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         Log::info('Request data for update:', $request->all());
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'district' => 'required|string|max:255',
             'village' => 'required|string|max:255',
             'address' => 'required|string',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
+            'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => 'nullable|string',
+            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i'],
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',
@@ -171,15 +145,16 @@ class VillageController extends Controller
             'start_time' => 'nullable|date_format:H:i',
             'end_time' => 'nullable|date_format:H:i',
             'is_fullday' => 'nullable|boolean',
-            'photos' => 'array',
-            'photos.*' => 'string',
+            'photos' => 'required|array|min:1',
+            'photos.*' => ['required', 'string', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
         ]);
 
         try {
             DB::transaction(function () use ($validated, $id) {
-                $village = Village::findOrFail($id);
+                $village = Village::with('images')->findOrFail($id);
 
-                if ($village->thumbnail) {
+                // Hapus thumbnail lama jika berbeda
+                if ($village->thumbnail && $village->thumbnail !== $validated['thumbnail']) {
                     $parsed = parse_url($village->thumbnail);
                     $path = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
                     if ($path) {
@@ -187,6 +162,7 @@ class VillageController extends Controller
                     }
                 }
 
+                // Update field utama (tanpa name karena translatable)
                 $village->fill([
                     'district' => $validated['district'],
                     'village' => $validated['village'],
@@ -197,20 +173,18 @@ class VillageController extends Controller
                     'latitude' => $validated['latitude'],
                     'authority' => $validated['authority'],
                     'longitude' => $validated['longitude'],
-                    'start_time' => isset($validated['start_time'])
-                        ? date('H:i', strtotime($validated['start_time']))
-                        : null,
-                    'end_time' => isset($validated['end_time'])
-                        ? date('H:i', strtotime($validated['end_time']))
-                        : null,
+                    'start_time' => $validated['start_time'] ?? null,
+                    'end_time' => $validated['end_time'] ?? null,
                     'is_fullday' => $validated['is_fullday'] ?? false,
                     'is_published' => $validated['is_published'] ?? false,
                 ]);
 
+                // Bahasa Indonesia
                 $village->translateOrNew('id')->name = $validated['name'];
                 $village->translateOrNew('id')->description = $validated['description'];
                 $village->translateOrNew('id')->facilities = $validated['facilities'] ?? null;
 
+                // Bahasa Inggris (gunakan Gemini/DeepSeek sesuai preferensi)
                 $translator = new GeminiTranslator();
                 $village->translateOrNew('en')->name = $translator->translate($validated['name'], 'id', 'en');
                 $village->translateOrNew('en')->description = $translator->translate($validated['description'], 'id', 'en');
@@ -218,17 +192,17 @@ class VillageController extends Controller
 
                 $village->save();
 
-                // Delete old images
-                $village->images()->delete();
+                // Hapus semua gambar lama
                 foreach ($village->images as $img) {
                     $parsed = parse_url($img->image_url);
                     $path = isset($parsed['path']) ? ltrim($parsed['path'], '/') : null;
                     if ($path) {
                         SupabaseHelper::deleteFile('images', $path);
                     }
+                    $img->delete();
                 }
 
-                // Insert new images
+                // Tambah gambar baru
                 if (!empty($validated['photos'])) {
                     foreach ($validated['photos'] as $url) {
                         ImageVillage::create([
@@ -241,28 +215,21 @@ class VillageController extends Controller
 
             return redirect()
                 ->to('/dashboard/villages')
-                ->with('success', 'Data destinasi desa berhasil diperbarui.');
+                ->with('success', 'Data desa wisata berhasil diperbarui.');
         } catch (\Exception $e) {
+            Log::error('Gagal memperbarui desa wisata: ' . $e->getMessage());
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat memperbarui data. Silakan periksa log.');
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         try {
             DB::transaction(function () use ($id) {
                 $village = Village::findOrFail($id);
-
                 ImageVillage::where('village_id', $village->id)->delete();
-
                 $village->delete();
             });
 
@@ -273,5 +240,11 @@ class VillageController extends Controller
             return redirect()->back()
                 ->with('error', 'Terjadi kesalahan saat menghapus data. Silakan periksa log.');
         }
+    }
+
+    public function listApi()
+    {
+        $villages = Village::withTranslation()->select('id')->get();
+        return response()->json($villages);
     }
 }

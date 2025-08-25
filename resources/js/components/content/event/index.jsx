@@ -1,14 +1,15 @@
 import { usePage } from "@inertiajs/inertia-react";
 import { useState } from "react";
-import { Card, Flex, notification, Table, Modal } from "antd";
-import SearchBar from "../../common/search";
-import AddButton from "../../common/add-button";
+import { Card, Flex, notification, Table, Modal, Typography } from "antd";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import EventColumns from "./columns";
 import { Inertia } from "@inertiajs/inertia";
 
 export default function EventContent() {
     const [previewVisible, setPreviewVisible] = useState(false);
     const [previewData, setPreviewData] = useState(null);
+    const { Title } = Typography;
 
     const { events } = usePage().props;
     const columns = EventColumns({
@@ -38,6 +39,7 @@ export default function EventContent() {
     return (
         <div>
             <Card style={{ borderRadius: 8 }}>
+                <Title level={4} style={{ marginBottom: 16, marginTop: 4 }}>Acara</Title>
                 <Flex
                     justify="space-between"
                     align="middle"

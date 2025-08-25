@@ -3,56 +3,42 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\GeminiTranslator;
+use App\Helpers\SupabaseHelper;
 use App\Helpers\SlugHelper;
 use App\Models\News;
+use App\Models\ImagesNews;
+use App\Models\NewsView;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
-use App\Models\NewsView;
 
 class NewsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    // Daftar semua berita
     public function index()
     {
-        $news = News::withCount('views')->get();
+        $news = News::withCount('views')->get(); // otomatis menambahkan views_count
 
         return Inertia::render('dashboard/news/Page', [
-            'news' => $news
+            'news' => $news,
+            'locale' => app()->getLocale(),
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    // Form tambah berita
     public function create()
     {
         return Inertia::render('dashboard/news/create/Page');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-
-
+    // Simpan berita baru
     public function store(Request $request)
     {
-        Log::info('Request: ', $request->all());
-
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
+            'thumbnail' => ['nullable', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'is_published' => 'boolean',
         ]);
 
@@ -60,27 +46,27 @@ class NewsController extends Controller
             DB::transaction(function () use ($validated) {
                 $translator = new GeminiTranslator();
 
-                // Translate title and description
+                // Translate title & description
                 $translatedTitle = $translator->translate($validated['title'], 'id', 'en');
                 $translatedDescription = $translator->translate($validated['description'], 'id', 'en');
 
-                // Generate slugs for each language
+                // Generate unique slugs
                 $slugId = SlugHelper::generateUniqueSlug($validated['title'], 'news_translations', 'slug');
                 $slugEn = SlugHelper::generateUniqueSlug($translatedTitle, 'news_translations', 'slug');
 
-                // Save base News
+                // Simpan berita
                 $news = new News([
-                    'thumbnail' => $validated['thumbnail'],
+                    'thumbnail' => $validated['thumbnail'] ?? null,
                     'is_published' => $validated['is_published'] ?? false,
                 ]);
                 $news->save();
 
-                // Translation: ID
+                // Translation ID
                 $news->translateOrNew('id')->title = $validated['title'];
                 $news->translateOrNew('id')->slug = $slugId;
                 $news->translateOrNew('id')->description = $validated['description'];
 
-                // Translation: EN
+                // Translation EN
                 $news->translateOrNew('en')->title = $translatedTitle;
                 $news->translateOrNew('en')->slug = $slugEn;
                 $news->translateOrNew('en')->description = $translatedDescription;
@@ -88,86 +74,54 @@ class NewsController extends Controller
                 $news->save();
             });
 
-            return redirect()
-                ->to('/dashboard/news')
-                ->with('success', 'Berita berhasil ditambahkan.');
+            return redirect()->to('/dashboard/news')->with('success', 'Berita berhasil ditambahkan.');
         } catch (\Exception $e) {
             Log::error('Error creating news: ' . $e->getMessage());
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Terjadi kesalahan saat menyimpan data. Silakan periksa log.');
+            return redirect()->back()->withInput()->with('error', 'Terjadi kesalahan saat menyimpan data. Silakan periksa log.');
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    // Detail berita dan tambah view
+    public function show($slug)
+    {
+        $news = News::whereTranslation('slug', $slug)
+            ->withCount('views')
+            ->firstOrFail();
 
-
-    public function show($id)
-{
-    $news = News::with('translations')->withCount('views')->findOrFail($id); // ✅ tambahkan withCount
-
-    $ip = request()->ip();
-    $userAgent = request()->userAgent();
-
-    // Batas: hanya boleh tambah view per IP per jam
-    $recentView = $news->views()
-        ->where('ip_address', $ip)
-        ->where('created_at', '>=', now()->subHour())
-        ->first();
-
-    if (! $recentView) {
-        $news->views()->create([
-            'ip_address' => $ip,
-            'user_agent' => $userAgent,
+        NewsView::create([
+            'news_id' => $news->id,
+            'ip_address' => request()->ip(),
+            'user_agent' => request()->header('User-Agent'),
         ]);
 
-        // Update ulang count setelah insert
-        $news->loadCount('views'); // ✅ ini penting agar $news->views_count ikut berubah
+        $news->loadCount('views'); // update hitungan views
+
+        return Inertia::render('News/DetailNewsContent', [
+            'news' => $news,
+            'locale' => app()->getLocale(),
+        ]);
     }
 
-    return Inertia::render('DetailNewsContent', [
-        'data' => $news,
-        'locale' => app()->getLocale(),
-        'views' => $news->views_count, // ✅ pastikan pakai views_count, bukan ->views()->count()
-    ]);
-}
-
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    // Form edit berita
     public function edit($id)
     {
-        $news = News::findOrFail($id);
+        $news = News::with('images')->findOrFail($id);
+
         return Inertia::render('dashboard/news/edit/Page', [
-            'news' => $news
+            'news' => $news,
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    // Update berita
     public function update(Request $request, $id)
     {
-        Log::info('Update Request: ', $request->all());
-
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'thumbnail' => 'required|string',
+            'thumbnail' => ['nullable', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'is_published' => 'boolean',
+            'photos' => 'nullable|array',
+            'photos.*' => 'url'
         ]);
 
         try {
@@ -175,21 +129,27 @@ class NewsController extends Controller
                 $news = News::findOrFail($id);
                 $translator = new GeminiTranslator();
 
-                // Translate to English
+                // Update thumbnail
+                if ($news->thumbnail && (!isset($validated['thumbnail']) || trim($validated['thumbnail']) === '')) {
+                    $path = ltrim(parse_url($news->thumbnail, PHP_URL_PATH), '/');
+                    if ($path) SupabaseHelper::deleteFile('images', $path);
+                    $news->thumbnail = null;
+                } elseif (isset($validated['thumbnail']) && $validated['thumbnail'] !== $news->thumbnail) {
+                    $path = ltrim(parse_url($news->thumbnail, PHP_URL_PATH), '/');
+                    if ($path) SupabaseHelper::deleteFile('images', $path);
+                    $news->thumbnail = $validated['thumbnail'];
+                }
+
+                // Translate
                 $translatedTitle = $translator->translate($validated['title'], 'id', 'en');
                 $translatedDescription = $translator->translate($validated['description'], 'id', 'en');
 
-                // Generate new slugs
                 $slugId = SlugHelper::generateUniqueSlug($validated['title'], 'news_translations', 'slug', $news->id);
                 $slugEn = SlugHelper::generateUniqueSlug($translatedTitle, 'news_translations', 'slug', $news->id);
 
-                // Update main news
-                $news->update([
-                    'thumbnail' => $validated['thumbnail'],
-                    'is_published' => $validated['is_published'] ?? false,
-                ]);
+                $news->is_published = $validated['is_published'] ?? false;
+                $news->save();
 
-                // Update translations
                 $news->translateOrNew('id')->title = $validated['title'];
                 $news->translateOrNew('id')->description = $validated['description'];
                 $news->translateOrNew('id')->slug = $slugId;
@@ -201,36 +161,37 @@ class NewsController extends Controller
                 $news->save();
             });
 
-            return redirect()
-                ->to('/dashboard/news')
-                ->with('success', 'Berita berhasil diperbarui.');
+            return redirect()->to('/dashboard/news')->with('success', 'Berita berhasil diperbarui.');
         } catch (\Exception $e) {
             Log::error('Error updating news: ' . $e->getMessage());
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Terjadi kesalahan saat memperbarui data. Silakan periksa log.');
+            return redirect()->back()->withInput()->with('error', 'Terjadi kesalahan saat memperbarui data. Silakan periksa log.');
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    // Hapus berita
     public function destroy($id)
     {
         try {
-            $news = News::findOrFail($id);
-            $news->delete();
+            DB::transaction(function () use ($id) {
+                $news = News::findOrFail($id);
+                ImagesNews::where('news_id', $news->id)->delete();
+                $news->delete();
+            });
 
-            return redirect()
-                ->to('/dashboard/news')
-                ->with('success', 'Berita berhasil dihapus.');
+            return redirect()->to('/dashboard/news')->with('success', 'Berita berhasil dihapus.');
         } catch (\Exception $e) {
             Log::error('Error deleting news: ' . $e->getMessage());
-            return redirect()->back()
-                ->with('error', 'Terjadi kesalahan saat menghapus data. Silakan periksa log.');
+            return redirect()->back()->with('error', 'Terjadi kesalahan saat menghapus data. Silakan periksa log.');
         }
+    }
+
+    // Lihat images berita
+    public function images($id)
+    {
+        $news = News::findOrFail($id);
+
+        return Inertia::render('Dashboard/News/Images', [
+            'news' => $news,
+        ]);
     }
 }

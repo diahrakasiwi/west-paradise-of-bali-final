@@ -8,14 +8,20 @@ import {
     Input,
     Row,
     Space,
+    Typography,
     Upload,
+    Popconfirm,
+    message,
 } from "antd";
-import { UploadOutlined } from "@ant-design/icons";
+import { UploadOutlined, DeleteOutlined } from "@ant-design/icons";
 import Title from "antd/es/typography/Title";
 import { useEffect, useState } from "react";
 import ReactQuill from "react-quill";
 import SupaImageUploader from "../../../../utils/image-uploader";
 import { supabase } from "../../../../utils/supabase-client";
+import dayjs from "dayjs";
+
+const { Text } = Typography;
 
 export default function FormNews({
     onSubmit,
@@ -26,11 +32,22 @@ export default function FormNews({
 }) {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
-    const [thumbnailPreview, setThumbnailPreview] = useState(null);
+
+    const [thumbnailPreview, setThumbnailPreview] = useState("");
+    const [photosPreview, setPhotosPreview] = useState([]);
 
     const handleFinish = async (values) => {
         setLoading(true);
-        await onSubmit(values);
+        const formattedValues = {
+            ...values,
+            start_time: values.start_time
+                ? dayjs(values.start_time).format("HH:mm")
+                : null,
+            end_time: values.end_time
+                ? dayjs(values.end_time).format("HH:mm")
+                : null,
+        };
+        await onSubmit(formattedValues);
         setLoading(false);
     };
 
@@ -38,12 +55,27 @@ export default function FormNews({
         if (initialValues) {
             form.setFieldsValue({
                 ...initialValues,
+                start_time: initialValues?.start_time
+                    ? dayjs(initialValues.start_time, "HH:mm")
+                    : null,
+                end_time: initialValues?.end_time
+                    ? dayjs(initialValues.end_time, "HH:mm")
+                    : null,
+                photos: initialValues?.images?.map((img) => img.image_url) || [],
                 thumbnail: initialValues?.thumbnail || "",
             });
 
             setThumbnailPreview(initialValues?.thumbnail || "");
+            setPhotosPreview(
+                initialValues?.images?.map((img) => img.image_url) || []
+            );
         }
     }, [initialValues]);
+
+    const getPathFromUrl = (url) => {
+        const { pathname } = new URL(url);
+        return decodeURIComponent(pathname.split("/").slice(4).join("/"));
+    };
 
     return (
         <div>
@@ -79,14 +111,30 @@ export default function FormNews({
                                 name="thumbnail"
                                 rules={[
                                     {
-                                        required: true,
+                                        required: process !== "update", // Hanya wajib saat create
                                         message: "Thumbnail wajib diisi",
                                     },
                                 ]}
                             >
                                 <>
-                                    {process === "update" &&
-                                    thumbnailPreview ? (
+                                    <div
+                                        style={{
+                                            backgroundColor: "#FFFDF0",
+                                            padding: 10,
+                                            borderLeft: "6px solid orange",
+                                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                                            marginBottom: 24,
+                                            fontWeight: 320,
+                                        }}
+                                    >
+                                        <Text>
+                                            <b>Petunjuk Thumbnail:</b> Disarankan rasio gambar: 4:3
+                                            (landscape) | Maksimal ukuran file: 10 MB | Format jpg,
+                                            jpeg, png, atau webp.
+                                        </Text>
+                                    </div>
+
+                                    {process === "update" && thumbnailPreview ? (
                                         <div style={{ marginBottom: 10 }}>
                                             <img
                                                 src={thumbnailPreview}
@@ -103,18 +151,14 @@ export default function FormNews({
                                             <Popconfirm
                                                 title="Hapus thumbnail ini?"
                                                 onConfirm={async () => {
-                                                    const path =
-                                                        getPathFromUrl(
-                                                            thumbnailPreview
-                                                        ); // ambil path dari URL
-                                                    const { error } =
-                                                        await supabase.storage
-                                                            .from("images") // ganti jika nama bucket beda
-                                                            .remove([path]);
+                                                    const path = getPathFromUrl(thumbnailPreview);
+                                                    const { error } = await supabase.storage
+                                                        .from("images")
+                                                        .remove([path]);
 
                                                     if (error) {
                                                         message.error(
-                                                            "Gagal menghapus foto: " +
+                                                            "Gagal menghapus thumbnail: " +
                                                                 error.message
                                                         );
                                                     } else {
@@ -146,10 +190,9 @@ export default function FormNews({
                                             bucket="images"
                                             label="Upload Thumbnail"
                                             onUpload={async (path) => {
-                                                const { data } =
-                                                    supabase.storage
-                                                        .from("images")
-                                                        .getPublicUrl(path);
+                                                const { data } = supabase.storage
+                                                    .from("images")
+                                                    .getPublicUrl(path);
                                                 const imageUrl = data.publicUrl;
                                                 form.setFieldsValue({
                                                     thumbnail: imageUrl,
@@ -186,18 +229,10 @@ export default function FormNews({
                         </Col>
 
                         <Col span={24}>
-                            <Form.Item
-                                name="is_published"
-                                valuePropName="checked"
-                            >
+                            <Form.Item name="is_published" valuePropName="checked">
                                 <Checkbox>
                                     Publish{" "}
-                                    <span
-                                        style={{
-                                            fontStyle: "italic",
-                                            color: "#888",
-                                        }}
-                                    >
+                                    <span style={{ fontStyle: "italic", color: "#888" }}>
                                         * Centang jika Berita dipublish.
                                     </span>
                                 </Checkbox>

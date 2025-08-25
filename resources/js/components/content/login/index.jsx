@@ -97,7 +97,7 @@ export default function LoginContent({ onSubmit }) {
 
                     <Form form={form} layout="vertical" onFinish={onFinish}>
                         <Form.Item
-                            label={<span style={{ color: "#fff" }}>Username</span>}
+                            label={<span style={{ color: "#fff" }}>Email</span>}
                             name="email"
                             rules={[{ required: true, message: "Harap isi email" }]}
                         >

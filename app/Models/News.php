@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 class News extends Model
 {
     use HasFactory;
-
     protected $table = 'news';
 
     use Translatable;
@@ -21,7 +20,6 @@ class News extends Model
         'is_published',
     ];
     protected $keyType = 'string';
-
     public $incrementing = false;
     protected static function boot()
     {
@@ -31,13 +29,15 @@ class News extends Model
             $model->id = (string) \Illuminate\Support\Str::uuid();
         });
     }
-        public function images()
+    
+    public function images()
     {
-        return $this->hasMany(ImagesNews::class);
+        return $this->hasMany(ImagesNews::class, 'news_id');
     }
 
     public function views()
     {
-        return $this->hasMany(NewsView::class);
+        return $this->hasMany(NewsView::class, 'news_id');
     }
+
 }

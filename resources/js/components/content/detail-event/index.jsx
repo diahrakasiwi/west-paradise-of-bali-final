@@ -15,7 +15,6 @@ import dayjs from "dayjs";
 import "dayjs/locale/id";
 dayjs.locale("id");
 import { Inertia } from "@inertiajs/inertia";
-import ReviewSection from "../../common/review";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import translations from "../../../lang/lang";
 
@@ -23,12 +22,7 @@ const { Title, Paragraph, Text } = Typography;
 const { useBreakpoint } = Grid;
 
 export default function DetailEventContent() {
-    const { data, type, reviews, locale } = usePage().props;
-    console.log("🔥 Event Detail Page Loaded");
-    console.log("📦 data:", data);
-    console.log("📂 type:", type);
-    console.log("📝 reviews:", reviews);
-    console.log("🌐 locale:", locale);
+    const { data, locale } = usePage().props;
 
     const t = translations[locale || "id"];
 
@@ -39,10 +33,6 @@ export default function DetailEventContent() {
     const time = `${dayjs(data.start_time, "HH:mm:ss").format(
         "HH:mm"
     )} – ${dayjs(data.end_time, "HH:mm:ss").format("HH:mm")}`;
-
-    console.log("Data Category Object:", data.category);
-    console.log("Nama Category:", data.category?.name_category);
-
 
     return (
         <div style={{ fontFamily: "Poppins, sans-serif" }}>
@@ -76,7 +66,7 @@ export default function DetailEventContent() {
                                 fontWeight: 500,
                             }}
                         >
-                            Kembali ke Pilihan Acara
+                            {t.label.backToChoice} {t.label.event}
                         </span>
                     </Flex>
                     <div
@@ -116,16 +106,6 @@ export default function DetailEventContent() {
                 <span style={{ fontSize: 16, color: "gray" }}>
                     {t.destination.category} {data.category.name_category}
                 </span>
-
-                {/* <div
-                    dangerouslySetInnerHTML={{ __html: data.description }}
-                    style={{
-                        fontSize: 16,
-                        color: "#444",
-                        lineHeight: "1.8",
-                        marginTop: 16,
-                    }}
-                /> */}
 
                 {/* Deskripsi */}
                 <Row gutter={[48, 48]}>
@@ -288,13 +268,13 @@ export default function DetailEventContent() {
 
                         <Title level={4}>{t.event.anotherInformation}</Title>
                         <Paragraph>
-                            <Text strong>{t.event.address}</Text>
+                            <Text strong>{t.label.address}</Text>
                             <br />
-                            <EnvironmentOutlined
-                                style={{ color: "#E81E4B" }}
-                            />{" "}
-                            {data.address}
-                        </Paragraph>
+                            <EnvironmentOutlined style={{ color: "#E81E4B" }} />{" "}
+                            {data.address === "Belum ditentukan"
+                                ? t.label.undetermined
+                                : data.address}
+                            </Paragraph>
                         <Paragraph>
                             <Text strong>{t.event.contact}</Text>
                             <br />
@@ -327,16 +307,7 @@ export default function DetailEventContent() {
                                 </Marker>
                             </MapContainer>
                         </div>
-
                         <Divider />
-
-                        <ReviewSection
-                            id={data.id}
-                            model={type}
-                            reviews={reviews}
-                            access="event"
-                            locale={locale}
-                        />
                     </Col>
                 </Row>
             </div>

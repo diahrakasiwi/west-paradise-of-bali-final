@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\TouristDestination;
 use App\Models\Restaurant;
-use App\Models\Accomodation;
+use App\Models\accommodation;
 use App\Models\Village;
 use App\Models\CreativeEconomy;
 use App\Models\Transportation;
@@ -20,7 +20,7 @@ class NearbyService
         $models = [
             'destinasi' => [TouristDestination::class, true],
             'restoran' => [Restaurant::class, false],
-            'akomodasi' => [Accomodation::class, false],
+            'akomodasi' => [accommodation::class, false],
             'desa-wisata' => [Village::class, false],
             'ekonomi-kreatif' => [CreativeEconomy::class, true],
             'transportasi' => [Transportation::class, false],

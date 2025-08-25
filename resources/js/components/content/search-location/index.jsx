@@ -4,7 +4,7 @@ import Title from "antd/es/typography/Title";
 import Paragraph from "antd/es/typography/Paragraph";
 import { Col, Divider, Empty, Row, Grid } from "antd";
 import CustomCard from "../../common/card";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
 import translations from "../../../lang/lang";
 
 const { useBreakpoint } = Grid;
@@ -45,16 +45,13 @@ export default function SearchLocationContent() {
             });
 
             const result = await response.json();
-            console.log("Search API result:", result);
 
             if (Array.isArray(result.data)) {
                 setSearchResults(result.data);
             } else {
-                console.error("Unexpected data format:", result);
                 setSearchResults([]);
             }
         } catch (error) {
-            console.error("Error during search:", error);
             setSearchResults([]);
         }
     };

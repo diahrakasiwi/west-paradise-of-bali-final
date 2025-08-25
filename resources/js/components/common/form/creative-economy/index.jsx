@@ -37,15 +37,26 @@ export default function FormCreativeEconomy({
 }) {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
-    const [isFullDay, setIsFullDay] = useState(
-        initialValues?.is_fullday ?? false
-    );
-    const [thumbnailPreview, setThumbnailPreview] = useState(null);
+
+    const [thumbnailPreview, setThumbnailPreview] = useState("");
     const [photosPreview, setPhotosPreview] = useState([]);
+    [];
+    const [isFullDay, setIsFullDay] = useState(
+        initialValues?.is_24_hours ?? false
+    );
 
     const handleFinish = async (values) => {
         setLoading(true);
-        await onSubmit(values);
+        const formattedValues = {
+            ...values,
+            start_time: values.start_time
+                ? dayjs(values.start_time).format("HH:mm")
+                : null,
+            end_time: values.end_time
+                ? dayjs(values.end_time).format("HH:mm")
+                : null,
+        };
+        await onSubmit(formattedValues);
         setLoading(false);
     };
 
@@ -61,6 +72,8 @@ export default function FormCreativeEconomy({
 
     const defaultLatlng =
         latlng !== null && lnglng !== null ? [latlng, lnglng] : defaultPosition;
+
+    const { category } = usePage().props;
 
     useEffect(() => {
         if (initialValues) {
@@ -84,7 +97,10 @@ export default function FormCreativeEconomy({
         }
     }, [initialValues]);
 
-    const { category } = usePage().props;
+    const getPathFromUrl = (url) => {
+        const { pathname } = new URL(url);
+        return decodeURIComponent(pathname.split("/").slice(4).join("/"));
+    };
 
     return (
         <div>
@@ -368,7 +384,7 @@ export default function FormCreativeEconomy({
                     <Form.Item
                         label="Foto"
                         name="photos"
-                        rules={[{ required: true, message: "Upload foto" }]}
+                        rules={[{ required: true, message: "Upload minimal 1 foto" }]}
                     >
 
                     {/* Informasi Petunjuk */}
@@ -490,6 +506,20 @@ export default function FormCreativeEconomy({
                         </>
                     </Form.Item>
 
+                    <div
+                        style={{
+                            backgroundColor: "#FFFDF0",
+                            padding: 10,
+                            borderLeft: "6px solid orange",
+                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                            marginBottom: 24,
+                            fontWeight: 320,
+                        }}
+                    >
+                        <Text>
+                            <b>Petunjuk Pengisian Form:</b> Gunakan tanda strip (-) apabila kolom kontak, kewenangan, dan google business/website tidak diisi.
+                        </Text>
+                    </div>
                     <Row gutter={16}>
                         <Col span={12}>
                             <Form.Item

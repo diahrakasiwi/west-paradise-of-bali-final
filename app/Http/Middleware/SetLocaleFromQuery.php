@@ -10,9 +10,16 @@ class SetLocaleFromQuery
 {
     public function handle(Request $request, Closure $next)
     {
-        $locale = $request->query('lang', 'id'); 
+        // Kalau ada query lang=xx, update session
+        if ($request->has('lang')) {
+            $locale = $request->query('lang');
+            $request->session()->put('locale', $locale);
+        }
+
+        // Ambil locale dari session, kalau kosong baru fallback ke 'id'
+        $locale = $request->session()->get('locale', 'id');
+
         App::setLocale($locale);
-        $request->session()->put('locale', $locale); 
 
         return $next($request);
     }

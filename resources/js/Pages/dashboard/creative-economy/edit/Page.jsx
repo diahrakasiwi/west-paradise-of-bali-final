@@ -15,6 +15,7 @@ export default function EditCreativeEconomy() {
                         message: "Berhasil",
                         description: "Ekonomi Kreatif berhasil diupdate.",
                     });
+                    Inertia.visit("/dashboard/creative-economy");
                 },
                 onError: (errors) => {
                     notification.error({

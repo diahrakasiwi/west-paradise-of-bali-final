@@ -13,7 +13,7 @@ import {
     Grid,
 } from "antd";
 import NewsCard from "../../common/news-card";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
 import { useState, useEffect } from "react";
 import dayjs from "dayjs";
 import Hero from "../../common/hero";
@@ -68,7 +68,6 @@ export default function NewsContent() {
 
     // ✅ Fix: hanya satu useEffect, tidak disarangkan
     useEffect(() => {
-        console.log("🔥 NEWS:", news); // Pastikan views_count muncul
         setFilteredNews(news);
     }, [news]);
 
@@ -197,7 +196,8 @@ export default function NewsContent() {
                                                 title={item.title}
                                                 imageUrl={item.thumbnail}
                                                 createdAt={item.created_at}
-                                                views={item.views_count}
+                                                views={item.views_count ?? 0}
+                                                type="news"
                                                 locale={locale}
                                                 cardStyle={{
                                                     width: 260,

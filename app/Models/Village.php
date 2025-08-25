@@ -58,4 +58,16 @@ class Village extends Model
     {
         return $this->morphMany(Review::class, 'reviewable');
     }
+
+    public function villages()
+    {
+        return $this->hasMany(Village::class);
+    }
+
+    // app/Models/Village.php
+    public function paket()
+    {
+        return $this->hasMany(TourPackage::class);
+    }
+
 }

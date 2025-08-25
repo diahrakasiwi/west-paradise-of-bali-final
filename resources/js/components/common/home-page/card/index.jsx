@@ -5,6 +5,7 @@ import EventCard from "../../event-card";
 import dayjs from "dayjs";
 import NewsCard from "../../news-card";
 import translations from "../../../../lang/lang";
+import PaketCard from "../../paket-card";
 
 const { Title } = Typography;
 
@@ -12,7 +13,8 @@ export default function CardHomePage() {
     const {
         touristDestinations,
         restaurants,
-        accomodations,
+        accommodations,
+        paket,
         events,
         news,
         locale,
@@ -103,17 +105,17 @@ export default function CardHomePage() {
                     buttonLabel={t.cardHomePage.moreAccommodation}
                 />
                 <Row gutter={[16, 24]} justify="start">
-                    {Array.isArray(accomodations) && accomodations.map((accomodation) => (
-                        <Col key={accomodation.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
+                    {Array.isArray(accommodations) && accommodations.map((accommodation) => (
+                        <Col key={accommodation.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
                             <CustomCard
-                                id={accomodation.id}
-                                name={accomodation.name}
-                                imageUrl={accomodation.thumbnail}
-                                district={accomodation.district}
+                                id={accommodation.id}
+                                name={accommodation.name}
+                                imageUrl={accommodation.thumbnail}
+                                district={accommodation.district}
                                 type="destination"
                                 model="akomodasi"
-                                views={accomodation.total_view ?? 0}
-                                rating={accomodation.average_rating ?? 0}
+                                views={accommodation.total_view ?? 0}
+                                rating={accommodation.average_rating ?? 0}
                                 locale={currentLang}
                                 style={{
                                     borderRadius: 42,
@@ -140,7 +142,7 @@ export default function CardHomePage() {
             </div>
 
             {/* News */}
-            <div style={{ marginBottom: 50 }}>
+            <div style={{ marginBottom: 150 }}>
                 <SectionHeader
                     title={t.cardHomePage.news}
                     link="/news"
@@ -153,6 +155,7 @@ export default function CardHomePage() {
                                 title={item.title}
                                 name={item.name}
                                 createdAt={item.created_at}
+                                views={item.views_count ?? 0}
                                 imageUrl={item.thumbnail}
                                 slug={item.slug}
                                 type="news"
@@ -169,6 +172,40 @@ export default function CardHomePage() {
                     ))}
                 </Row>
             </div>
+
+            {/* Paket Wisata */}
+            <div style={{ marginBottom: 80 }}>
+                <SectionHeader
+                    title={t.cardHomePage.tourPackage}
+                    link="/paket"
+                    buttonLabel={t.cardHomePage.moreTourPackage}
+                />
+                <Row gutter={[24, 24]} justify="start">
+                    {Array.isArray(paket) && paket.map((item) => (
+                        <Col key={item.id} xs={24} sm={12} md={8} lg={6} style={{ display: "flex", justifyContent: "center" }}>
+                            <PaketCard
+                                title={item.title}
+                                name={item.name}
+                                createdAt={item.created_at}
+                                villageName={item.villageName}
+                                views={item.views_count ?? 0}
+                                imageUrl={item.thumbnail}
+                                slug={item.slug}
+                                type="paket"
+                                style={{
+                                    borderRadius: 42,
+                                    boxShadow: "0 8px 32px rgba(0,0,0,0.10)",
+                                    minWidth: 290,
+                                    maxWidth: 340,
+                                    width: "100%",
+                                    margin: "0 auto",
+                                }}
+                            />
+                        </Col>
+                    ))}
+                </Row>
+            </div>
+
         </div>
     );
 }
@@ -198,25 +235,28 @@ function SectionHeader({ title, link, buttonLabel }) {
             >
                 {title}
             </Title>
-            <Link href={link}>
-                <Button
-                    type="primary"
-                    shape="round"
-                    style={{
-                        background: "#E71C47",
-                        color: "#fff",
-                        fontSize: 15,
-                        fontWeight: 500,
-                        boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
-                        padding: "0 32px",
-                        height: 49,
-                        marginTop: 10,
-                    }}
-                >
-                    {buttonLabel}
-                    <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>→</span>
-                </Button>
-            </Link>
+
+            {link && buttonLabel && (
+                <Link href={link}>
+                    <Button
+                        type="primary"
+                        shape="round"
+                        style={{
+                            background: "#E71C47",
+                            color: "#fff",
+                            fontSize: 15,
+                            fontWeight: 500,
+                            boxShadow: "0 4px 24px rgba(232,30,75,0.15)",
+                            padding: "0 32px",
+                            height: 49,
+                            marginTop: 10,
+                        }}
+                    >
+                        {buttonLabel}
+                        <span style={{ marginLeft: 8, fontSize: 35, marginBottom: 6 }}>→</span>
+                    </Button>
+                </Link>
+            )}
         </div>
     );
 }

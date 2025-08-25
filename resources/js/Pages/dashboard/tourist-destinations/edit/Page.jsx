@@ -3,6 +3,7 @@ import FormTouristDestination from "../../../../components/common/form/tourist-d
 import Layout from "../../Layout";
 import { Inertia } from "@inertiajs/inertia";
 import { notification } from "antd";
+
 export default function EditTouristDestination() {
     const { touristDestination } = usePage().props;
 

@@ -14,6 +14,11 @@ const CreativeEconomyColumns = ({ onDelete, onImageDetail }) => {
             key: "name",
         },
         {
+            title: "Kategori",
+            key: "category",
+            render: (_, record) => record.category?.name_category || "-",
+        },
+        {
             title: "Kecamatan",
             dataIndex: "district",
             key: "district",

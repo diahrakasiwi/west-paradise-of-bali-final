@@ -9,7 +9,6 @@ class ImagesNews extends Model
 {
     use HasFactory;
     protected $table = 'images_news';
-
     protected $fillable = [
         'id',
         'image_url',

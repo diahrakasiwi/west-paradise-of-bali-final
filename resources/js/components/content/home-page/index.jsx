@@ -11,6 +11,7 @@ export default function HomePageContent() {
         new URLSearchParams(window.location.search).get("lang") || "id";
 
     const { locale } = usePage().props;
+
     return (
         <HomeLayout locale={locale}>
             <BackgroundHomePage style={{ height: 100 }}>

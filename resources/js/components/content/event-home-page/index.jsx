@@ -1,6 +1,6 @@
 import Title from "antd/es/typography/Title";
 import { Button, Card, Flex, Pagination, Alert, Grid } from "antd";
-import SearchBar from "../../common/search";
+import SearchBar from "../../../Components/common/search";
 import { usePage } from "@inertiajs/inertia-react";
 import CardEvent from "../../common/card-event";
 import EventSelect from "../../common/select/event-home-page";
@@ -18,6 +18,7 @@ export default function EventContent() {
     const { events = [], locale } = usePage().props;
     const t = translations[locale || "id"];
 
+    const [selectedCategories, setSelectedCategories] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const [activeFilter, setActiveFilter] = useState("");
@@ -26,8 +27,8 @@ export default function EventContent() {
     const { md } = Grid.useBreakpoint();
 
     useEffect(() => {
-        handleFilterBy(activeFilter);
-    }, [events, activeFilter]);
+        handleFilterBy(activeFilter, selectedCategories);
+    }, [events, activeFilter, selectedCategories]);
 
     const handleSearch = (value) => {
         setSearchTerm(value);
@@ -37,13 +38,16 @@ export default function EventContent() {
     const handleResetAll = () => {
         setSearchTerm("");
         setCurrentPage(1);
-        handleFilterBy(activeFilter);
+        setSelectedCategories([]);
+        setActiveFilter("");
+        setFilteredEvents(events);
     };
 
-    const handleFilterBy = (type) => {
+    const handleFilterBy = (type, categories = selectedCategories) => {
         const now = dayjs();
         let filtered = [...events];
 
+        // filter status event
         if (type === "terdekat") {
             filtered = filtered
                 .filter(
@@ -63,6 +67,13 @@ export default function EventContent() {
             );
         } else if (type === "belum") {
             filtered = filtered.filter((e) => e.is_uncertain);
+        }
+
+        // filter kategori
+        if (categories.length > 0) {
+            filtered = filtered.filter(e =>
+                categories.includes(e.category.name_category)
+            );
         }
 
         setFilteredEvents(filtered);
@@ -97,7 +108,7 @@ export default function EventContent() {
                         <Flex align="center" gap={16} wrap="wrap">
                             <Title
                                 level={4}
-                                style={{ margin: 0, fontWeight: 700 }}
+                                style={{ margin: 0, fontWeight: 600 }}
                             >
                                 Filter
                             </Title>
@@ -109,13 +120,14 @@ export default function EventContent() {
                                     backgroundColor: "#E81E4B",
                                     border: "none",
                                     fontWeight: 500,
+                                    marginLeft: 130,
                                 }}
                             >
                                 {t.event.all}
                             </Button>
                             <Title
                                 level={4}
-                                style={{ margin: 0, fontWeight: 700 }}
+                                style={{ margin: 0, fontWeight: 600, marginLeft: 14 }}
                             >
                                 {t.event.select}
                             </Title>
@@ -139,17 +151,26 @@ export default function EventContent() {
                         padding: md ? 24 : 16,
                     }}
                 >
+                {/* card kategori */}
                     <div
                         style={{
                             display: "flex",
                             flexDirection: "column",
                             gap: 24,
+                            marginTop: -20,
                         }}
                     >
-                        <EventSelect events={events} locale={locale} />
+                        <EventSelect
+                            events={events}
+                            locale={locale}
+                            onCategoryChange={(cats) => {
+                                setSelectedCategories(cats);
+                                handleFilterBy(activeFilter, cats);
+                            }}
+                        />
                     </div>
 
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: 1, marginTop: -20 }}>
                         <Card style={{ borderRadius: 12 }}>
                             <Flex
                                 gap={12}
@@ -232,7 +253,7 @@ export default function EventContent() {
                                             end_date={item.end_date}
                                             thumbnail={item.thumbnail}
                                             is_uncertain={item.is_uncertain}
-                                            name_category={item.name_category} //ubah
+                                            name_category={item.name_category}
                                             locale={locale}
                                             category={item.category}
                                         />

@@ -1,14 +1,15 @@
 import { usePage } from "@inertiajs/inertia-react";
 import { useState } from "react";
-import { Card, Flex, notification, Table, Modal } from "antd";
-import SearchBar from "../../common/search";
-import AddButton from "../../common/add-button";
+import { Card, Flex, notification, Table, Modal, Typography } from "antd";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import NewsColumns from "./columns";
 import { Inertia } from "@inertiajs/inertia";
 
 export default function NewsContent() {
     const [previewVisible, setPreviewVisible] = useState(false);
     const [previewData, setPreviewData] = useState(null);
+    const { Title } = Typography;
 
     const { news } = usePage().props;
     const columns = NewsColumns({
@@ -17,7 +18,7 @@ export default function NewsContent() {
                 onSuccess: () => {
                     notification.success({
                         message: "Berhasil",
-                        description: "Acara berhasil dihapus.",
+                        description: "Berita berhasil dihapus.",
                     });
                 },
                 onError: (errors) => {
@@ -25,13 +26,12 @@ export default function NewsContent() {
                         message: "Gagal",
                         description:
                             errors.name ||
-                            "Terjadi kesalahan saat menghapus acara.",
+                            "Terjadi kesalahan saat menghapus berita.",
                     });
                 },
             });
         },
         onImageDetail: (record) => {
-        console.log("PREVIEW RECORD:", JSON.stringify(record, null, 2));
             setPreviewData(record);
             setPreviewVisible(true);
         },
@@ -39,6 +39,7 @@ export default function NewsContent() {
     return (
         <div>
             <Card style={{ borderRadius: 8 }}>
+                <Title level={4} style={{ marginBottom: 16, marginTop: 4 }}>Berita</Title>
                 <Flex
                     justify="space-between"
                     align="middle"
@@ -48,7 +49,7 @@ export default function NewsContent() {
                         onClick={() =>
                             Inertia.visit("/dashboard/news/create")
                         }
-                        title="Tambah Acara"
+                        title="Tambah Berita"
                     />
                     <SearchBar
                         // value={searchValue}

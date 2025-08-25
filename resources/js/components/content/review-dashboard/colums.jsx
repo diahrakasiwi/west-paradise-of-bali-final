@@ -23,12 +23,7 @@ export const ReviewColumns = ({ onDelete }) => {
             },
         },
         {
-            title: "Nama Sektor",
-            dataIndex: "sector_name",
-            key: "sector_name",
-        },
-        {
-            title: "Nama Destinasi",
+            title: "Nama Tempat",
             dataIndex: "destination_name",
             key: "destination_name",
         },
@@ -38,7 +33,7 @@ export const ReviewColumns = ({ onDelete }) => {
             key: "name",
         },
         {
-            title: "Peringkat",
+            title: "Rating",
             dataIndex: "rating",
             key: "rating",
             render: (text, record) => {

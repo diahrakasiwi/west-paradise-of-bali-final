@@ -1,12 +1,13 @@
 import { usePage } from "@inertiajs/inertia-react";
-import { Card, Flex, notification, Table } from "antd";
-import AddButton from "../../common/add-button";
-import SearchBar from "../../common/search";
+import { Card, Flex, notification, Table, Typography } from "antd";
+import SearchBar from "../../../Components/common/search";
+import AddButton from "../../../Components/common/add-button";
 import SliderColumns from "./columns";
 import { Inertia } from "@inertiajs/inertia";
 
 export default function SliderContent() {
     const { sliders } = usePage().props;
+    const { Title } = Typography;
     const columns = SliderColumns({
         onDelete: (id) => {
             Inertia.delete(`/dashboard/sliders/${id}`, {
@@ -30,6 +31,7 @@ export default function SliderContent() {
     return (
         <div>
             <Card style={{ borderRadius: 8 }}>
+                <Title level={4} style={{ marginBottom: 16, marginTop: 4 }}>Slider</Title>
                 <Flex
                     justify="space-between"
                     align="middle"

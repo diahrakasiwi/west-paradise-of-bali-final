@@ -1,4 +1,5 @@
 import { Input, Space } from "antd";
+import { usePage } from "@inertiajs/inertia-react";
 
 const translations = {
   id: {
@@ -11,19 +12,21 @@ const translations = {
   },
 };
 
-export default function SearchBar({ onSearch, value, width, locale = "id" }) {
-  const t = translations[locale] || translations["id"];
-    return (
-        <Space direction="horizontal">
-            <Input.Search
-                placeholder="Masukkan kata kunci..."
-                allowClear
-                enterButton="Cari"
-                onSearch={onSearch}
-                onChange={(e) => onSearch(e.target.value)}
-                value={value}
-                style={{ width: width || 300 }}
-            />
-        </Space>
-    );
+export default function SearchBar({ onSearch, value, width }) {
+  const { locale } = usePage().props; // Ambil dari Inertia
+  const t = translations[locale] || translations.id;
+
+  return (
+    <Space direction="horizontal">
+      <Input.Search
+        placeholder={t.placeholder}
+        allowClear
+        enterButton={t.search}
+        onSearch={onSearch}
+        onChange={(e) => onSearch(e.target.value)}
+        value={value}
+        style={{ width: width || 300 }}
+      />
+    </Space>
+  );
 }

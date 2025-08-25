@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\AccomodationController;
+use App\Http\Controllers\accommodationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\TourPackageController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CreativeEconomyController;
 use App\Http\Controllers\DashboardController;
@@ -99,14 +100,14 @@ Route::get('/dashboard/transportations/{id}', [TransportationController::class, 
 Route::delete('/dashboard/transportations/{id}', [TransportationController::class, 'destroy'])->middleware('auth');
 Route::get('/dashboard/transportations/{id}/images', [TransportationController::class, 'images'])->middleware('auth'); //tambahan
 
-Route::get('/dashboard/accommodations', [AccomodationController::class, 'index'])->middleware('auth');
-Route::get('/dashboard/accommodations/create', [AccomodationController::class, 'create'])->middleware('auth');
-Route::post('/dashboard/accommodations', [AccomodationController::class, 'store'])->middleware('auth');
-Route::get('/dashboard/accommodations/{id}/edit', [AccomodationController::class, 'edit'])->middleware('auth');
-Route::put('/dashboard/accommodations/{id}', [AccomodationController::class, 'update'])->middleware('auth');
-Route::get('/dashboard/accommodations/{id}', [AccomodationController::class, 'show'])->middleware('auth');
-Route::delete('/dashboard/accommodations/{id}', [AccomodationController::class, 'destroy'])->middleware('auth');
-Route::get('/dashboard/accommodations/{id}/images', [AccomodationController::class, 'images'])->middleware('auth'); //tambahan
+Route::get('/dashboard/accommodations', [accommodationController::class, 'index'])->middleware('auth');
+Route::get('/dashboard/accommodations/create', [accommodationController::class, 'create'])->middleware('auth');
+Route::post('/dashboard/accommodations', [accommodationController::class, 'store'])->middleware('auth');
+Route::get('/dashboard/accommodations/{id}/edit', [accommodationController::class, 'edit'])->middleware('auth');
+Route::put('/dashboard/accommodations/{id}', [accommodationController::class, 'update'])->middleware('auth');
+Route::get('/dashboard/accommodations/{id}', [accommodationController::class, 'show'])->middleware('auth');
+Route::delete('/dashboard/accommodations/{id}', [accommodationController::class, 'destroy'])->middleware('auth');
+Route::get('/dashboard/accommodations/{id}/images', [accommodationController::class, 'images'])->middleware('auth'); //tambahan
 
 Route::get('/dashboard/creative-economy', [CreativeEconomyController::class, 'index'])->middleware('auth');
 Route::get('/dashboard/creative-economy/create', [CreativeEconomyController::class, 'create'])->middleware('auth');
@@ -146,6 +147,14 @@ Route::delete('/dashboard/tourist-destinations/{id}', [TouristDestinationControl
 Route::get('/dashboard/tourist-destinations/{id}/images', [TouristDestinationController::class, 'images'])->middleware('auth'); //tambahan
 Route::get('/destination/{id}', [TouristDestinationController::class, 'show'])->name('destination.show'); //tambah
 
+Route::get('/dashboard/paket', [TourPackageController::class, 'index'])->middleware('auth');
+Route::get('/dashboard/paket/create', [TourPackageController::class, 'create'])->middleware('auth');
+Route::post('/dashboard/paket', [TourPackageController::class, 'store'])->middleware('auth');
+Route::get('/dashboard/paket/{id}/edit', [TourPackageController::class, 'edit'])->middleware('auth');
+Route::put('/dashboard/paket/{id}', [TourPackageController::class, 'update'])->middleware('auth');
+Route::get('/dashboard/paket/{id}', [TourPackageController::class, 'show'])->middleware('auth');
+Route::delete('/dashboard/paket/{id}', [TourPackageController::class, 'destroy'])->middleware('auth');
+Route::get('/dashboard/paket/{id}/images', [TourPackageController::class, 'images'])->middleware('auth'); //tambahan
 
 Route::get('/dashboard/categories', [CategoryController::class, 'index'])->middleware('auth');
 Route::get('/dashboard/categories/create', [CategoryController::class, 'create'])->middleware('auth');
@@ -159,9 +168,11 @@ Route::get('/about', [HomeController::class, 'about']);
 Route::get('/destination', [HomeController::class, 'destination']);
 Route::get('/event', [HomeController::class, 'event']);
 Route::get('/news', [HomeController::class, 'news']);
+Route::get('/paket', [HomeController::class, 'paket']); //tambah
 Route::get('/map-tour', [HomeController::class, 'mapTour']);
 Route::get('/detail-destination', [HomeController::class, 'detailDestination']);
 Route::get('/detail-news/{slug}', [HomeController::class, 'detailNews']);
+Route::get('/detail-paket/{slug}', [HomeController::class, 'detailPaket']); //tambah
 Route::get('/review', [HomeController::class, 'review']);
 Route::post('/review', [HomeController::class, 'createReview']);
 Route::get('/detail-event', [HomeController::class, 'detailEvent']);
@@ -180,3 +191,4 @@ Route::post('/logout', function () {
     request()->session()->regenerateToken(); // regenerasi CSRF token
     return redirect('/admin'); // kembali ke halaman login
 })->name('logout');
+

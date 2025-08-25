@@ -9,7 +9,7 @@ export const TouristDestinationColumns = ({ onDelete, onImageDetail }) => {
             render: (text, record, index) => index + 1,
         },
         {
-            title: "Nama Destinasi",
+            title: "Nama Destinasi Wisata",
             dataIndex: "name",
             key: "name",
         },

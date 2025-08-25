@@ -21,7 +21,7 @@ export default function MapTourSection() {
     const {
         touristCoordinates = [],
         villageCoordinates = [],
-        accomodationCoordinates = [],
+        accommodationCoordinates = [],
         restaurantCoordinates = [],
         creativeEconomyCoordinates = [],
         healthFacilityCoordinates = [],
@@ -40,7 +40,7 @@ export default function MapTourSection() {
             ...coord,
             type: "desa-wisata",
         })),
-        ...accomodationCoordinates.map((coord) => ({
+        ...accommodationCoordinates.map((coord) => ({
             ...coord,
             type: "akomodasi",
         })),
@@ -92,7 +92,9 @@ export default function MapTourSection() {
                             <Popup>
                                 <strong>{item.name}</strong>
                                 <br />
-                                Tipe: {t.mapTour.type[item.type] ?? item.type}
+                                Tipe: {t.mapTour.type[item.type
+                                    
+                                ] ?? item.type}
                                 <br />
                                 <Button
                                     href={`/detail-destination/?id=${item.id}&type=${item.type}&lang=${locale}`}
