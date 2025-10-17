@@ -26,7 +26,7 @@ export default function NewsContent() {
 
     const [searchTerm, setSearchTerm] = useState("");
     const [filteredNews, setFilteredNews] = useState(news);
-    const [activeFilter, setActiveFilter] = useState("terbaru");
+    const [activeFilter, setActiveFilter] = useState("null");
     const [currentPage, setCurrentPage] = useState(1);
     const pageSize = 8;
 
@@ -66,10 +66,16 @@ export default function NewsContent() {
         }
     };
 
-    // ✅ Fix: hanya satu useEffect, tidak disarangkan
-    useEffect(() => {
-        setFilteredNews(news);
-    }, [news]);
+    // ✅ Fix: hanya satu useEffect, tidak disarankan
+    // fungsi sederhana untuk acak array
+const shuffleArray = (arr) => {
+    return [...arr].sort(() => Math.random() - 0.5);
+};
+
+useEffect(() => {
+    setFilteredNews(shuffleArray(news));
+}, [news]);
+
 
     const paginatedNews = filteredNews.slice(
         (currentPage - 1) * pageSize,

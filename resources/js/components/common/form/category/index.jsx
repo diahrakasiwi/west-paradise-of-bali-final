@@ -48,16 +48,23 @@ export default function FormCategory({
                 ) : (
                     <div
                         style={{
-                            backgroundColor: "#fff",
-                            padding: 24,
+                            backgroundColor: "#FFFDF0",
+                            padding: 10,
                             borderLeft: "6px solid orange",
                             boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
                             marginBottom: 24,
                         }}
                     >
                         <Text>
-                            Inputkan kategori seperti contoh berikut. Contoh{" "}
-                            <b>(Pariwisata)</b>
+                        <b>Petunjuk:</b>
+                        <ul style={{ marginTop: 8, paddingLeft: 20 }}>
+                            <li>
+                            Inputkan kategori seperti contoh berikut. Contoh <b>(Pariwisata)</b>
+                            </li>
+                            <li>
+                            Kategori Umum digunakan untuk Destinasi Wisata dan Acara
+                            </li>
+                        </ul>
                         </Text>
                     </div>
                 )}
@@ -81,6 +88,7 @@ export default function FormCategory({
                         <Input
                             placeholder="Masukkan nama kategori..."
                             size="large"
+                            autocomplete="off"
                         />
                     </Form.Item>
 

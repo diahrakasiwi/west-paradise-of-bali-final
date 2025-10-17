@@ -79,6 +79,12 @@ class DashboardController extends Controller
             $searchLogDestinationPerType[$type] = $existingCounts[$type] ?? 0;
         }
 
+        // Gabungkan dengan semua type (yang tidak ada jadi 0)
+        $searchLogLocationPerType = [];
+        foreach ($allTypes as $type) {
+            $searchLogLocationPerType[$type] = $existingCounts[$type] ?? 0;
+        }
+
         return Inertia::render('dashboard/home/Page', [
             'homeView' => $homeView,
             'destinationView' => $destinationView,

@@ -45,7 +45,7 @@ export default function SliderColumns({ onDelete }) {
             },
         },
         {
-            title: "Actions",
+            title: "Aksi",
             key: "actions",
             render: (text, record) => (
                 <ActionTable

@@ -275,12 +275,18 @@ export default function DetailEventContent() {
                                 ? t.label.undetermined
                                 : data.address}
                             </Paragraph>
-                        <Paragraph>
-                            <Text strong>{t.event.contact}</Text>
-                            <br />
-                            <PhoneOutlined style={{ color: "#E81E4B" }} />{" "}
-                            {data.contact}
-                        </Paragraph>
+
+                        {/* Contact + Authority */}
+                            <div>
+                                <Text strong>{t.label.contact}</Text>
+                                <Paragraph>
+                                    <PhoneOutlined style={{ color: "#E81E4B", marginRight: 4 }} />{" "}
+                                    <span>{data.contact}</span>{" "}
+                                    <Text type="primary" style={{ marginLeft: 4 }}>
+                                        - {data.authority}
+                                    </Text>
+                                </Paragraph>
+                            </div>
                     </Col>
 
                     <Col xs={24} lg={8}>

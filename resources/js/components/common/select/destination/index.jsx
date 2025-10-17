@@ -52,7 +52,7 @@ export default function DestinationSelect({
             >
                 <div style={{ padding: 20 }}>
                     {/* Kategori */}
-                    {type === "destinasi" || type === "ekonomi-kreatif" && (
+                    {(type === "destinasi" || type === "ekonomi-kreatif") && (
                         <div>
                             <Title
                                 level={5}

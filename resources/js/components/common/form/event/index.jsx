@@ -3,6 +3,7 @@ import {
     Input,
     Select,
     DatePicker,
+    Typography,
     TimePicker,
     Checkbox,
     Button,
@@ -22,13 +23,14 @@ import { usePage } from "@inertiajs/inertia-react";
 import dayjs from "dayjs";
 import { DeleteOutlined } from "@ant-design/icons";
 
+const { Title, Text } = Typography;
+
 export default function FormEvent({
     onSubmit,
     onCancel,
     process,
     initialValues,
     title,
-    categories,
 }) {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false);
@@ -96,7 +98,7 @@ export default function FormEvent({
 
     return (
         <Card style={{ borderRadius: 10 }}>
-            <h3>{title}</h3>
+            <Title level={4}>{title}</Title>
             <Divider />
             <Form
                 form={form}
@@ -133,7 +135,8 @@ export default function FormEvent({
                                 },
                             ]}
                         >
-                            <Input placeholder="Masukkan Nama Acara..." />
+                            <Input placeholder="Masukkan Nama Acara..."
+                            autocomplete="off" />
                         </Form.Item>
                     </Col>
 
@@ -352,21 +355,23 @@ export default function FormEvent({
                                 { required: true, message: "Kontak wajib diisi" },
                             ]}
                         >
-                            <Input placeholder="Masukkan Kontak..." />
+                            <Input placeholder="Masukkan Kontak..."
+                            autocomplete="off" />
                         </Form.Item>
                     </Col>
                     <Col span={12}>
                         <Form.Item
-                            label="Kewenangan"
+                            label="Nama / Kewenangan"
                             name="authority"
                             rules={[
                                 {
                                     required: true,
-                                    message: "Kewenangan wajib diisi",
+                                    message: "Nama atau Kewenangan wajib diisi",
                                 },
                             ]}
                         >
-                            <Input placeholder="Masukkan Kewenangan..." />
+                            <Input placeholder="Masukkan Nama atau Kewenangan..."
+                            autocomplete="off" />
                         </Form.Item>
                     </Col>
 
@@ -378,7 +383,8 @@ export default function FormEvent({
                                 { required: true, message: "Alamat wajib" },
                             ]}
                         >
-                            <Input placeholder="Masukkan Alamat..." />
+                            <Input placeholder="Masukkan Alamat..."
+                            autocomplete="off" />
                         </Form.Item>
                     </Col>
 

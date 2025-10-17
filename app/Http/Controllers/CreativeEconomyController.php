@@ -313,7 +313,7 @@ class CreativeEconomyController extends Controller
             DB::transaction(function () use ($id) {
                 $creativeEconomy = CreativeEconomy::findOrFail($id);
 
-                ImageCreativeEconomy::where('creativeEconomy_id', $creativeEconomy->id)->delete();
+                ImageCreativeEconomy::where('creative_economy_id', $creativeEconomy->id)->delete();
 
                 $creativeEconomy->delete();
             });

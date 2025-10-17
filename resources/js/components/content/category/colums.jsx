@@ -9,7 +9,7 @@ export const CategoryColumns = ({ onDelete }) => {
             render: (text, record, index) => index + 1,
         },
         {
-            title: "Nama",
+            title: "Nama Kategori",
             dataIndex: "name_category",
             key: "name_category",
         },
@@ -36,7 +36,7 @@ export const CategoryColumns = ({ onDelete }) => {
             },
         },
         {
-            title: "Actions",
+            title: "Aksi",
             key: "actions",
             render: (text, record) => (
                 <ActionTable

@@ -46,7 +46,7 @@ export const ReviewColumns = ({ onDelete }) => {
             key: "review",
         },
         {
-            title: "Actions",
+            title: "Aksi",
             key: "actions",
             render: (text, record) => (
                 <ActionTable

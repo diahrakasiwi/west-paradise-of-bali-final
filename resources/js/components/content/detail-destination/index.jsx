@@ -209,12 +209,19 @@ export default function DetailDestinationContent() {
                                     <EnvironmentOutlined style={{ color: "#E81E4B", marginRight: 4 }} /> {data.district}
                                 </Paragraph>
                             </div>
+
+                            {/* Contact + Authority */}
                             <div>
                                 <Text strong>{t.label.contact}</Text>
                                 <Paragraph>
-                                    <PhoneOutlined style={{ color: "#E81E4B" }} /> {data.contact}
+                                    <PhoneOutlined style={{ color: "#E81E4B", marginRight: 4 }} />{" "}
+                                    <span>{data.contact}</span>{" "}
+                                    <Text type="primary" style={{ marginLeft: 4 }}>
+                                        - {data.authority}
+                                    </Text>
                                 </Paragraph>
                             </div>
+
                             <div>
                                 <Text strong>{t.label.hours}</Text>
                                 <Paragraph>
@@ -232,12 +239,18 @@ export default function DetailDestinationContent() {
                                     ))}
                                 </Paragraph>
                             </div>
+
+                            {/* Google Business */}
                             <div>
                                 <Text strong>{t.label.googleBusiness}</Text>
                                 <Paragraph>
-                                    {data.google_business_link ? (
+                                    {data.google_business && data.google_business.trim() !== "-" ? (
                                         <a
-                                            href={data.google_business_link.startsWith("http") ? data.google_business_link : `https://${data.google_business_link}`}
+                                            href={
+                                                data.google_business.startsWith("http")
+                                                    ? data.google_business
+                                                    : `https://${data.google_business}`
+                                            }
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -310,57 +323,54 @@ export default function DetailDestinationContent() {
             )}
 
             {/* Paket Wisata Section */}
-            {(type === "desa-wisata") && paket && paket.length > 0 && (
-            <div style={{ padding: "48px 64px", fontFamily: "Poppins, sans-serif" }}>
-                <Title
-                level={2}
-                style={{
-                    color: "black",
-                    fontWeight: 700,
-                    marginBottom: 32,
-                    textAlign: "center",
-                }}
-                >
-                {t.label.paketWisata}
-                </Title>
-
-                <Row gutter={[24, 24]} justify="left">
-                {paket.map((item) => (
-                    <Col
-                    key={item.id}
-                    xs={24}
-                    sm={12}
-                    md={8}
-                    lg={6}
-                    style={{ display: "flex", justifyContent: "center" }}
-                    >
-                    <div
+            {type === "desa-wisata" && paket && paket.length > 0 && (
+                <div style={{ padding: "48px 64px", fontFamily: "Poppins, sans-serif" }}>
+                    <Title
+                        level={2}
                         style={{
-                        borderRadius: 20,
-                        minWidth: 290,
-                        maxWidth: 320,
-                        width: "100%",
-                        overflow: "hidden",
+                            color: "black",
+                            fontWeight: 700,
+                            marginBottom: 32,
+                            textAlign: "center",
                         }}
                     >
-                        <PaketCard
-                        slug={item.slug}
-                        title={item.title || item.name}
-                        createdAt={item.created_at}
-                        views={item.views_count ?? 0}
-                        type="paket"
-                        imageUrl={item.thumbnail}
-                        villageName={item.villageName}
-                        />
-                    </div>
-                    </Col>
-                ))}
-                </Row>
-            </div>
+                        {t.label.paketWisata}
+                    </Title>
+
+                    <Row gutter={[24, 24]} justify="left">
+                        {paket.map((item) => (
+                            <Col
+                                key={item.id}
+                                xs={24}
+                                sm={12}
+                                md={8}
+                                lg={6}
+                                style={{ display: "flex", justifyContent: "center" }}
+                            >
+                                <div
+                                    style={{
+                                        borderRadius: 20,
+                                        minWidth: 290,
+                                        maxWidth: 320,
+                                        width: "100%",
+                                        overflow: "hidden",
+                                    }}
+                                >
+                                    <PaketCard
+                                        slug={item.slug}
+                                        title={item.title || item.name}
+                                        createdAt={item.created_at}
+                                        views={item.views_count ?? 0}
+                                        type="paket"
+                                        imageUrl={item.thumbnail}
+                                        villageName={item.villageName}
+                                    />
+                                </div>
+                            </Col>
+                        ))}
+                    </Row>
+                </div>
             )}
-
-
-            
         </>
     );
 }

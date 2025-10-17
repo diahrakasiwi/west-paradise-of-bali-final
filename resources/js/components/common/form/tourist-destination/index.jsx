@@ -40,38 +40,23 @@ export default function FormTouristDestination({
 
     const [thumbnailPreview, setThumbnailPreview] = useState("");
     const [photosPreview, setPhotosPreview] = useState([]);
-    [];
-    const [isFullDay, setIsFullDay] = useState(
-        initialValues?.is_24_hours ?? false
-    );
+    const [isFullDay, setIsFullDay] = useState(initialValues?.is_24_hours ?? false);
 
     const handleFinish = async (values) => {
         setLoading(true);
         const formattedValues = {
             ...values,
-            start_time: values.start_time
-                ? dayjs(values.start_time).format("HH:mm")
-                : null,
-            end_time: values.end_time
-                ? dayjs(values.end_time).format("HH:mm")
-                : null,
+            start_time: values.start_time ? dayjs(values.start_time).format("HH:mm") : null,
+            end_time: values.end_time ? dayjs(values.end_time).format("HH:mm") : null,
         };
         await onSubmit(formattedValues);
         setLoading(false);
     };
 
     const defaultPosition = [-8.3556, 114.6418];
-    const latlng =
-        initialValues && initialValues.latitude
-            ? parseFloat(initialValues.latitude)
-            : null;
-    const lnglng =
-        initialValues && initialValues.longitude
-            ? parseFloat(initialValues.longitude)
-            : null;
-
-    const defaultLatlng =
-        latlng !== null && lnglng !== null ? [latlng, lnglng] : defaultPosition;
+    const latlng = initialValues?.latitude ? parseFloat(initialValues.latitude) : null;
+    const lnglng = initialValues?.longitude ? parseFloat(initialValues.longitude) : null;
+    const defaultLatlng = latlng !== null && lnglng !== null ? [latlng, lnglng] : defaultPosition;
 
     const { category } = usePage().props;
 
@@ -79,21 +64,14 @@ export default function FormTouristDestination({
         if (initialValues) {
             form.setFieldsValue({
                 ...initialValues,
-                start_time: initialValues?.start_time
-                    ? dayjs(initialValues.start_time, "HH:mm")
-                    : null,
-                end_time: initialValues?.end_time
-                    ? dayjs(initialValues.end_time, "HH:mm")
-                    : null,
-                photos:
-                    initialValues?.images?.map((img) => img.image_url) || [],
+                start_time: initialValues?.start_time ? dayjs(initialValues.start_time, "HH:mm") : null,
+                end_time: initialValues?.end_time ? dayjs(initialValues.end_time, "HH:mm") : null,
+                photos: initialValues?.images?.map((img) => img.image_url) || [],
                 thumbnail: initialValues?.thumbnail || "",
             });
 
             setThumbnailPreview(initialValues?.thumbnail || "");
-            setPhotosPreview(
-                initialValues?.images?.map((img) => img.image_url) || []
-            );
+            setPhotosPreview(initialValues?.images?.map((img) => img.image_url) || []);
         }
     }, [initialValues]);
 
@@ -111,62 +89,34 @@ export default function FormTouristDestination({
                     form={form}
                     layout="vertical"
                     onFinish={handleFinish}
-                    initialValues={{
-                        ...initialValues,
-                        start_time: initialValues?.start_time
-                            ? dayjs(initialValues.start_time, "HH:mm")
-                            : null,
-                        end_time: initialValues?.end_time
-                            ? dayjs(initialValues.end_time, "HH:mm")
-                            : null,
-                        photos:
-                            initialValues?.images?.map(
-                                (img) => img.image_url
-                            ) || [],
-                    }}
                 >
+                    {/* ========================== FORM DASAR ========================== */}
                     <Row gutter={16}>
                         <Col span={24}>
                             <Form.Item
                                 label="Nama Destinasi Wisata"
                                 name="name"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message:
-                                            "Nama destinasi wisata wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Nama destinasi wisata wajib diisi" }]}
                             >
-                                <Input placeholder="Masukkan Nama Destinasi Wisata..." />
+                                <Input placeholder="Masukkan Nama Destinasi Wisata..." autoComplete="off" />
                             </Form.Item>
                         </Col>
                         <Col span={12}>
                             <Form.Item
                                 label="Kecamatan"
                                 name="district"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Kecamatan wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Kecamatan wajib diisi" }]}
                             >
-                                <Input placeholder="Masukkan Kecamatan..." />
+                                <Input placeholder="Masukkan Kecamatan..." autoComplete="off" />
                             </Form.Item>
                         </Col>
                         <Col span={12}>
                             <Form.Item
                                 label="Desa/Kelurahan"
                                 name="village"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Desa/Kelurahan wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Desa/Kelurahan wajib diisi" }]}
                             >
-                                <Input placeholder="Masukkan Desa/Kelurahan..." />
+                                <Input placeholder="Masukkan Desa/Kelurahan..." autoComplete="off" />
                             </Form.Item>
                         </Col>
                     </Row>
@@ -176,20 +126,11 @@ export default function FormTouristDestination({
                             <Form.Item
                                 label="Jenis Kategori"
                                 name="type_category"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Jenis kategori wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Jenis kategori wajib diisi" }]}
                             >
                                 <Select placeholder="Pilih Jenis Kategori">
-                                    <Select.Option value="Umum">
-                                        Umum
-                                    </Select.Option>
-                                    <Select.Option value="Ekonomi Kreatif">
-                                        Ekonomi Kreatif
-                                    </Select.Option>
+                                    <Select.Option value="Umum">Umum</Select.Option>
+                                    <Select.Option value="Ekonomi Kreatif">Ekonomi Kreatif</Select.Option>
                                 </Select>
                             </Form.Item>
                         </Col>
@@ -197,19 +138,11 @@ export default function FormTouristDestination({
                             <Form.Item
                                 label="Kategori"
                                 name="category_id"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Kategori wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Kategori wajib diisi" }]}
                             >
                                 <Select placeholder="Pilih Kategori">
                                     {category.map((item) => (
-                                        <Select.Option
-                                            key={item.id}
-                                            value={item.id}
-                                        >
+                                        <Select.Option key={item.id} value={item.id}>
                                             {item.name_category}
                                         </Select.Option>
                                     ))}
@@ -220,18 +153,14 @@ export default function FormTouristDestination({
                             <Form.Item
                                 label="Alamat"
                                 name="address"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Alamat wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Alamat wajib diisi" }]}
                             >
-                                <Input placeholder="Masukkan Alamat..." />
+                                <Input placeholder="Masukkan Alamat..." autoComplete="off" />
                             </Form.Item>
                         </Col>
                     </Row>
 
+                    {/* ========================== MAP ========================== */}
                     <Form.Item label="Pilih Lokasi di Peta">
                         <MapContainer
                             center={defaultLatlng}
@@ -248,9 +177,7 @@ export default function FormTouristDestination({
                             />
                             <LocationMarker
                                 initialPosition={
-                                    latlng !== null && lnglng !== null
-                                        ? { lat: latlng, lng: lnglng }
-                                        : null
+                                    latlng !== null && lnglng !== null ? { lat: latlng, lng: lnglng } : null
                                 }
                                 onLocationChange={(latlng) => {
                                     form.setFieldsValue({
@@ -260,249 +187,175 @@ export default function FormTouristDestination({
                                 }}
                             />
                         </MapContainer>
-                        <Form.Item name="latitude" hidden>
-                            <Input />
-                        </Form.Item>
-                        <Form.Item name="longitude" hidden>
-                            <Input />
-                        </Form.Item>
+                        <Form.Item name="latitude" hidden><Input /></Form.Item>
+                        <Form.Item name="longitude" hidden><Input /></Form.Item>
                     </Form.Item>
 
+                    {/* ========================== DESKRIPSI ========================== */}
                     <Form.Item
                         label="Deskripsi"
                         name="description"
-                        rules={[
-                            { required: true, message: "Deskripsi wajib diisi" },
-                        ]}
+                        rules={[{ required: true, message: "Deskripsi wajib diisi" }]}
                     >
                         <ReactQuill
                             theme="snow"
-                            onChange={(content) =>
-                                form.setFieldsValue({ description: content })
-                            }
+                            onChange={(content) => form.setFieldsValue({ description: content })}
                         />
                     </Form.Item>
 
+                    {/* ========================== THUMBNAIL ========================== */}
                     <Form.Item
                         label="Thumbnail"
                         name="thumbnail"
-                        rules={[
-                            { required: true, message: "Thumbnail wajib diisi" },
-                        ]}
+                        rules={[{ required: true, message: "Thumbnail wajib diisi" }]}
                     >
-                        {/* Informasi Petunjuk */}
-                    <div
-                        style={{
-                            backgroundColor: "#FFFDF0",
-                            padding: 10,
-                            borderLeft: "6px solid orange",
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                            marginBottom: 24,
-                            fontWeight: 320,
-                        }}
-                    >
-                        <Text>
-                            <b>Petunjuk Thumbnail:</b> Disarankan rasio gambar: 4:3 (landscape) | Maksimal ukuran file: 10 MB | Format jpg, jpeg, png, atau webp.
-                        </Text>
-                    </div>
-                        <>
-                            {process === "update" && thumbnailPreview ? (
-                                <div style={{ marginBottom: 10 }}>
-                                    <img
-                                        src={thumbnailPreview}
-                                        alt="Thumbnail Preview"
-                                        style={{
-                                            border: "1px dashed #ccc",
-                                            width: "100%",
-                                            marginBottom: 10,
-                                            borderRadius: 8,
-                                            maxHeight: 200,
-                                            objectFit: "cover",
-                                        }}
-                                    />
-                                    <Popconfirm
-                                        title="Hapus thumbnail ini?"
-                                        onConfirm={async () => {
-                                            const path =
-                                                getPathFromUrl(
-                                                    thumbnailPreview
-                                                ); // ambil path dari URL
-                                            const { error } =
-                                                await supabase.storage
-                                                    .from("images") // ganti jika nama bucket beda
-                                                    .remove([path]);
+                        <div
+                            style={{
+                                backgroundColor: "#FFFDF0",
+                                padding: 10,
+                                borderLeft: "6px solid orange",
+                                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                                marginBottom: 24,
+                                fontWeight: 320,
+                            }}
+                        >
+                            <Text>
+                                <b>Petunjuk Thumbnail:</b> Disarankan rasio gambar: 4:3 (landscape) | Maksimal ukuran file: 10 MB | Format jpg, jpeg, png, atau webp.
+                            </Text>
+                        </div>
 
-                                            if (error) {
-                                                message.error(
-                                                    "Gagal menghapus gambar: " +
-                                                        error.message
-                                                );
-                                            } else {
-                                                message.success(
-                                                    "Thumbnail berhasil dihapus!"
-                                                );
-                                                setThumbnailPreview("");
-                                                form.setFieldsValue({
-                                                    thumbnail: "",
-                                                });
-                                            }
-                                        }}
-                                        okText="Ya"
-                                        cancelText="Batal"
-                                    >
-                                        <Button
-                                            icon={<DeleteOutlined />}
-                                            danger
-                                            type="primary"
-                                            size="large"
-                                        >
-                                            Hapus Thumbnail
-                                        </Button>
-                                    </Popconfirm>
-                                </div>
-                            ) : (
-                                <SupaImageUploader
-                                    folder="thumbnails"
-                                    bucket="images"
-                                    label="Upload Thumbnail"
-                                    onUpload={async (path) => {
-                                        const { data } = supabase.storage
-                                            .from("images")
-                                            .getPublicUrl(path);
-                                        const imageUrl = data.publicUrl;
-                                        form.setFieldsValue({
-                                            thumbnail: imageUrl,
-                                        });
-                                        setThumbnailPreview(imageUrl);
+                        {/* Preview Thumbnail */}
+                        {thumbnailPreview && (
+                            <div style={{ marginBottom: 10 }}>
+                                <img
+                                    src={thumbnailPreview}
+                                    alt="Thumbnail Preview"
+                                    style={{
+                                        border: "1px dashed #ccc",
+                                        width: "100%",
+                                        marginBottom: 10,
+                                        borderRadius: 8,
+                                        maxHeight: 200,
+                                        objectFit: "cover",
                                     }}
                                 />
-                            )}
-                        </>
+                                <Popconfirm
+                                    title="Hapus thumbnail ini?"
+                                    onConfirm={async () => {
+                                        const path = getPathFromUrl(thumbnailPreview);
+                                        const { error } = await supabase.storage.from("images").remove([path]);
+                                        if (error) {
+                                            message.error("Gagal menghapus gambar: " + error.message);
+                                        } else {
+                                            message.success("Thumbnail berhasil dihapus!");
+                                            setThumbnailPreview("");
+                                            form.setFieldsValue({ thumbnail: "" });
+                                        }
+                                    }}
+                                    okText="Ya"
+                                    cancelText="Batal"
+                                >
+                                    <Button icon={<DeleteOutlined />} danger type="primary" size="large">
+                                        Hapus Thumbnail
+                                    </Button>
+                                </Popconfirm>
+                            </div>
+                        )}
+
+                        {/* Uploader Thumbnail */}
+                        <SupaImageUploader
+                            folder="thumbnails"
+                            bucket="images"
+                            label={thumbnailPreview ? "Ganti Thumbnail" : "Upload Thumbnail"}
+                            onUpload={async (path) => {
+                                const { data } = supabase.storage.from("images").getPublicUrl(path);
+                                const imageUrl = data.publicUrl;
+                                form.setFieldsValue({ thumbnail: imageUrl });
+                                setThumbnailPreview(imageUrl);
+                            }}
+                        />
                     </Form.Item>
 
+                    {/* ========================== FOTO ========================== */}
                     <Form.Item
                         label="Foto"
                         name="photos"
                         rules={[{ required: true, message: "Upload foto minimal 1 foto" }]}
                     >
                         <div
-                        style={{
-                            backgroundColor: "#FFFDF0",
-                            padding: 10,
-                            borderLeft: "6px solid orange",
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                            marginBottom: 24,
-                            fontWeight: 320,
-                        }}
-                    >
-                        <Text>
-                            <b>Petunjuk Foto:</b> Unggah minimal 1 foto | Maksimal ukuran file: 10 MB | Format jpg, jpeg, png, atau webp.
-                        </Text>
-                    </div>
-                        <>
-                            {process === "update" &&
-                            photosPreview.length > 0 ? (
-                                photosPreview.map((url, index) => (
-                                    <div
-                                        key={index}
-                                        style={{ marginBottom: 10 }}
-                                    >
-                                        <img
-                                            src={url}
-                                            alt={`Foto ${index + 1}`}
-                                            style={{
-                                                border: "1px dashed #ccc",
-                                                width: "100%",
-                                                objectFit: "cover",
-                                                borderRadius: 8,
-                                                marginBottom: 8,
-                                            }}
-                                        />
-                                        <Popconfirm
-                                            title="Hapus foto ini?"
-                                            onConfirm={async () => {
-                                                const pathToDelete =
-                                                    getPathFromUrl(url);
-                                                const { error } =
-                                                    await supabase.storage
-                                                        .from("images")
-                                                        .remove([pathToDelete]);
+                            style={{
+                                backgroundColor: "#FFFDF0",
+                                padding: 10,
+                                borderLeft: "6px solid orange",
+                                boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                                marginBottom: 24,
+                                fontWeight: 320,
+                            }}
+                        >
+                            <Text>
+                                <b>Petunjuk Foto:</b> Unggah minimal 1 foto | Maksimal ukuran file: 10 MB | Format jpg, jpeg, png, atau webp.
+                            </Text>
+                        </div>
 
-                                                if (error) {
-                                                    message.error(
-                                                        "Gagal menghapus foto: " +
-                                                            error.message
-                                                    );
-                                                } else {
-                                                    message.success(
-                                                        "Foto berhasil dihapus!"
-                                                    );
-                                                    // update preview state
-                                                    const updatedPreviews = [
-                                                        ...photosPreview,
-                                                    ];
-                                                    updatedPreviews.splice(
-                                                        index,
-                                                        1
-                                                    );
-                                                    setPhotosPreview(
-                                                        updatedPreviews
-                                                    );
-
-                                                    // update form field
-                                                    const currentFormValue =
-                                                        form.getFieldValue(
-                                                            "photos"
-                                                        ) || [];
-                                                    currentFormValue.splice(
-                                                        index,
-                                                        1
-                                                    );
-                                                    form.setFieldsValue({
-                                                        photos: currentFormValue,
-                                                    });
-                                                }
-                                            }}
-                                            okText="Ya"
-                                            cancelText="Batal"
-                                        >
-                                            <Button
-                                                icon={<DeleteOutlined />}
-                                                danger
-                                                type="primary"
-                                                size="large"
-                                            >
-                                                Hapus Foto
-                                            </Button>
-                                        </Popconfirm>
-                                    </div>
-                                ))
-                            ) : (
-                                <SupaImageUploader
-                                    folder="photos"
-                                    bucket="images"
-                                    label="Upload Foto"
-                                    multiple
-                                    onUpload={(path) => {
-                                        const { data } = supabase.storage
-                                            .from("images")
-                                            .getPublicUrl(path);
-                                        const imageUrl = data?.publicUrl;
-                                        const current =
-                                            form.getFieldValue("photos") || [];
-                                        form.setFieldsValue({
-                                            photos: [...current, imageUrl],
-                                        });
-                                        setPhotosPreview((prev) => [
-                                            ...prev,
-                                            imageUrl,
-                                        ]);
+                        {/* Preview Foto */}
+                        {photosPreview.length > 0 && photosPreview.map((url, index) => (
+                            <div key={index} style={{ marginBottom: 10 }}>
+                                <img
+                                    src={url}
+                                    alt={`Foto ${index + 1}`}
+                                    style={{
+                                        border: "1px dashed #ccc",
+                                        width: "100%",
+                                        objectFit: "cover",
+                                        borderRadius: 8,
+                                        marginBottom: 8,
                                     }}
                                 />
-                            )}
-                        </>
+                                <Popconfirm
+                                    title="Hapus foto ini?"
+                                    onConfirm={async () => {
+                                        const pathToDelete = getPathFromUrl(url);
+                                        const { error } = await supabase.storage.from("images").remove([pathToDelete]);
+                                        if (error) {
+                                            message.error("Gagal menghapus foto: " + error.message);
+                                        } else {
+                                            message.success("Foto berhasil dihapus!");
+                                            const updatedPreviews = [...photosPreview];
+                                            updatedPreviews.splice(index, 1);
+                                            setPhotosPreview(updatedPreviews);
+
+                                            const currentFormValue = form.getFieldValue("photos") || [];
+                                            currentFormValue.splice(index, 1);
+                                            form.setFieldsValue({ photos: currentFormValue });
+                                        }
+                                    }}
+                                    okText="Ya"
+                                    cancelText="Batal"
+                                >
+                                    <Button icon={<DeleteOutlined />} danger type="primary" size="large">
+                                        Hapus Foto
+                                    </Button>
+                                </Popconfirm>
+                            </div>
+                        ))}
+
+                        {/* Uploader Foto */}
+                        <SupaImageUploader
+                            folder="photos"
+                            bucket="images"
+                            label="Tambah Foto"
+                            multiple
+                            onUpload={(path) => {
+                                const { data } = supabase.storage.from("images").getPublicUrl(path);
+                                const imageUrl = data?.publicUrl;
+                                const current = form.getFieldValue("photos") || [];
+                                form.setFieldsValue({ photos: [...current, imageUrl] });
+                                setPhotosPreview((prev) => [...prev, imageUrl]);
+                            }}
+                        />
                     </Form.Item>
-                    
+
+                    {/* ========================== KONTAK & OPERASIONAL ========================== */}
                     <div
                         style={{
                             backgroundColor: "#FFFDF0",
@@ -514,41 +367,31 @@ export default function FormTouristDestination({
                         }}
                     >
                         <Text>
-                            <b>Petunjuk Pengisian Form:</b> Gunakan tanda strip (-) apabila kolom kontak, kewenangan, dan google business/website tidak diisi.
+                            <b>Petunjuk Pengisian Form:</b> Gunakan tanda strip (-) apabila kolom kontak, nama/kewenangan, dan google business/website tidak diisi.
                         </Text>
                     </div>
+
                     <Row gutter={16}>
                         <Col span={12}>
                             <Form.Item
                                 label="Kontak"
                                 name="contact"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Kontak wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Kontak wajib diisi" }]}
                             >
-                                <Input placeholder="Masukkan Kontak..." />
+                                <Input placeholder="Masukkan Kontak..." autoComplete="off" />
                             </Form.Item>
                         </Col>
                         <Col span={12}>
                             <Form.Item
-                                label="Kewenangan"
+                                label="Nama / Kewenangan"
                                 name="authority"
-                                rules={[
-                                    {
-                                        required: true,
-                                        message: "Kewenangan wajib diisi",
-                                    },
-                                ]}
+                                rules={[{ required: true, message: "Nama atau Kewenangan wajib diisi" }]}
                             >
-                                <Input placeholder="Masukkan Kewenangan..." />
+                                <Input placeholder="Masukkan Nama atau Kewenangan..." autoComplete="off" />
                             </Form.Item>
                         </Col>
                     </Row>
 
-                    {/* Waktu Operasional */}
                     <Row gutter={16}>
                         <Col span={12}>
                             <Form.Item label="Jam Buka" name="start_time">
@@ -556,11 +399,7 @@ export default function FormTouristDestination({
                                     format="HH:mm"
                                     style={{ width: "100%" }}
                                     disabled={isFullDay}
-                                    value={
-                                        isFullDay
-                                            ? null
-                                            : form.getFieldValue("start_time")
-                                    }
+                                    value={isFullDay ? null : form.getFieldValue("start_time")}
                                 />
                             </Form.Item>
                         </Col>
@@ -570,37 +409,28 @@ export default function FormTouristDestination({
                                     format="HH:mm"
                                     style={{ width: "100%" }}
                                     disabled={isFullDay}
-                                    value={
-                                        isFullDay
-                                            ? null
-                                            : form.getFieldValue("end_time")
-                                    }
+                                    value={isFullDay ? null : form.getFieldValue("end_time")}
                                 />
                             </Form.Item>
                         </Col>
                     </Row>
+
                     <Form.Item name="is_fullday" valuePropName="checked">
-                        <Checkbox
-                            onChange={(e) => {
-                                setIsFullDay(e.target.checked);
-                            }}
-                        >
+                        <Checkbox onChange={(e) => setIsFullDay(e.target.checked)}>
                             24 Jam{" "}
                             <Text italic type="secondary">
-                                * Centang jika Destinasi Wisata beroperasi 24
-                                Jam.
+                                * Centang jika Destinasi Wisata beroperasi 24 Jam.
                             </Text>
                         </Checkbox>
                     </Form.Item>
 
+                    {/* ========================== FASILITAS ========================== */}
                     <Form.Item
                         label="Fasilitas"
                         name="facilities"
-                        rules={[
-                            { required: true, message: "Fasilitas wajib diisi" },
-                        ]}
+                        rules={[{ required: true, message: "Fasilitas wajib diisi" }]}
                     >
-                        <Input placeholder="Masukkan Fasilitas..." />
+                        <Input placeholder="Masukkan Fasilitas (Pisahkan dengan Tanda Koma ',')..." autoComplete="off" />
                     </Form.Item>
 
                     <Form.Item
@@ -608,12 +438,23 @@ export default function FormTouristDestination({
                         name="google_business"
                         rules={[
                             {
-                                required: true,
-                                message: "Wajib diisi",
+                                validator: (_, value) => {
+                                    if (!value || value.trim() === "-") {
+                                        return Promise.resolve();
+                                    }
+                                    const urlPattern = /^(https?:\/\/)?([\w\d-]+\.){1,}[a-z]{2,}(\/.*)?$/i;
+                                    if (urlPattern.test(value)) {
+                                        return Promise.resolve();
+                                    }
+                                    return Promise.reject("Harus berupa URL valid atau tanda '-'");
+                                },
                             },
                         ]}
                     >
-                        <Input placeholder="Masukkan URL Google Business atau Website..." />
+                        <Input
+                            placeholder="Masukkan URL Google Business atau Website (atau '-')..."
+                            autoComplete="off"
+                        />
                     </Form.Item>
 
                     <Form.Item name="is_published" valuePropName="checked">
@@ -625,6 +466,7 @@ export default function FormTouristDestination({
                         </Checkbox>
                     </Form.Item>
 
+                    {/* ========================== BUTTON ========================== */}
                     <Space>
                         <Button onClick={onCancel} size="large" danger>
                             Batal

@@ -54,14 +54,14 @@ export default function DetailNewsContent() {
                         style={{ color: "white" }}
                     />
                     <span style={{ color: "white", fontSize: 16, fontWeight: 500 }}>
-                        {locale === "en" ? "Back to News List" : "Kembali ke Pilihan Berita"}
+                        {locale === "en" ? "Back to News List" : "Kembali ke Daftar Berita"}
                     </span>
                 </Flex>
 
                 <Image
                     src={news.thumbnail}
                     alt={news.title}
-                    preview={false}
+                    preview={true}
                     style={{
                         width: "100vw",
                         maxWidth: isMobile ? "100%" : "90vw",

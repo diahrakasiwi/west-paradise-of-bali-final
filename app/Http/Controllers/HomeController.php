@@ -697,14 +697,10 @@ class HomeController extends Controller
         $userAgent = $request->userAgent();
 
         // Cek apakah IP sudah pernah log sebelumnya
-        $existingLog = SearchLocationLog::where('ip_address', $ip)->first();
-
-        if (!$existingLog) {
-            SearchLocationLog::create([
-                'ip_address' => $ip,
-                'user_agent' => $userAgent,
-            ]);
-        }
+        SearchLocationLog::create([
+            'ip_address' => $ip,
+            'user_agent' => $userAgent,
+        ]);
 
         if (!$query) {
             return response()->json([

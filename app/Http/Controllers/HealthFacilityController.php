@@ -51,7 +51,7 @@ class HealthFacilityController extends Controller
                 'village' => 'required|string|max:255',
                 'address' => 'required|string',
                 'description' => 'required|string',
-                ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
+                'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
                 'contact' => 'required|string|max:255',
                 'facilities' => 'nullable|string',
                 'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],

@@ -134,7 +134,8 @@ export default function FormRestaurant({
                                     },
                                 ]}
                             >
-                                <Input placeholder="Masukkan Nama Restoran..." />
+                                <Input placeholder="Masukkan Nama Restoran..."
+                                autocomplete="off" />
                             </Form.Item>
                         </Col>
                         <Col span={12}>
@@ -162,7 +163,8 @@ export default function FormRestaurant({
                                     },
                                 ]}
                             >
-                                <Input placeholder="Masukkan Desa/Kelurahan..." />
+                                <Input placeholder="Masukkan Desa/Kelurahan..."
+                                autocomplete="off" />
                             </Form.Item>
                         </Col>
                     </Row>
@@ -179,7 +181,8 @@ export default function FormRestaurant({
                                     },
                                 ]}
                             >
-                                <Input placeholder="Masukkan Alamat..." />
+                                <Input placeholder="Masukkan Alamat..."
+                                autocomplete="off" />
                             </Form.Item>
                         </Col>
                     </Row>
@@ -466,7 +469,7 @@ export default function FormRestaurant({
                         }}
                     >
                         <Text>
-                            <b>Petunjuk Pengisian Form:</b> Gunakan tanda strip (-) apabila kolom kontak, kewenangan, dan google business/website tidak diisi.
+                            <b>Petunjuk Pengisian Form:</b> Gunakan tanda strip (-) apabila kolom kontak, nama/kewenangan, dan google business/website tidak diisi.
                         </Text>
                     </div>
                     <Row gutter={16}>
@@ -481,21 +484,23 @@ export default function FormRestaurant({
                                     },
                                 ]}
                             >
-                                <Input placeholder="Masukkan Kontak..." />
+                                <Input placeholder="Masukkan Kontak..."
+                                autocomplete="off" />
                             </Form.Item>
                         </Col>
                         <Col span={12}>
                             <Form.Item
-                                label="Kewenangan"
+                                label="Nama / Kewenangan"
                                 name="authority"
                                 rules={[
                                     {
                                         required: true,
-                                        message: "Kewenangan wajib diisi",
+                                        message: "Nama atau Kewenangan wajib diisi",
                                     },
                                 ]}
                             >
-                                <Input placeholder="Masukkan Kewenangan..." />
+                                <Input placeholder="Masukkan Nama atau Kewenangan..."
+                                autocomplete="off" />
                             </Form.Item>
                         </Col>
                     </Row>
@@ -552,7 +557,8 @@ export default function FormRestaurant({
                             { required: true, message: "Fasilitas wajib diisi" },
                         ]}
                     >
-                        <Input placeholder="Masukkan Fasilitas..." />
+                        <Input placeholder="Masukkan Fasilitas (Pisahkan dengan Tanda Koma ',')..."
+                        autocomplete="off" />
                     </Form.Item>
 
                     <Form.Item
@@ -565,7 +571,8 @@ export default function FormRestaurant({
                             },
                         ]}
                     >
-                        <Input placeholder="Masukkan Google Business atau Website..." />
+                        <Input placeholder="Masukkan URL Google Business atau Website (atau '-')..."
+                        autocomplete="off" />
                     </Form.Item>
 
                     <Form.Item name="is_published" valuePropName="checked">

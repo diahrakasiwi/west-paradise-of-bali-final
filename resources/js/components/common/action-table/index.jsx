@@ -51,7 +51,7 @@ export default function ActionTable({
     return (
         <div style={{ display: "flex", gap: "8px" }}>
             {process === "images" && (
-                <Tooltip title="Detail Images">
+                <Tooltip title="Detail Gambar">
                     <span
                         style={{
                             backgroundColor: "#AC85D2",
@@ -88,7 +88,7 @@ export default function ActionTable({
                 </span>
             </Tooltip>
 
-            <Tooltip title="Delete">
+            <Tooltip title="Hapus">
                 <span
                     style={{
                         backgroundColor: "#E71C47",

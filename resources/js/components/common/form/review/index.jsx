@@ -82,7 +82,8 @@ export default function FormReview({ onSubmit, type, reviewableId }) {
                     name="name"
                     rules={[{ required: true, message: t.message.name }]}
                 >
-                    <Input placeholder={t.placeholder.addName} size="medium" />
+                    <Input placeholder={t.placeholder.addName} size="medium" 
+                    autoComplete="off"/>
                 </Form.Item>
 
                 <Form.Item
@@ -97,7 +98,8 @@ export default function FormReview({ onSubmit, type, reviewableId }) {
                         { type: "email", message: t.message.invalidEmail },
                     ]}
                 >
-                    <Input placeholder={t.placeholder.addEmail} size="medium" />
+                    <Input placeholder={t.placeholder.addEmail} size="medium"
+                    autoComplete="off" />
                 </Form.Item>
 
                 <Form.Item

@@ -42,7 +42,7 @@ export const UserColumns = ({ onDelete }) => {
       },
     },
     {
-      title: "Actions",
+      title: "Aksi",
       key: "actions",
       render: (text, record) => (
         <ActionTable

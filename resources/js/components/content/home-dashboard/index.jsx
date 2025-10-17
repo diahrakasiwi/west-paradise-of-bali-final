@@ -67,7 +67,7 @@ export default function HomeDashboardContent() {
             color: "#5C7AEA",
         },
         {
-            title: "Cari Lokasi",
+            title: "Cari Destinasi",
             value: searchLogLocation,
             icon: <HomeFilled />,
             color: "#f6a500",

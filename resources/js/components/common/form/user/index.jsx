@@ -1,10 +1,10 @@
 import {
     Form,
     Input,
-    Select,
     Checkbox,
     Button,
     Row,
+    Space,
     Col,
     Typography,
     Divider,
@@ -22,7 +22,6 @@ export default function FormUser({
     title,
 }) {
     const [form] = Form.useForm();
-
     const [loading, setLoading] = useState(false);
 
     const handleFinish = async (values) => {
@@ -52,7 +51,10 @@ export default function FormUser({
                                 },
                             ]}
                         >
-                            <Input placeholder="Masukkan NIK Admin" />
+                            <Input
+                                placeholder="Masukkan NIK Admin"
+                                autoComplete="off"
+                            />
                         </Form.Item>
                     </Col>
                 </Row>
@@ -68,7 +70,10 @@ export default function FormUser({
                                 },
                             ]}
                         >
-                            <Input placeholder="Masukkan Nama Admin" />
+                            <Input
+                                placeholder="Masukkan Nama Admin"
+                                autoComplete="off"
+                            />
                         </Form.Item>
                     </Col>
                     <Col span={12}>
@@ -86,10 +91,14 @@ export default function FormUser({
                                 },
                             ]}
                         >
-                            <Input placeholder="Masukkan Email Admin" />
+                            <Input
+                                placeholder="Masukkan Email Admin"
+                                autoComplete="off"
+                            />
                         </Form.Item>
                     </Col>
                 </Row>
+
                 {process === "update" && (
                     <div
                         style={{
@@ -101,10 +110,11 @@ export default function FormUser({
                         }}
                     >
                         <Text>
-                            Kosongkan password jika tidak ingin merubah password{" "}
+                            Kosongkan password jika tidak ingin merubah password
                         </Text>
                     </div>
                 )}
+
                 <Row gutter={16}>
                     <Col span={12}>
                         <Form.Item
@@ -117,12 +127,24 @@ export default function FormUser({
                                               required: true,
                                               message: "Password wajib diisi",
                                           },
+                                          {
+                                              min: 6,
+                                              message:
+                                                  "Password minimal 6 karakter",
+                                          },
                                       ]
-                                    : []
+                                    : [
+                                          {
+                                              min: 6,
+                                              message:
+                                                  "Password minimal 6 karakter",
+                                          },
+                                      ]
                             }
                         >
                             <Input.Password
                                 placeholder="Masukkan Password"
+                                autoComplete="off"
                                 iconRender={(visible) =>
                                     visible ? (
                                         <EyeTwoTone />
@@ -138,37 +160,36 @@ export default function FormUser({
                             label="Konfirmasi Password"
                             name="password_confirmation"
                             dependencies={["password"]}
-                            rules={
-                                process === "create"
-                                    ? [
-                                          {
-                                              required: true,
-                                              message:
-                                                  "Konfirmasi password wajib diisi",
-                                          },
-                                          ({ getFieldValue }) => ({
-                                              validator(_, value) {
-                                                  if (
-                                                      !value ||
-                                                      getFieldValue(
-                                                          "password"
-                                                      ) === value
-                                                  ) {
-                                                      return Promise.resolve();
-                                                  }
-                                                  return Promise.reject(
-                                                      new Error(
-                                                          "Konfirmasi password tidak cocok"
-                                                      )
-                                                  );
-                                              },
-                                          }),
-                                      ]
-                                    : []
-                            }
+                            rules={[
+                                ({ getFieldValue }) => ({
+                                    validator(_, value) {
+                                        if (!value) {
+                                            if (process === "create") {
+                                                return Promise.reject(
+                                                    new Error(
+                                                        "Konfirmasi password wajib diisi"
+                                                    )
+                                                );
+                                            }
+                                            return Promise.resolve();
+                                        }
+                                        if (
+                                            getFieldValue("password") === value
+                                        ) {
+                                            return Promise.resolve();
+                                        }
+                                        return Promise.reject(
+                                            new Error(
+                                                "Konfirmasi password tidak cocok"
+                                            )
+                                        );
+                                    },
+                                }),
+                            ]}
                         >
                             <Input.Password
-                                placeholder="Masukkan Password yang sudah dibuat"
+                                placeholder="Ulangi Password"
+                                autoComplete="new-password"
                                 iconRender={(visible) =>
                                     visible ? (
                                         <EyeTwoTone />
@@ -183,25 +204,27 @@ export default function FormUser({
 
                 <Form.Item name="is_active" valuePropName="checked">
                     <Checkbox>
-                        Publish <em> * Centang jika Akun aktif.</em>
+                        Aktif <em> * Centang jika Akun aktif.</em>
                     </Checkbox>
                 </Form.Item>
 
-                <Row justify="end" gutter={16}>
-                <Col>
-                    <Button danger onClick={onCancel}>Batal</Button>
-                </Col>
-                <Col>
-                    <Button
-                    type="primary"
-                    htmlType="submit"
-                    loading={loading}
-                    style={{ backgroundColor: "#26C72B" }}
-                    >
-                    Simpan
-                    </Button>
-                </Col>
-                </Row>
+                <Space>
+                                        <Button onClick={onCancel} size="large" danger>
+                                            Batal
+                                        </Button>
+                                        <Button
+                                            htmlType="submit"
+                                            type="primary"
+                                            size="large"
+                                            loading={loading}
+                                            style={{
+                                                backgroundColor: "#26C72B",
+                                                borderColor: "#26C72B",
+                                            }}
+                                        >
+                                            Simpan
+                                        </Button>
+                                    </Space>
             </Form>
         </div>
     );

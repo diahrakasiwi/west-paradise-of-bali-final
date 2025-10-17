@@ -109,6 +109,7 @@ export default function LoginContent({ onSubmit }) {
                                     fontSize: 12,
                                     padding: "4px 8px",
                                 }}
+                                autocomplete="off"
                             />
                         </Form.Item>
 

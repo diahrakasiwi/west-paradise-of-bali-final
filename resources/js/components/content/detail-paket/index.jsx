@@ -60,14 +60,14 @@ export default function DetailPaketContent() {
                     <span style={{ color: "white", fontSize: 16, fontWeight: 500 }}>
                         {locale === "en"
                             ? "Back to Paket List"
-                            : "Kembali ke Pilihan Paket Wisata"}
+                            : "Kembali ke Daftar Paket Wisata"}
                     </span>
                 </Flex>
 
                 <Image
                     src={paket.thumbnail}
                     alt={paket.title}
-                    preview={false}
+                    preview={true}
                     style={{
                         width: "100vw",
                         maxWidth: isMobile ? "100%" : "90vw",

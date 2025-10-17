@@ -13,7 +13,8 @@ const PaketColumns = ({ onDelete, onImageDetail }) => [
         )
     },
     {
-        title: "Actions", key: "actions",
+        title: "Aksi",
+        key: "actions",
         render: (_, record) => (
             <ActionTable
                 title="Paket Wisata"

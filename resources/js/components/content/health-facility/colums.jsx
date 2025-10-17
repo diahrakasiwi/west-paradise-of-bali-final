@@ -51,7 +51,7 @@ const HealthFacilityColumns = ({ onDelete, onImageDetail }) => {
             },
         },
         {
-            title: "Actions",
+            title: "Aksi",
             key: "actions",
             render: (text, record) => (
                 <ActionTable

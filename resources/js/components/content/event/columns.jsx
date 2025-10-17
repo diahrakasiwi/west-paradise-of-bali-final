@@ -19,9 +19,14 @@ const EventColumns = ({ onDelete, onImageDetail }) => {
             render: (_, record) => record.category?.name_category || "-",
         },
         {
-            title: "Alamat",
-            dataIndex: "address",
-            key: "address",
+            title: "Tanggal Mulai",
+            dataIndex: "start_date",
+            key: "start_date",
+        },
+        {
+            title: "Tanggal Selesai",
+            dataIndex: "end_date",
+            key: "end_date",
         },
         {
             title: "Status",
@@ -46,7 +51,7 @@ const EventColumns = ({ onDelete, onImageDetail }) => {
             },
         },
         {
-            title: "Actions",
+            title: "Aksi",
             key: "actions",
             render: (text, record) => (
                 <ActionTable

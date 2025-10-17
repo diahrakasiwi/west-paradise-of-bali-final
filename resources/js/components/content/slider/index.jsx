@@ -1,6 +1,5 @@
 import { usePage } from "@inertiajs/inertia-react";
 import { Card, Flex, notification, Table, Typography } from "antd";
-import SearchBar from "../../../Components/common/search";
 import AddButton from "../../../Components/common/add-button";
 import SliderColumns from "./columns";
 import { Inertia } from "@inertiajs/inertia";
@@ -42,11 +41,6 @@ export default function SliderContent() {
                             Inertia.visit("/dashboard/sliders/create")
                         }
                         title="Tambah Slider"
-                    />
-                    <SearchBar
-                        // value={searchValue}
-                        onChange={(e) => setSearchValue(e.target.value)}
-                        onSearch={() => {}}
                     />
                 </Flex>
                 <Table

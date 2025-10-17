@@ -21,7 +21,9 @@ class TouristDestinationController extends Controller
      */
     public function index()
     {
-        $touristDestinations = TouristDestination::with(['images', 'category'])->get();
+        $touristDestinations = TouristDestination::with(['images', 'category'])
+        ->select('tourist_destinations.*') 
+        ->get();
 
         return Inertia::render('dashboard/tourist-destinations/Page', [
             'touristDestinations' => $touristDestinations,
@@ -63,7 +65,7 @@ class TouristDestinationController extends Controller
             'thumbnail' => ['required', 'url', 'regex:/\.(jpg|jpeg|png|webp)$/i'],
             'contact' => 'required|string|max:255',
             'facilities' => 'nullable|string',
-            'google_business' => ['required','string','regex:/^(-|https?:\/\/[^\s]+)$/i',],
+            'google_business' => ['required','string','regex:/^(-|((https?:\/\/)?[^\s]+))$/i'],
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'is_published' => 'boolean',

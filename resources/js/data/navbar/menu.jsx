@@ -45,7 +45,7 @@ export const NavbarMenu = (locale = "id") => {
         {
             key: `search-location?lang=${currentLang}`,
             href: `/search-location?lang=${currentLang}`,
-            label: t.navbar?.searchLocation || "Cari Lokasi",
+            label: t.navbar?.searchLocation || "Cari Destinasi",
         },
     ];
 };

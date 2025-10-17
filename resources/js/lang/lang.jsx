@@ -11,7 +11,7 @@ const translations = {
             contact: "Kontak",
             hours: "Jam Operasional",
             facilities: "Fasilitas",
-            googleBusiness: "Google Business",
+            googleBusiness: "Google Business / Website",
             map: "Peta Lokasi",
             nearbyPlaces: "Tempat Terdekat",
             detail: "Detail",
@@ -22,7 +22,7 @@ const translations = {
             allReview: "Lihat Semua Ulasan",
             addReview: "Tambah Rating dan Ulasan",
             authority: "Kewenangan",
-            backToChoice: "Kembali ke Pilihan", // en: "Back to Choices"
+            backToChoice: "Kembali ke Daftar", // en: "Back to List"
             open24Hours: "24 Jam", // en: "24 Hours"
             visitSite: "Kunjungi Situs", // en: "Visit Site"
             notAvailable: "Tidak tersedia", // en: "Not available"
@@ -57,7 +57,7 @@ const translations = {
             rating: "Rating wajib diisi",
             name: "Nama wajib diisi",
             email: "Email wajib diisi",
-            failedEmail: "Email tidak valid",
+            invalidEmail: "Email tidak valid",
             review: "Ulasan wajib diisi",
         },
 
@@ -78,8 +78,8 @@ const translations = {
             tourPackage: "Paket Wisata",
             event: "Acara",
             news: "Berita",
-            mapTour: "Peta Lokasi",
-            searchLocation: "Cari Lokasi",
+            mapTour: "Peta Destinasi",
+            searchLocation: "Cari Destinasi",
         },
         heroSection: {
             title: "Video Promosi Destinasi Wisata Jembrana",
@@ -98,7 +98,7 @@ const translations = {
             noEvent: "Belum ada acara",
         },
         aboutSection: {
-            title: "Tentang",
+            title: "Tentang Kami",
             subtitle: "West Paradise of Bali",
             description:
                 "Ketahui tujuan dan peran West Paradise of Bali dalam memperkenalkan pesona Jembrana. Kami hadir sebagai panduan wisata terpercaya untuk menjelajahi Bali Barat.",
@@ -231,11 +231,11 @@ const translations = {
                 ],
             },
             all: "Semua",
-            select: "Pilihan",
+            select: "Daftar",
             category: "Kategori",
             district: "Kecamatan",
             search: "Cari",
-            anotherPlace: "Tempat Lainnya",
+            anotherPlace: "Sektor Lainnya",
         },
         event: {
             filter: {
@@ -250,7 +250,7 @@ const translations = {
                     "Jelajahi berbagai kegiatan menarik di Jembrana yang penuh budaya, kreativitas, dan kebersamaan.",
             },
             all: "Semua",
-            select: "Pilihan Acara",
+            select: "Daftar Acara",
             notFound: "Tidak ada acara ditemukan",
             uncertain: "Tanggal Belum Pasti",
             detail: "Detail Acara",
@@ -314,9 +314,9 @@ const translations = {
             },
         },
         searchLocation: {
-            title: "Cari Tempat Wisata",
+            title: "Cari Destinasi",
             subTitle: "di Jembrana",
-            title2: "Rekomendasi Tempat Wisata",
+            title2: "Rekomendasi Destinasi",
             description:
                 "Nikmati pesona destinasi di Jembrana yang menyuguhkan keindahan alam dan budaya, mulai dari hamparan pantai eksotis, panorama pegunungan, hingga spot-spot instagramable yang tak terlupakan",
             empty: "Tidak ada hasil yang ditemukan. Coba cari dengan kata kunci yang berbeda.",
@@ -332,7 +332,7 @@ const translations = {
             contact: "Contact",
             hours: "Operating Hours",
             facilities: "Facilities",
-            googleBusiness: "Google Business",
+            googleBusiness: "Google Business / Website",
             map: "Map Location",
             nearbyPlaces: "Nearby Places",
             detail: "Detail",
@@ -400,8 +400,8 @@ const translations = {
             tourPackage: "Tour Package",
             event: "Event",
             news: "News",
-            mapTour: "Map Location",
-            searchLocation: "Search Location",
+            mapTour: "Map Destination",
+            searchLocation: "Search Destination",
         },
         heroSection: {
             title: "Jembrana Tourism Attraction Promotion Video",
@@ -415,7 +415,7 @@ const translations = {
             moreRestaurant: "See More Restaurant",
             moreAccommodation: "See More Accommodation",
             news: "Latest News",
-            tourPackage: "Paket Wisata",
+            tourPackage: "Tour Package",
             event: "Event Calendar",
             noEvent: "No events yet",
         },
@@ -438,7 +438,7 @@ const translations = {
             street: "Suropati Street No.1, Dauhwaru, Negara District, Jembrana Regency, Bali 82218"
         },
         aboutSection: {
-            title: "About",
+            title: "About Us",
             subtitle: "West Paradise of Bali",
             description:
                 "Learn about the mission and role of West Paradise of Bali in introducing the charm of Jembrana. We are here as a trusted travel guide to explore West Bali.",
@@ -500,7 +500,7 @@ const translations = {
                         title: "Tourist Destinations",
                         description:
                             "Explore various interesting places in Jembrana, from beaches and waterfalls to stunning nature conservation areas.",
-                        image: "/assets/images/hero-destination.png",
+                        image: "/assets/images/hero-destination-new.png"
                     },
                 ],
                 "desa-wisata": [
@@ -508,7 +508,7 @@ const translations = {
                         title: "Tourist Village",
                         description:
                             "Discover local wisdom, traditions, and enduring culture through the tourist villages in Jembrana.",
-                        image: "/assets/images/hero-village.png",
+                        image: "/assets/images/hero-village-new.png",
                     },
                 ],
                 "ekonomi-kreatif": [
@@ -553,11 +553,11 @@ const translations = {
                 ],
             },
             all: "All",
-            select: "Options",
+            select: "List of",
             category: "Category",
             district: "District",
             search: "Search",
-            anotherPlace: "Another Place",
+            anotherPlace: "Another Sector",
         },
         event: {
             filter: {
@@ -636,9 +636,9 @@ const translations = {
             },
         },
         searchLocation: {
-            title: "Search Tourist Places",
+            title: "Search Destination",
             subTitle: "in Jembrana",
-            title2: "Recommended Tourist Attractions",
+            title2: "Recommended Destinations",
             description:
                 "Enjoy the charm of Jembrana's destinations, which offer natural and cultural beauty, from exotic stretches of beaches, panoramic mountain views, to unforgettable Instagrammable spots.",
             empty: "No results found. Try searching with different keywords.",

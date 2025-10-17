@@ -1,9 +1,11 @@
 import { Typography } from "antd";
 import translations from "../../../lang/lang";
+
 const { Title } = Typography;
 
 export default function HeroSection({ locale }) {
     const t = translations[locale || "id"];
+
     return (
         <div
             style={{
@@ -37,9 +39,9 @@ export default function HeroSection({ locale }) {
                 }}
             >
                 <iframe
-                    src="https://www.youtube.com/embed/U283cQNO4FE"
+                    src="https://www.youtube.com/embed/U283cQNO4FE?rel=0"
                     title="Video Promosi Jembrana"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allow="autoplay; encrypted-media; fullscreen; accelerometer; clipboard-write; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     style={{
                         width: "100%",
