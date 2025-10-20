@@ -51,7 +51,7 @@ export default function HomePageMenuSection({ lang, locale }) {
                                     maxWidth: 160,
                                     height: 120,
                                     boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-                                    // backgroundColor: "#f0f0f0",
+                                    backgroundColor: "#ffffff",
                                     transition: "transform 0.2s ease",
                                 }}
                                 onMouseEnter={(e) => {
